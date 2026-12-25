@@ -1,0 +1,109 @@
+Country,Nom_FR,Name,RELATION_ID,ID,NODE_ID,Continent
+AST,Sydney,Sydney,1,5750005,0,AustraliaOceania
+AST,Brisbane,Brisbane,1,11677792,0,AustraliaOceania
+AST,Perth,Perth,1,11343564,0,AustraliaOceania
+AST,Melbourne,Melbourne,1,4246124,0,AustraliaOceania
+AST,Adelaide,Adelaide,1,11381689,0,AustraliaOceania
+AST,Gold Coast,Gold Coast,1,11675459,0,AustraliaOceania
+AST,Canberra,Canberra,1,11675459,0,AustraliaOceania
+BEL,Anvers,Antwerpen,1,59518,0,WesternEurope
+BEL,Bruxelles,Bruxelles,1,54094,0,WesternEurope
+BEL,Liège,Liege,1,1681788,0,WesternEurope
+BEL,Gand,Gand,1,897671,0,WesternEurope
+BEL,Charleroi,Charleroi,1,2113725,0,WesternEurope
+CHE,Bern,Bern,1,1682378,0,WesternEurope
+CHE,Genève,Geneva,1,1685488,0,WesternEurope
+CHE,Zurich,Zurich,1,1682248,0,WesternEurope
+CHN,Shanghai,Shanghai,1,913067,0,EastAsia
+CHN,Pékin,Beijing,1,912940,0,EastAsia
+CND,Calgary,Calgary,1,3227127,0,NorthAmerica
+CND,Montreal,Montreal,1,1634158,0,NorthAmerica
+CND,Ottawa,City of Ottawa,1,4136816,0,NorthAmerica
+CND,Toronto,Toronto,1,324211,0,NorthAmerica
+CND,Vancouver,Vancouver,1,324211,0,NorthAmerica
+DEU,Berlin,Berlin,1,62422,0,WesternEurope
+DEU,Francfort-sur-le-Main,Frankfurt,1,62400,0,WesternEurope
+DEU,Hambourg,Hamburg,1,62782,0,WesternEurope
+DEU,Cologne ,Koeln,1,62578,0,WesternEurope
+DEU,Munich,Muenchen,1,62428,0,WesternEurope
+DEU,Stuttgart,Stuttgart,1,2793104,0,WesternEurope
+DEU,Dusseldorf,Duesseldorf,1,62539,0,WesternEurope
+FRA,Lyon,Lyon,1,120965,0,WesternEurope
+FRA,Marseille,Marseille,1,76469,0,WesternEurope
+FRA,Nice,Nice,1,170100,0,WesternEurope
+FRA,Paris,Paris,1,7444,0,WesternEurope
+FRA,Toulouse,Toulouse,1,35738,0,WesternEurope
+IRL,Cork,Cork,1,11797890,0,WesternEurope
+IRL,Dublin,Dublin,1,1109531,0,WesternEurope
+IRL,Galway,Galway,1,1390623,0,WesternEurope
+ITA,Bologne,Bologna,1,43172,0,WesternEurope
+ITA,Florence,Firenze,1,42602,0,WesternEurope
+ITA,Milan,Milano,1,44915,0,WesternEurope
+ITA,Naples,Napoli,1,40767,0,WesternEurope
+ITA,Rome,Roma,1,41485,0,WesternEurope
+ITA,Turin,Torino,1,43992,0,WesternEurope
+ITA,Palerme,Palermo,1,39513,0,WesternEurope
+ITA,Bergame,Bergamo,1,45681,0,WesternEurope
+ITA,Monza,Monza,1,45319,0,WesternEurope
+ITA,Brèche,Brescia,1,45144,0,WesternEurope
+ITA,Côme,Como,1,45614,0,WesternEurope
+ITA,Vérone,Verona,1,44830,0,WesternEurope
+ITA,Varèse,Varese,1,46116,0,WesternEurope
+ITA,Gênes,Genova,1,44875,0,WesternEurope
+ITA,Venice,Venice,1,44875,0,WesternEurope
+MEX,Guadalajara,Guadalajara,1,5605820,0,NorthAmerica
+MEX,Mexico,Mexico,1,1376330,0,NorthAmerica
+MEX,Monterrey,Monterrey,1,5606060,0,NorthAmerica
+NTH,Amsterdam,Amsterdam,1,47811,0,WesternEurope
+NTH,Rotterdam,Rotterdam,1,1411101,0,WesternEurope
+SNG,Singapour,Singapore,1,1769123,0,SouthEastAsia
+UK,Birmingham,Birmingham,1,162378,0,WesternEurope
+UK,Cardiff,Cardiff,1,1625787,0,WesternEurope
+UK,City of Edinburgh,City of Edinburgh,1,1920901,0,WesternEurope
+UK,Glasgow,Glasgow City,1,1906767,0,WesternEurope
+UK,Liverpool,Liverpool,1,172987,0,WesternEurope
+UK,Londres,London,1,65606,0,WesternEurope
+UK,City of London,City of London,1,51800,0,WesternEurope
+UK,City of Westminster,City of Westminster,1,51800,0,WesternEurope
+UK,Manchester,Manchester,1,146656,0,WesternEurope
+UK,Bristol,Bristol,1,5746665,0,WesternEurope
+UK,Leeds,Leeds,1,118362,0,WesternEurope
+UK,Sheffield,Sheffield,1,106956,0,WesternEurope
+UK,Belfast,Belfast,1,6412774,0,WesternEurope
+UK,Borough of Candem,Borough of Candem,1,6412774,0,WesternEurope
+UK,Borough of Hackney,Borough of Hackney,1,6412774,0,WesternEurope
+UK,Borough of Islington,Borough of Islington,1,6412774,0,WesternEurope
+UK,Borough of Kensington,Borough of Kensington,1,6412774,0,WesternEurope
+UK,Borough of Lambeth,Borough of Lambeth,1,6412774,0,WesternEurope
+UK,Borough of Southwark,Borough of Southwark,1,6412774,0,WesternEurope
+UK,Borough of Tower Hamlets,Borough of Tower Hamlets,1,6412774,0,WesternEurope
+SPA,Barcelone,Barcelona,1,347950,0,WesternEurope
+SPA,Grenade,Granada,1,344685,0,WesternEurope
+SPA,Madrid,Madrid,1,5326784,0,WesternEurope
+SPA,Séville,Sevilla,1,342563,0,WesternEurope
+SPA,Valence,València,1,344953,0,WesternEurope
+USA,Boston,Boston,1,2315704,0,NorthAmerica
+USA,Chicago,Chicago,1,122604,0,NorthAmerica
+USA,Los Angeles,Los Angeles,1,207359,0,NorthAmerica
+USA,New Haven,New Haven ,1,11065393,0,NorthAmerica
+USA,Port Arthur,Port Arthur,1,113914,0,NorthAmerica
+USA,Manhattan,Manhattan,1,8398124,0,NorthAmerica
+USA,Queens,Queens,1,9691819,0,NorthAmerica
+USA,Brooklyn,Brooklyn,1,9691750,0,NorthAmerica
+USA, The Bronx,The Bronx,1,9691916,0,NorthAmerica
+USA,Staten Island,Staten Island,1,9691948,0,NorthAmerica
+USA,San Francisco,San Francisco,1,111968,0,NorthAmerica
+USA,Las Vegas,Las Vegas,1,170117,0,NorthAmerica
+USA,Philadelphie,Philadelphia,1,188022,0,NorthAmerica
+USA,Washington,Washington,1,5396194,0,NorthAmerica
+USA,Minneapolis,Minneapolis,1,136712,0,NorthAmerica
+USA,San Jose,San Jose,1,112143,0,NorthAmerica
+USA,Miami,Miami,1,1216769,0,NorthAmerica
+USA,Houston,Houston,1,1216769,0,NorthAmerica
+FRA,LaDefense,LaDefense,0,0,0,WesternEurope
+FRA,Ajaccio,Ajaccio,1,73283,0,WesternEurope
+FRA,Bastia,Bastia,1,73444,0,WesternEurope
+FRA,Porto-Vecchio,Porto-Vecchio,1,89326,0,WesternEurope
+BEL,Leuven,Leuven,1,196311,0,WesternEurope
+BEL,Gent,Gent,1,897671,0,WesternEurope
+FRA,ParisDefens,ParisDefens,0,0,0,WesternEurope
