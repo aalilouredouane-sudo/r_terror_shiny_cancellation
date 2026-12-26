@@ -33,9 +33,16 @@ This version is the reference for the Python migration.
 | [USER_GUIDE.md](USER_GUIDE.md) | installation, every parameter, input formats, outputs, troubleshooting |
 | [templates/](templates/) | one parameter file per step, with every parameter and its default |
 | [KNOWN_ISSUES.md](KNOWN_ISSUES.md) | bugs and limits of the tool (kept as they are), decisions for the Python migration |
-| [tests/README.md](tests/README.md) | the tests that prove the command line version behaves like the Shiny tool |
 
 Not covered: the AoC (analysis of change) and the full run.
+
+## Tests and evidence
+
+The tests are kept in the tag `headless-v1.0-evidence` (commit 13fa3ee), not in the current branch. That tag holds
+the original Shiny interface (`server.R`, `ui.R`, `app.R`), the 145 test cases run through the
+command line tool and the Shiny server side by side, and their evidence
+(`tests/evidence/TEST_REPORT.md`, `tests/evidence/test_results.xlsx`): 145/145 cases give the
+same result in both tools. To look at them: `git checkout headless-v1.0-evidence`.
 
 ## Repository layout
 
@@ -44,9 +51,7 @@ Not covered: the AoC (analysis of change) and the full run.
 | `run_*.R` | the command line runners, one per step |
 | `headless/` | code shared by the runners: parameters, output folder, console and log, packages, DistributionS4 fallback |
 | `start/`, `icd/`, `elt/`, `yelt/`, `supplementation/`, `data_visualisation/`, `www/` | original model code and referentials |
-| `server.R`, `ui.R`, `app.R` | original Shiny interface, kept as the reference of the tests |
 | `templates/` | parameter templates |
-| `tests/` | tests against the original Shiny tool, and their evidence |
 
 The runners set the same global variables as the Shiny server and source the same model scripts
 in the same order. Changes to the original model code (commit d910101 holds it unchanged):
@@ -57,5 +62,5 @@ in the same order. Changes to the original model code (commit d910101 holds it u
 - `icd/1 - load_exposure_data_1.R` and `icd/1 - load_mapped_data.R` (lines tagged
   `# headless: was ...`): the site mapping files are written in the run output folder
   (`mapping_data_path`) instead of the exposure folder, so that a run never writes into its
-  inputs (KNOWN_ISSUES IMP-08). The tests run the Shiny reference with the original version of
-  these two files.
+  inputs (KNOWN_ISSUES IMP-08). The tests (tag `headless-v1.0-evidence`) run the Shiny reference with the
+  original version of these two files.

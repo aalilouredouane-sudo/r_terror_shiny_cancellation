@@ -4,8 +4,10 @@ Bugs and limits found while removing the Shiny interface. They are **kept as the
 the headless version (same behaviour as the original tool), unless the "Headless" column
 says otherwise. They are to be dealt with during the Python migration.
 
-Sources: reading of the code, parity tests (`tests/evidence/TEST_REPORT.md`, `tests/evidence/earlier/earlier_tests.md`) and the user guide
+Sources: reading of the code, parity tests (tag `headless-v1.0-evidence`: `tests/evidence/TEST_REPORT.md`, `tests/evidence/proofs/`, `tests/evidence/earlier/earlier_tests.md`) and the user guide
 (FY26 R Shiny user guide).
+`server.R` and `ui.R` refer to the original Shiny interface, kept in the tag `headless-v1.0-evidence`
+(also in commit d910101).
 
 ## Model limits
 
@@ -35,7 +37,7 @@ Sources: reading of the code, parity tests (`tests/evidence/TEST_REPORT.md`, `te
 | IMP-16 | Notus cube: a coverage row written twice makes several rows for the site, then the merge with the mapping files multiplies them (4 rows in the test). | Exposure counted several times, without warning. | test, both | kept |
 | IMP-17 | Notus cube: the coverage extraction `GulExposure[Coverage=="B"]` depends on the dplyr version (dplyr 0.8 requires exactly one value per site, dplyr >= 1.0 accepts 0 or several). | Same cube, different behaviour depending on the installed dplyr. | code | kept |
 | IMP-18 | Notus cube: sites of the cube that are not in the exposure are ignored, and the cube is not reconciled with the Clymene values (TIV, NIV are taken as they are). | No reconciliation report although the cube is meant for exposure reconciliation (user guide). | test, both | kept |
-| IMP-19 | Custom mapping files saved by Excel with French settings: the `;` separator, Windows line endings, Windows-1252 and UTF-8 with BOM are read correctly (`fread`), but Excel writes MULTISITE as `VRAI`/`FAUX`. The column becomes text and the ELT tests `MULTISITE==TRUE`. | Multisite sites silently treated as single sites (test: 37 multisite sites, 0 treated as such). Excel in another language (`WAHR`, `VERO`) should behave the same (not tested). | test IMP-20..22, both (`tests/evidence/proofs/IMP-22_multisite_count.txt`) | kept |
+| IMP-19 | Custom mapping files saved by Excel with French settings: the `;` separator, Windows line endings, Windows-1252 and UTF-8 with BOM are read correctly (`fread`), but Excel writes MULTISITE as `VRAI`/`FAUX`. The column becomes text and the ELT tests `MULTISITE==TRUE`. | Multisite sites silently treated as single sites (test: 37 multisite sites, 0 treated as such). Excel in another language (`WAHR`, `VERO`) should behave the same (not tested). | test IMP-20..22, both (tag `headless-v1.0-evidence`, `tests/evidence/proofs/IMP-22_multisite_count.txt`) | kept |
 
 ## ELT (step 2)
 
@@ -74,7 +76,7 @@ Sources: reading of the code, parity tests (`tests/evidence/TEST_REPORT.md`, `te
 | YELT-22 | Industrial YELT: the entity must rename the `SevXX` of the allocation (user, 2026-12-26). Not renamed, it is not checked. | Stops ("Non-numeric argument to mathematical function"). | test YLT-46, both | kept |
 | YELT-23 | Supplementation: a property / non-property correlation of 1 is not checked. | Stops ("the correlation matrix is not positive semi definite"). | test SUP-09, both | kept |
 | YELT-24 | Supplementation with custom LoBs: `LoB_step2` is incremented twice per LoB, at the end of `supplementation/3 - fit_custom.R` (`LoB_step2<<-LoB_step2+1`) and in the loop of `3 - aoc_supplementation.R`. Only custom LoBs 1, 3, 5... are loaded. | With 2 custom LoBs or more: stops in `random_loss_generator.R` ("length of 'dimnames' [2] not equal to array extent"). Only one custom LoB works. | test SUP-15, both (log: only Supp_Life loaded) | kept |
-| YELT-25 | A LoB of the ELT missing from the Clymene mapping: the check of `report_downsizing_functions.R` (line 192) is wrapped in `try()`, so it only prints "LoB mapping is not valid, please contact GRM" and the run goes on. | Catfiles written without the losses of that LoB, run ends normally (test: -31 102 on the Property catfile). In Shiny the message is only in the R console. | test YLT-26, both (`tests/evidence/proofs/YLT-26_unmapped_lob.txt`) | kept |
+| YELT-25 | A LoB of the ELT missing from the Clymene mapping: the check of `report_downsizing_functions.R` (line 192) is wrapped in `try()`, so it only prints "LoB mapping is not valid, please contact GRM" and the run goes on. | Catfiles written without the losses of that LoB, run ends normally (test: -31 102 on the Property catfile). In Shiny the message is only in the R console. | test YLT-26, both (tag `headless-v1.0-evidence`, `tests/evidence/proofs/YLT-26_unmapped_lob.txt`) | kept |
 
 ## Decisions for the Python migration
 

@@ -1,8 +1,0 @@
-PARAMETER,VALUE
-output_folder,{OUT}
-entity_name,CHE
-currency,CHF
-peril,Conflagration
-mapped_exposure_folder,{IN}/frozen/exposure_cf_gas
-area_folder,{IN}/conflagration_gas_leak/areas
-conflagration_peril,Gaz leak

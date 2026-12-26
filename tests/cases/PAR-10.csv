@@ -1,9 +1,0 @@
-PARAMETER,VALUE
-output_folder,{OUT}
-entity_name,CHE
-currency,CHF
-peril,Terrorism
-exposure_folder,{IN}/terrorism/ofiles
-mapping_mode,custom
-mapping_folder,{IN}/terrorism/mapping_custom_edited
-import_output_folder,{IN}/frozen/exposure_te
