@@ -64,6 +64,29 @@ The first Terrorism run used dplyr 0.8.5, with the same results (`*_te_dplyr085_
 The local R 3.5.2 install was then given dplyr 1.0.0 in a separate library: the industrial
 import needs `filter()` to keep the data.table class, so production must run dplyr >= 1.0.
 
+## Data visualisation
+
+`run_visualisation.R` against the original "Data visualisation" tab
+(`tests/run_shiny_reference.R visualisation`). Same inputs as the ELT and YELT tests.
+The maps are html widgets: `compare_outputs.R` skips them, so they were compared apart
+(`*_html_compare.csv`, made by `tests/compare_html_widgets.py`). The random widget id (`htmlwidget-<20 hex>`) was replaced by a
+fixed string and the rest compared byte by byte. Check of the method: two different maps
+(Bern, Geneva) stay different after this step.
+
+| ID | Objective | Expected | Result | Report |
+|----|-----------|----------|--------|--------|
+| PAR-TE-VIS-01 | Terrorism: exposure maps, TNT cost maps, weighted maps | same outputs | 7 identical; 36 html maps equal | `visu_te_compare.csv`, `visu_te_html_compare.csv` |
+| PAR-CFG-VIS-01 | Gas leak: exposure maps, TNT cost maps | same outputs | 7 identical; 21 html maps equal | `visu_cf_gas_compare.csv`, `visu_cf_gas_html_compare.csv` |
+| PAR-CFI-VIS-01 | Industrial: ELT cost maps (all sites, top 10) and summary table | same outputs | 59 identical; 12 html maps equal | `visu_cf_industrial_compare.csv`, `visu_cf_industrial_html_compare.csv` |
+| PAR-CFI-VIS-02 | Industrial: exposure maps (`visu_cf_industrial_exposure.csv`) | same behaviour | both stop at the first site: "missing value where TRUE/FALSE needed" in `rasterFromXYZ` | - |
+
+- PAR-CFI-VIS-02 is a limit of the original tool. An industrial area file holds a single
+  point (min = max = the site coordinates), and the exposure map builds a raster grid
+  from the area points, which needs at least two distinct points per axis.
+- The maps need the package `rgdal` (used by `leaflet::addRasterImage` through
+  `raster::projectRaster`). rgdal was removed from CRAN in 2023; version 1.4-8 was
+  installed for these tests.
+
 ## Change to the original code: convergence seeds disabled
 
 The code received is the version with the convergence study: the YELT is simulated with

@@ -3,7 +3,7 @@
 #
 # Usage:
 #   R -f tests/run_shiny_reference.R --args <step> <parameters.csv> <original_app_dir>
-#     step             : import | elt | yelt
+#     step             : import | elt | yelt | visualisation
 #     parameters.csv   : the SAME parameter file as the headless run
 #     original_app_dir : a COPY of the original Shiny code (unmodified)
 #
@@ -24,8 +24,8 @@
 #-------------------------------------------------------------------------------
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 3) stop("Usage: R -f tests/run_shiny_reference.R --args <import|elt|yelt> <parameters.csv> <original_app_dir>")
-step    <- match.arg(args[1], c("import", "elt", "yelt"))
+if (length(args) != 3) stop("Usage: R -f tests/run_shiny_reference.R --args <import|elt|yelt|visualisation> <parameters.csv> <original_app_dir>")
+step    <- match.arg(args[1], c("import", "elt", "yelt", "visualisation"))
 pfile   <- normalizePath(args[2])
 app_dir <- normalizePath(args[3])
 
@@ -111,7 +111,7 @@ testServer(app, {
                     start_check_import = step == "import",
                     start_check_elt = step == "elt",
                     start_check_yelt = step == "yelt",
-                    start_check_data_visualisation = FALSE,
+                    start_check_data_visualisation = step == "visualisation",
                     aoc_check = "No", aoc_1x_check = "No", FY_N_1_input = "",
                     file_Notus_Cube = file_input(g("notus_cube", "")))
   session$setInputs(start_launch = 1)
@@ -138,6 +138,18 @@ testServer(app, {
                       elt_indus_grid = g("industrial_grid_resolution", "40"),
                       elt_conflag_peril = g("conflagration_peril", "Gaz leak"))
     session$setInputs(elt_button = 1)
+  }
+
+  if (step == "visualisation") {
+    session$setInputs(start_visu_expo = gb("visualise_exposure", FALSE),
+                      start_visu_ELT = gb("visualise_elt", FALSE),
+                      start_visu_weight = gb("visualise_weighted_maps", FALSE),
+                      elt_visu_conflag_peril = g("elt_conflagration_type", "Gaz leak"),
+                      data_visu_mapped_expo = g("mapped_exposure_folder", ""),
+                      data_visu_area = g("area_folder", ""),
+                      data_visu_elt = g("elt_folder", ""),
+                      visu_weight_ref = file_input(g("weight_referential_file", "")))
+    session$setInputs(data_visu_button = 1)
   }
 
   if (step == "yelt") {
