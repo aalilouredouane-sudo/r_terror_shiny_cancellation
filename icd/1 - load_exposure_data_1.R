@@ -12,7 +12,8 @@ source(paste0(app_dir,"/start/0 - functions_vulnerability.R"))
 # this part loads pretreated exposure data and enable to add required analysis segments for RI and STEC lob information for the final CAT-file outputs.
 # It is a necessary step unless pretreated exposure data are already available from a previous run 
 
-setwd(expo_data_path)
+# headless: was setwd(expo_data_path); the working directory is the run output folder so that nothing is ever written into the inputs
+setwd(global_output)
 
 if (peril==""){
   if (peril_type=="TE"){
@@ -296,7 +297,8 @@ assess_exposure(PTF,name="_premapping_exposure_summary.xlsx")
 # at this stage, PTF$SITE is ready to be written for mapping step
 
 #list_obj_sizes()	
-processed_exposure_path<-paste(expo_data_path,"./Segment_and_STEC_LoBs_mapping_r/",sep="")
+# headless: was paste(expo_data_path,"./Segment_and_STEC_LoBs_mapping_r/",sep=""), i.e. inside the input folder
+processed_exposure_path<-mapping_data_path
 unlink(list.files(processed_exposure_path,full.names=TRUE,recursive=TRUE))
 unlink(processed_exposure_path,recursive=TRUE)
 dir.create(processed_exposure_path,showWarnings=FALSE,recursive=TRUE)
@@ -310,7 +312,7 @@ for (l in 2:length(l_tmp)){
 }
 
 for (l in 1:nrow(batch)){
-  sh<-paste(expo_data_path,"Segment_and_STEC_LoBs_mapping_r/","Full_exposed_sites_list_for_segment_and_STEC_lob_mapping_",l,".csv",sep="")
+  sh<-paste(mapping_data_path,"Full_exposed_sites_list_for_segment_and_STEC_lob_mapping_",l,".csv",sep="")  # headless: was paste(expo_data_path,"Segment_and_STEC_LoBs_mapping_r/",...)
   fwrite(tmp_SITE[batch[l,1]:batch[l,2],],file=sh)		
 }
 

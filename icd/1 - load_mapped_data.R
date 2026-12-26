@@ -5,7 +5,8 @@ if(!exposure_mapping_complete){
   
   # read SEGMENT, STEC_LOB and MULTISITE mapping data
   tmp_PTF<-NULL
-  tmp_csv<-list.files(paste(expo_data_path,"/Segment_and_STEC_LoBs_mapping_r/",sep=""),pattern="Full_exposed_sites_list_for_segment_and_STEC_lob_mapping_*",full.names=TRUE)
+  tmp_csv<-list.files(mapping_data_path,  # headless: was paste(expo_data_path,"/Segment_and_STEC_LoBs_mapping_r/",sep="")
+                    pattern="Full_exposed_sites_list_for_segment_and_STEC_lob_mapping_*",full.names=TRUE)
   
   for (tmp in tmp_csv){
     if (is.null(tmp_PTF)){
