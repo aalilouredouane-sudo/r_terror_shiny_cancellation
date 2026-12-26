@@ -68,6 +68,9 @@ if (hl_pass2) {
   hl_keep <- list(params = hl_params, out = hl_out, mapping = normalizePath(hl_mapping_folder, winslash = "/"), t0 = hl_t0)
 
   load(file.path(hl_out, "headless_import_state.RData"), envir = globalenv())
+  # R options are not saved with the objects: restore those set by the tool
+  # (e.g. datatable.integer64 = "character", read by fread in load_mapped_data.R)
+  options(hl_saved_options)
 
   hl_con <- hl_start_log(hl_keep$out, "import_pass2")
   hl_copy_params(hl_keep$params, hl_keep$out)
@@ -137,6 +140,8 @@ if (hl_mapping_mode == "default") {
   source(paste0(app_dir, "/icd/1 - load_mapped_data.R"))
   cat("\nRData ready in:", paste0(global_output, "/Inputs/Exposures"), "\n")
 } else {
+  hl_saved_options <- options()[c("datatable.integer64", "max.print", "scipen", "warn", "shiny.maxRequestSize")]
+  hl_saved_options <- hl_saved_options[!vapply(hl_saved_options, is.null, logical(1))]
   save(list = ls(globalenv(), all.names = TRUE), file = paste0(global_output, "/headless_import_state.RData"), envir = globalenv())
   cat("\nCustom mapping, pass 1 done.\n")
   cat("1. Copy the folder", mapping_data_path, "to a folder of your choice and edit SEGMENT / STEC_LOB / MULTISITE.\n")

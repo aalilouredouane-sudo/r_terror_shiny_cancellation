@@ -123,6 +123,18 @@ testServer(app, {
                       icd_extraction_is = g("industrial_extraction_threshold", "1e+07"),
                       icd_conflag_peril = g("conflagration_peril", "Gaz leak"))
     session$setInputs(icd_button = 1)
+    # Custom mapping: Shiny wrote the site mapping files into the exposure
+    # folder; the user edits them there before clicking "Generate RData". The
+    # edited files of mapping_folder replace them (same file names).
+    if (g("mapping_folder", "") != "") {
+      shiny_map <- file.path(normalizePath(g("exposure_folder", "")), "Segment_and_STEC_LoBs_mapping_r")
+      pat <- "^Full_exposed_sites_list_for_segment_and_STEC_lob_mapping_.*[.]csv$"
+      written <- list.files(shiny_map, pattern = pat)
+      edited  <- list.files(g("mapping_folder", ""), pattern = pat)
+      if (!setequal(written, edited)) stop("The edited mapping files do not match the files written by Shiny: ", paste(written, collapse = ", "))
+      file.copy(file.path(g("mapping_folder", ""), edited), shiny_map, overwrite = TRUE)
+      cat("[reference] edited mapping files copied into", shiny_map, "\n")
+    }
     session$setInputs(load_mapped_data_button = 1)
   }
 

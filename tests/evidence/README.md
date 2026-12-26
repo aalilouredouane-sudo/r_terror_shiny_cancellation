@@ -64,6 +64,38 @@ The first Terrorism run used dplyr 0.8.5, with the same results (`*_te_dplyr085_
 The local R 3.5.2 install was then given dplyr 1.0.0 in a separate library: the industrial
 import needs `filter()` to keep the data.table class, so production must run dplyr >= 1.0.
 
+## Import with a custom mapping (2 passes)
+
+Pass 1 writes the site mapping files and stops; the user edits them; pass 2 builds the
+RData. The edits follow the user guide (page 16), made by
+`o_r_terrorism_shiny_deletion/scripts/make_custom_mapping_te.py`:
+- SEGMENT stays Property;
+- STEC_LOB = Entity#Network#BusinessUnit, `_` removed (e.g. `AXAVERSICHERUNGENAG#AGENT#BOX93000`);
+- MULTISITE = TRUE for the 7 MOTOR_PER sites;
+- edge case: a space in the STEC_LOB of the ENGINEERING sites (`TEC 77010`).
+
+`site_file_split` = 500, so the 1103 sites are in 3 files. The reference script copies the
+same edited files into the folder where Shiny wrote them, then clicks "Generate RData".
+
+| ID | Objective | Expected | Result | Report |
+|----|-----------|----------|--------|--------|
+| PAR-TE-IMPORT-02 | Custom mapping, 3 edited files | same outputs | RData identical (the edited STEC_LOB and MULTISITE are in it, spaces turned into `.`), 2 xlsx equal, 2 html maps equal, 3 extra (headless copy of the mapping files) | `import_te_custom_compare.csv`, `import_te_custom_html_compare.csv` |
+| E2E-TE-CUSTOM-01 | Headless chain on the custom RData: ELT (3 cities) then YELT with a Clymene mapping written for the new keys (`terrorism/mapping_custom`) | runs; same STEC LoB catfiles as the default mapping (same grouping of the sites) | ELT 11.8 min, columns = the custom keys; YELT "Cheers !!"; `no_segment` and `Property` catfiles identical to the default run | - |
+| IMP-ERR-01 | One STEC_LOB left empty | same behaviour | both stop: "Mapping uncomplete" (no file or row given) | - |
+| IMP-ERR-02 | One site removed from a file | same behaviour | both: 1102 sites, NIV 164 554 127 instead of 164 665 127, no warning | - |
+| IMP-ERR-03 | One site written twice | same behaviour | both: 1104 sites for 1103 Ids, NIV 164 776 127, no warning | - |
+| IMP-ERR-04 | Default mode, 1103 sites, `site_file_split` = 1103 | same behaviour | both stop: "Mapping uncomplete" (file 2 = 1 empty row + a copy of the last site) | - |
+
+Not tested: the effect of MULTISITE = TRUE in the ELT. The test set it on the MOTOR_PER
+sites, which the ELT leaves out anyway (macro LoB filter of `elt/2 - vulnerability_property.R`).
+
+Fix in the headless runner: the first pass 2 stopped in `rbind` ("column 3 ... integer64").
+R options are not saved in the pass-1 state file, so `datatable.integer64="character"`,
+set by the tool in pass 1, was missing in pass 2. Pass 1 now saves the options set by the
+tool and pass 2 restores them.
+
+The issues seen here are listed in `KNOWN_ISSUES.md` (IMP-01 to IMP-12).
+
 ## Data visualisation
 
 `run_visualisation.R` against the original "Data visualisation" tab
