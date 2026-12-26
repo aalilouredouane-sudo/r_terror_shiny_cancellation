@@ -117,6 +117,31 @@ tool without cube, split by coverage, as NetExposure.
 
 The issues are listed in `KNOWN_ISSUES.md` (IMP-14 to IMP-18).
 
+## YELT options: weighting 2 and interpolations
+
+Terrorism YELT on the existing ELT (same as PAR-TE-YELT-01), one option changed at a time.
+
+| ID | Objective | Expected | Result | Report |
+|----|-----------|----------|--------|--------|
+| PAR-TE-YELT-02 | Interpolation x_log_linear | same outputs | 26 identical, 1 equal (xlsx) | `yelt_te_xlog_compare.csv` |
+| PAR-TE-YELT-03 | Interpolation spline | same outputs | 26 identical, 1 equal (xlsx) | `yelt_te_spline_compare.csv` |
+| WGT-01 | Weighting 2 ("Update ELT weights"), areas in the GRM format (`lon, lat, PROFILE, WEIGHT`), Geneva: 10 points High, 5 NoCloseSite (`terrorism/areas_profiles_FAKE`) | same behaviour | both stop: "non-numeric argument to binary operator" (`N/WEIGHT`) | - |
+| WGT-02 | Same with the profile "Highrisk" (user guide name) | same behaviour | both stop, same error | - |
+| WGT-03 | Weighting 2, columns in the order the code expects (`lon, lat, WEIGHT, PROFILE`, WEIGHT = 1) (`terrorism/areas_profiles_reordered_FAKE`) | same behaviour | both stop: "object 'area_weights_methods' not found" in `get_YELT` | - |
+| WGT-04 | Same with "Highrisk" | same behaviour | both stop, same error | - |
+
+Mean annual loss (full size): linear 263.0, spline 265.7 (+1.0%), x_log_linear 269.4
+(+2.4%), the same order as the sensitivity study of the vulnerability documentation
+(linear lowest, x log highest). Losses are small: fake hazard, small exposure.
+
+Weighting 2 cannot run in the code received (KNOWN_ISSUES YELT-11, YELT-12), so the
+profile names (YELT-13, YELT-14) could not be checked by a run.
+
+Fix in the reference script: without supplementation, `report_downsizing.R` removes the
+script's helpers (`rm(list=ls(all=TRUE))`), and the supplementation test placed after the
+YELT click stopped with "could not find function gb" (after the outputs were written).
+The parameter is now read before the click.
+
 ## Data visualisation
 
 `run_visualisation.R` against the original "Data visualisation" tab

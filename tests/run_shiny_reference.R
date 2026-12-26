@@ -165,6 +165,9 @@ testServer(app, {
   }
 
   if (step == "yelt") {
+    # read before the click: without supplementation, report_downsizing.R ends
+    # with rm(list=ls(all=TRUE)), which also removes g() and gb()
+    run_supp <- gb("run_supplementation", FALSE)
     session$setInputs(yelt_area = g("area_folder", ""),
                       yelt_hazard = g("hazard_folder", ""),
                       yelt_elt = g("elt_folder", ""),
@@ -184,7 +187,7 @@ testServer(app, {
                       yelt_weight_ref = file_input(g("weight_referential_file", "")))
     session$setInputs(yelt_button = 1)
 
-    if (gb("run_supplementation", FALSE)) {
+    if (run_supp) {
       # "Supplementation" tab
       session$setInputs(suppf_format = g("supplementation_format", "English"),
                         suppf_correlation = g("supplementation_correlation", "0.75"),

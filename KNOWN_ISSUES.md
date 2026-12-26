@@ -7,6 +7,12 @@ says otherwise. They are to be dealt with during the Python migration.
 Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the user guide
 (FY26 R Shiny user guide).
 
+## Model limits
+
+| ID | Limit | Effect | Source | Next step |
+|----|-------|--------|--------|-----------|
+| MOD-01 | The XL losses go through the Notus cube because the tool cannot replicate all the XL financial conditions from the Clymene property data. | Two ways of computing net exposure: the tool's (Clymene financial terms) and Notus (XL). | user, 2026-12-26 | the user will try to get the Clymene note describing how to compute losses from property data; work on it after the migration |
+
 ## Import (step 1)
 
 | ID | Issue | Effect | Found by | Headless |
@@ -52,6 +58,46 @@ Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the 
 | YELT-08 | With 2 scenarios per LoB, Lognormale, Weibull and GPD all fit exactly (fitting error 0). | The choice table cannot rank the laws. A Decision Helper is planned for the Python version. | test | distributions given in a file |
 | YELT-09 | The supplementation fit is degenerate when the scenario return periods are below 1/λ (λ estimated from the YELT). | Unusable fit, no warning. | test | kept |
 | YELT-10 | AoC: an unknown value in `Input_supplementation_dist.csv` silently becomes Pareto Right Truncated. | Wrong law without warning. | code | not used (no AoC) |
+| YELT-11 | Weighting 2 ("Update ELT weights"): `yelt_generation.R` forces the area columns to (numeric, numeric, numeric, character), i.e. expects `LON, LAT, WEIGHT, PROFILE`. The GRM area files are `lon, lat, PROFILE, WEIGHT`. | PROFILE becomes NA, WEIGHT stays text: stops on `N/WEIGHT` ("non-numeric argument"). | test, both | kept |
+| YELT-12 | Weighting 2: `area_weights_methods` is only set for weighting 0 and 1, but `get_YELT` reads it in every mode. | Weighting 2 always stops ("object 'area_weights_methods' not found"), whatever the area format: the option is unusable in the code received. To check against the production code. | test, both | kept |
+| YELT-13 | Weighting 2: the user guide names the profile "Highrisk", the Clymene referential (`YELT_AREA_PROFILE`) names it "High". A profile missing from the referential is forced to Neutral without warning. | A user following the guide loses the profile. | code (not testable, see YELT-12) | kept |
+| YELT-14 | With the default referential, High has the same weight as Neutral (absolute 1); only its TNT floor differs (100 kg). The user guide says these points "have a higher probability to see an event". | Guide and default referential disagree. High is riskier in severity (bigger minimum TNT), not in frequency. | code, user 2026-12-26 | kept |
+| YELT-15 | "x_log_linear" is the maximum of the linear and the log-linear interpolations (`yelt_functions.R`), not a log-linear interpolation as described; log(0) warnings are switched off and the NA set to 0. | Behaviour differs from its description. | code | kept |
+
+## Decisions for the Python migration
+
+Taken with the user. The headless R version keeps the original behaviour; these apply to the
+Python version or later.
+
+| ID | Decision | Linked | When |
+|----|----------|--------|------|
+| DEC-01 | Remove weighting 2 ("Update ELT weights from profile"): unusable in the code received (YELT-11, YELT-12) and not used. | YELT-11..14 | post-migration |
+| DEC-02 | If area profiles come back: the High floor becomes "TNT floor already given + 100 kg" instead of a fixed 100 kg. Document that High means riskier in severity, not in frequency. | YELT-14 | post-migration |
+| DEC-03 | Keep only the linear interpolation in Python. Spline and x_log_linear are never used in production (the ELT is built with every wanted TNT); they stay in the headless R version. | YELT-15 | Python migration |
+| DEC-04 | To discuss: compute the loss of the drawn TNT directly instead of building an ELT and interpolating in it. See "Topics to discuss" below. | ELT-03 | post-migration, to discuss |
+
+### Topics to discuss
+
+**ELT run time (ELT-03) and direct loss computation (DEC-04).** Notes from reading
+`elt/2 - vulnerability_property.R` and `stochLossCalculation` (`start/0 - functions_vulnerability.R`):
+
+- The ELT costs (grid points x TNT values) loss computations. The YELT draws about
+  (years x frequency) events. With 500 000 years: about 50 000 terrorism events (frequency
+  ~0.1), but millions for gas leak (mean 4 per year). Direct computation saves work only when
+  there are fewer events than grid points x TNT values, so mostly for terrorism. The ELT is
+  also reused across YELT runs (seeds, supplementation, sensitivities) and by the visualisation.
+- Direct computation removes the interpolation error (TE test: linear mean 263.0 vs spline 265.7).
+- Likely hot spots, to confirm by profiling: for each grid point and each TNT, the sites in the
+  bounding box are searched by a full scan of the portfolio (`PTF2$SITE[Latitude > ... ]`,
+  i.e. grid points x TNT x sites comparisons); per-row `lapply`/`apply` on distances; one
+  temporary CSV per batch, read back and merged, then the final `fwrite`. The CSV writes are
+  probably not the main cost (data.table `fwrite`/`fread` are fast) but they are measured, not guessed.
+- Leads: a spatial index (grid cells or k-d tree) to find the sites within the maximum radius;
+  skip grid points with no site within the radius (loss 0); vectorise distance, overpressure
+  and damage ratio over all (point, site) pairs; compute the losses in memory and write once;
+  cache (point, TNT) losses if direct computation is chosen.
+- First step: profile one real entity (time per block: site search, vulnerability, financial
+  terms, I/O) before choosing.
 
 ## Visualisation
 
