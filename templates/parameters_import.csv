@@ -1,0 +1,29 @@
+PARAMETER,VALUE
+# Step 1 - Import Clymene data. Run: Rscript run_import.R parameters_import.csv,
+# Lines starting with # are ignored. An empty VALUE means the default (see README).,
+# --- Common ---,
+output_folder,C:/TC/outputs
+entity_name,AXA
+# peril: Terrorism | Conflagration,
+peril,Terrorism
+currency,EUR
+# --- Exposure ---,
+exposure_folder,C:/TC/inputs/ofiles
+# Optional: Notus cube (CSV) for the AXA XL exposure. Empty = no Notus.,
+notus_cube,
+# Conflagration only: Gaz leak | Industrial site failure,
+conflagration_peril,
+# Optional: force the Clymene peril iso2 code. Empty = from the o-files.,
+clymene_peril_iso2,
+# Number of sites per mapping file. Default 1000000.,
+site_file_split,1000000
+# Industrial site failure only: extraction threshold. Default 10000000.,
+industrial_extraction_threshold,10000000
+# --- Mapping ---,
+# default = one pass with the default SEGMENT / STEC_LOB / MULTISITE (recommended).,
+# custom = two passes. Pass 1: leave mapping_folder and import_output_folder empty.,
+# Pass 2: mapping_folder = the edited copy of Segment_and_STEC_LoBs_mapping_r,
+# and import_output_folder = the output folder of pass 1.,
+mapping_mode,default
+mapping_folder,
+import_output_folder,

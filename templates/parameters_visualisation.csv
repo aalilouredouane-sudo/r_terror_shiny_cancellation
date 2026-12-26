@@ -1,0 +1,22 @@
+PARAMETER,VALUE
+# Data visualisation. Run: Rscript run_visualisation.R parameters_visualisation.csv,
+# Lines starting with # are ignored. Set at least one visualise_* to TRUE.,
+# --- Common ---,
+output_folder,C:/TC/outputs
+entity_name,AXA
+# peril: Terrorism | Conflagration,
+peril,Terrorism
+currency,EUR
+# --- What to draw ---,
+visualise_exposure,TRUE
+visualise_elt,TRUE
+visualise_weighted_maps,FALSE
+# --- Inputs (only those needed by the maps asked) ---,
+# Exposure maps: mapped_exposure_folder and area_folder.,
+mapped_exposure_folder,C:/TC/outputs/<import run>/Inputs/Exposures
+area_folder,C:/TC/inputs/areas
+# ELT maps: elt_folder. Weighted maps: elt_folder and area_folder.,
+elt_folder,C:/TC/outputs/<elt run>/ELT/ELT_Central
+weight_referential_file,
+# Conflagration ELT only: Gaz leak | Industrial site failure. Default Gaz leak.,
+elt_conflagration_type,

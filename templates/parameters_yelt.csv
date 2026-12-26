@@ -1,0 +1,43 @@
+PARAMETER,VALUE
+# Step 3 - YELT. Run: Rscript run_yelt.R parameters_yelt.csv,
+# Lines starting with # are ignored. An empty VALUE means the default (see README).,
+# --- Common ---,
+output_folder,C:/TC/outputs
+entity_name,AXA
+# peril: Terrorism | Conflagration,
+peril,Terrorism
+currency,EUR
+# --- Inputs ---,
+# ELT/ELT_Central folder of the ELT output.,
+elt_folder,C:/TC/outputs/<elt run>/ELT/ELT_Central
+area_folder,C:/TC/inputs/areas
+hazard_folder,C:/TC/inputs/hazard
+mapping_clymene_file,C:/TC/inputs/Mapping_Clymene_STECLoB.csv
+# Optional weight referential (xlsx). Empty = www/WEIGHTS_DISTRIBUTION.xlsx of the tool.,
+weight_referential_file,
+# --- Simulation ---,
+yelt_trials,500000
+# weighting: 0 = equiprobable / 1 = predefined weights / 2 = from area profiles (does not work: KNOWN_ISSUES YELT-11/12),
+weighting,0
+# interpolation: linear | spline | x_log_linear. Only linear is used in production.,
+interpolation,linear
+# Severity floor [kg TNT]. Default 0.,
+severity_floor,0
+# Portfolio Growth Factor (PGF) - Portfolio Exposure Adjustment (PEA) - Data Quality Risk (DQR). 0 = none.,
+pgf,0
+pea,0
+dqr,0
+# Losses below this amount are neglected. Default 50000.,
+loss_materiality_threshold,50000
+# Correlation coefficient for miss factors. Default 0.00.,
+mf_correlation,0.00
+start_event_id,1
+save_full_yelt,FALSE
+# --- Supplementation ---,
+run_supplementation,FALSE
+supplementation_folder,
+# supplementation_format: English | French | German,
+supplementation_format,English
+supplementation_correlation,0.75
+# Fitted LoBs: CSV with columns LoBName and Dist (template supplementation_distributions.csv).,
+supplementation_distributions,

@@ -1,0 +1,30 @@
+PARAMETER,VALUE
+# Step 2 - ELT. Run: Rscript run_elt.R parameters_elt.csv,
+# Lines starting with # are ignored. An empty VALUE means the default (see README).,
+# --- Common ---,
+output_folder,C:/TC/outputs
+entity_name,AXA
+# peril: Terrorism | Conflagration,
+peril,Terrorism
+currency,EUR
+# --- Inputs ---,
+# Inputs/Exposures folder of the import output (holds one *Model_inputs_ready.RData).,
+mapped_exposure_folder,C:/TC/outputs/<import run>/Inputs/Exposures
+# Terrorism and gas leak: the area files. Industrial site failure: the Industrial_sites_areas folder of the import output.,
+area_folder,C:/TC/inputs/areas
+# Conflagration only: Gaz leak | Industrial site failure,
+conflagration_peril,
+# --- Model ---,
+# tonnage_resolution: as FY20 | 8 | 12 | 25 | 50 | 100 | Unknown. Default 12.,
+tonnage_resolution,12
+# Damage ratio threshold (DR at or above it set to 1). Default 0.7.,
+dr_threshold,0.7
+# Area grid resolution [m]. Default 200.,
+area_grid_resolution,200
+# Industrial site failure only: site surface and grid resolution [m]. Defaults 200 and 40.,
+industrial_site_surface,200
+industrial_grid_resolution,40
+# --- Performance ---,
+# threads: number of cores (0 = all logical cores minus 2). job_size: grid points per job. Defaults 0 and 50.,
+threads,0
+job_size,50

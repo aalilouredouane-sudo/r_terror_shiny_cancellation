@@ -142,6 +142,21 @@ script's helpers (`rm(list=ls(all=TRUE))`), and the supplementation test placed 
 YELT click stopped with "could not find function gb" (after the outputs were written).
 The parameter is now read before the click.
 
+## Parameter templates
+
+The templates of `templates/` list every parameter with its default value written out. They
+were filled with the test values (paths, CHE, CHF, 50 000 trials, weighting 1) and run
+headless. The reference is the earlier headless run with the short test file (defaults left
+out), itself identical to Shiny.
+
+| ID | Objective | Expected | Result |
+|----|-----------|----------|--------|
+| TPL-01 | The 4 templates are read by `hl_read_params` (comment lines, empty values) | no error | 13 / 14 / 25 / 12 parameters read (import / ELT / YELT / visualisation) |
+| TPL-02 | Terrorism import from `parameters_import.csv` vs import run `25-12-26_15-47-13` | same outputs | 2 identical, 2 equal (xlsx), 2 html skipped |
+| TPL-03 | Terrorism YELT from `parameters_yelt.csv` vs YELT run `25-12-26_19-30-54` | same outputs | 26 identical, 1 equal (xlsx) |
+
+So the defaults written in the templates are the defaults of the runners.
+
 ## Data visualisation
 
 `run_visualisation.R` against the original "Data visualisation" tab
