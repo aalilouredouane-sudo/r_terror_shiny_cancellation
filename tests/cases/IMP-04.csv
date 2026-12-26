@@ -1,0 +1,7 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Terrorism
+exposure_folder,{IN}/terrorism/ofiles
+notus_cube,{IN}/terrorism/notus_FAKE/Notus_cube_FAKE.csv

@@ -4,7 +4,7 @@ Bugs and limits found while removing the Shiny interface. They are **kept as the
 the headless version (same behaviour as the original tool), unless the "Headless" column
 says otherwise. They are to be dealt with during the Python migration.
 
-Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the user guide
+Sources: reading of the code, parity tests (`tests/evidence/TEST_REPORT.md`, `tests/evidence/earlier/earlier_tests.md`) and the user guide
 (FY26 R Shiny user guide).
 
 ## Model limits
@@ -35,6 +35,7 @@ Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the 
 | IMP-16 | Notus cube: a coverage row written twice makes several rows for the site, then the merge with the mapping files multiplies them (4 rows in the test). | Exposure counted several times, without warning. | test, both | kept |
 | IMP-17 | Notus cube: the coverage extraction `GulExposure[Coverage=="B"]` depends on the dplyr version (dplyr 0.8 requires exactly one value per site, dplyr >= 1.0 accepts 0 or several). | Same cube, different behaviour depending on the installed dplyr. | code | kept |
 | IMP-18 | Notus cube: sites of the cube that are not in the exposure are ignored, and the cube is not reconciled with the Clymene values (TIV, NIV are taken as they are). | No reconciliation report although the cube is meant for exposure reconciliation (user guide). | test, both | kept |
+| IMP-19 | Custom mapping files saved by Excel with French settings: the `;` separator, Windows line endings, Windows-1252 and UTF-8 with BOM are read correctly (`fread`), but Excel writes MULTISITE as `VRAI`/`FAUX`. The column becomes text and the ELT tests `MULTISITE==TRUE`. | Multisite sites silently treated as single sites (test: 37 multisite sites, 0 treated as such). Excel in another language (`WAHR`, `VERO`) should behave the same (not tested). | test IMP-20..22, both (`tests/evidence/proofs/IMP-22_multisite_count.txt`) | kept |
 
 ## ELT (step 2)
 
@@ -43,6 +44,7 @@ Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the 
 | ELT-01 | Parallel ELT: once, industrial site 23 came out incomplete (15 rows instead of 420), with no error. Run again, it was identical to the reference. Lead: the merge of the temporary files `tmp_<area>_<TNT>_<j>.csv`. | Silent loss of ELT rows. | test | kept |
 | ELT-02 | `elt/2 - advance_inputs.R` (gas leak): `Epicenter_impact<-5000` is a local assignment (`<-` instead of `<<-`). | The value is not used outside the script. | code | kept |
 | ELT-03 | Run time: several hours on a real entity (user guide). | Main pain point of the tool. | user | kept |
+| ELT-04 | The resolution choice "Unknown" (ui.R `elt_number_tonnage`) is not handled by `elt/2 - advance_inputs.R`: `as.integer("Unknown")` is NA. | Stops at once ("'length.out' must be a non-negative number"). | test ELT-09, both | kept |
 
 ## YELT (step 3)
 
@@ -63,6 +65,16 @@ Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the 
 | YELT-13 | Weighting 2: the user guide names the profile "Highrisk", the Clymene referential (`YELT_AREA_PROFILE`) names it "High". A profile missing from the referential is forced to Neutral without warning. | A user following the guide loses the profile. | code (not testable, see YELT-12) | kept |
 | YELT-14 | With the default referential, High has the same weight as Neutral (absolute 1); only its TNT floor differs (100 kg). The user guide says these points "have a higher probability to see an event". | Guide and default referential disagree. High is riskier in severity (bigger minimum TNT), not in frequency. | code, user 2026-12-26 | kept |
 | YELT-15 | "x_log_linear" is the maximum of the linear and the log-linear interpolations (`yelt_functions.R`), not a log-linear interpolation as described; log(0) warnings are switched off and the NA set to 0. | Behaviour differs from its description. | code | kept |
+| YELT-16 | A frequency file with a zero frequency is not checked. | Stops ("object 'Freq' not found"). | test YLT-07, both | kept |
+| YELT-17 | The severity cap is not checked against the ELT: a cap above the largest TNT of the ELT, or a floor above the cap, gives NA TNT columns. | Stops ("column(s) not found: NA"), with no message on the cause. | test YLT-10, YLT-12, both | kept |
+| YELT-18 | Every area of the allocation needs a frequency file and an ELT; the tool does not check it. | Stops ("argument is of length zero"). | test YLT-18, YLT-19, both | kept |
+| YELT-19 | With weighting 1, an area name missing from the OSM weight referential is not reported. | Stops ("attempt to select less than one element in get1index"). | test YLT-20, both | kept |
+| YELT-20 | The ELTs of all areas must have the same LoB columns (`rbind` without `fill`). A LoB present in one area only is not handled. | Stops ("Item 2 has 13 columns, inconsistent with item 1"). | test YLT-24, both | kept |
+| YELT-21 | `catfile_target_size` is fixed at 50 000 (`start/0 - inialization_variable.R`) and the downsizing keeps one year every `yelt_trials / 50000`. `yelt_trials` must be a multiple of 50 000; this is neither checked nor written in the user guide. | Any other value stops at the downsizing ("invalid 'times' value"), after the whole simulation. | test YLT-34 (12 345), YLT-35 (1 000), both | kept |
+| YELT-22 | Industrial YELT: the entity must rename the `SevXX` of the allocation (user, 2026-12-26). Not renamed, it is not checked. | Stops ("Non-numeric argument to mathematical function"). | test YLT-46, both | kept |
+| YELT-23 | Supplementation: a property / non-property correlation of 1 is not checked. | Stops ("the correlation matrix is not positive semi definite"). | test SUP-09, both | kept |
+| YELT-24 | Supplementation with custom LoBs: `LoB_step2` is incremented twice per LoB, at the end of `supplementation/3 - fit_custom.R` (`LoB_step2<<-LoB_step2+1`) and in the loop of `3 - aoc_supplementation.R`. Only custom LoBs 1, 3, 5... are loaded. | With 2 custom LoBs or more: stops in `random_loss_generator.R` ("length of 'dimnames' [2] not equal to array extent"). Only one custom LoB works. | test SUP-15, both (log: only Supp_Life loaded) | kept |
+| YELT-25 | A LoB of the ELT missing from the Clymene mapping: the check of `report_downsizing_functions.R` (line 192) is wrapped in `try()`, so it only prints "LoB mapping is not valid, please contact GRM" and the run goes on. | Catfiles written without the losses of that LoB, run ends normally (test: -31 102 on the Property catfile). In Shiny the message is only in the R console. | test YLT-26, both (`tests/evidence/proofs/YLT-26_unmapped_lob.txt`) | kept |
 
 ## Decisions for the Python migration
 

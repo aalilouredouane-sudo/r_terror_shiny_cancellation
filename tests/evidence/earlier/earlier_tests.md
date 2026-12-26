@@ -1,4 +1,8 @@
-# Parity evidence: original Shiny tool vs headless runner
+# Earlier parity tests (before the test catalogue)
+
+These tests were run one by one while the Shiny interface was removed, before the test
+catalogue (`tests/catalogue.csv`). They are kept as history; every case is run again by the
+catalogue, see `../TEST_REPORT.md`. The csv files of this folder are their comparison reports.
 
 Reference = the original `server.R`, driven through `shiny::testServer` by
 `tests/run_shiny_reference.R`. Headless = `run_import.R`, `run_elt.R`, `run_yelt.R`.

@@ -25,13 +25,26 @@ hl_load_packages <- function(app_dir) {
   # data.table >= 1.14 reads an ELT loss column whose first rows are all 0 as
   # text, and the YELT interpolation fails.
   if (getRversion() >= "3.6.0") {
-    message("[headless] WARNING: R ", getRversion(), " is used; the reference version of the tool is R 3.5.2. Results or behaviour may differ.")
+    hl_warn("R ", getRversion(), " is used; the reference version of the tool is R 3.5.2. Results or behaviour may differ.")
   }
   installed <- rownames(installed.packages())
   missing   <- setdiff(hl_required_packages, c(installed, "DistributionS4"))
   if (length(missing) > 0) {
     stop("Missing R packages: ", paste(missing, collapse = ", "))
   }
+  # warnings while loading (e.g. masked functions, X11 not available) go to the
+  # log, not to the console
+  hl_load_warnings <<- character(0)
+  withCallingHandlers(hl_attach_packages(app_dir, installed),
+                      warning = function(w) {
+                        hl_load_warnings <<- c(hl_load_warnings, conditionMessage(w))
+                        invokeRestart("muffleWarning")
+                      })
+  # server.R line 9 (shiny.maxRequestSize is irrelevant without Shiny)
+  options(scipen = 20)
+}
+
+hl_attach_packages <- function(app_dir, installed) {
   for (p in hl_required_packages) {
     if (p == "DistributionS4" && !("DistributionS4" %in% installed)) {
       # Internal AXA package not available: load the recoded functions of the
@@ -41,14 +54,13 @@ hl_load_packages <- function(app_dir) {
       env <- new.env(parent = globalenv())
       sys.source(fallback, envir = env)
       attach(env, name = "DistributionS4_fallback", warn.conflicts = FALSE)
-      message("[headless] DistributionS4 not installed: recoded fallback loaded (", fallback, ")")
+      hl_warn("DistributionS4 is not installed: the recoded fallback is used (", fallback, ").")
       next
     }
     suppressPackageStartupMessages(library(p, character.only = TRUE))
   }
-  # server.R line 9 (shiny.maxRequestSize is irrelevant without Shiny)
-  options(scipen = 20)
 }
+hl_load_warnings <- character(0)
 
 #-------------------------------------------------------------- parameters ----
 # Parameter file: csv with columns PARAMETER,VALUE (other columns ignored).
@@ -92,6 +104,18 @@ hl_get_bool <- function(params, name, default = FALSE) {
   toupper(v) %in% c("T", "TRUE")
 }
 
+# Numeric parameters: checked before the run (the scripts convert them with
+# as.double / as.integer as server.R did, which would silently give NA).
+hl_check_numbers <- function(params, names) {
+  for (n in names) {
+    v <- hl_get(params, n, required = FALSE)
+    if (v != "" && is.na(suppressWarnings(as.numeric(v)))) {
+      stop("Parameter '", n, "' must be a number, got '", v, "'")
+    }
+  }
+  invisible(TRUE)
+}
+
 hl_check_choice <- function(value, name, choices) {
   if (!(value %in% choices)) {
     stop("Parameter '", name, "' must be one of: ", paste(choices, collapse = " | "), " (got '", value, "')")
@@ -101,12 +125,12 @@ hl_check_choice <- function(value, name, choices) {
 
 hl_check_dir <- function(path, name) {
   if (!dir.exists(path)) stop("Folder of parameter '", name, "' not found: ", path)
-  path
+  invisible(path)
 }
 
 hl_check_file <- function(path, name) {
   if (!file.exists(path) || dir.exists(path)) stop("File of parameter '", name, "' not found: ", path)
-  path
+  invisible(path)
 }
 
 #----------------------------------------------------------- output folder ----
@@ -147,23 +171,80 @@ hl_create_output <- function(output_root, input_paths) {
 }
 
 #------------------------------------------------------------------ logging ---
-hl_start_log <- function(global_output, run_name) {
+# Console and log file:
+#   - the log file (headless_<run>_log.txt in the run folder) receives
+#     everything: the runner messages and all the output of the model scripts;
+#   - the console only shows the runner messages (hl_step), the warnings of the
+#     runner and the errors.
+# The model scripts print with print()/cat() (standard output): sink() sends it
+# to the log only. The runner messages are written to the log with cat() and to
+# the console with message() (standard error, not sunk).
+# The model scripts also send a few messages (dplyr "summarise()" notes):
+# hl_source() runs a script and writes its messages to the log.
+# Note: the parallel workers of the ELT write directly to the terminal
+# (makeCluster(outfile = "") in elt/2 - vulnerability_property.R); their lines
+# appear in the console, not in the log.
+hl_log <- NULL   # list(con, file, t0) while a log is open
+
+hl_now <- function() format(Sys.time(), "%H:%M:%S")
+
+# Runner message: console + log.
+hl_step <- function(...) {
+  txt <- paste0("[", hl_now(), "] ", paste0(..., collapse = ""))
+  message(txt)
+  if (!is.null(hl_log)) cat("\n", txt, "\n", sep = "")
+  invisible(txt)
+}
+
+# Runner warning: console + log.
+hl_warn <- function(...) {
+  txt <- paste0("WARNING: ", paste0(..., collapse = ""))
+  message(txt)
+  if (!is.null(hl_log)) cat("\n", txt, "\n", sep = "")
+  invisible(txt)
+}
+
+# source() of a model script, its messages written to the log (not the console).
+hl_source <- function(file) {
+  withCallingHandlers(source(file),
+                      message = function(m) {
+                        cat(conditionMessage(m))
+                        invokeRestart("muffleMessage")
+                      })
+}
+
+hl_format_duration <- function(secs) {
+  if (secs < 60) return(paste(round(secs, 1), "s"))
+  if (secs < 3600) return(paste(round(secs / 60, 1), "min"))
+  paste(round(secs / 3600, 2), "h")
+}
+
+hl_start_log <- function(global_output, run_name, t0 = Sys.time()) {
   log_file <- paste0(global_output, "/headless_", run_name, "_log.txt")
   con <- file(log_file, open = "wt")
-  sink(con, split = TRUE)
+  sink(con)
+  hl_log <<- list(con = con, file = log_file, t0 = t0)
   cat("Run      :", run_name, "\n")
-  cat("Started  :", format(Sys.time()), "\n")
+  cat("Started  :", format(t0), "\n")
   cat("R        :", R.version.string, "\n")
-  cat("Output   :", global_output, "\n\n")
+  cat("Output   :", global_output, "\n")
+  if (length(hl_load_warnings) > 0) {
+    cat("\nWarnings while loading the packages:\n")
+    cat(paste0("  ", hl_load_warnings), sep = "\n")
+  }
+  message("Output : ", global_output)
+  message("Log    : ", log_file)
   invisible(con)
 }
 
-hl_stop_log <- function(con, t0) {
-  runtime <- as.numeric(Sys.time()) - as.numeric(t0)
+hl_stop_log <- function() {
+  secs <- as.numeric(Sys.time()) - as.numeric(hl_log$t0)
   cat("\nFinished :", format(Sys.time()), "\n")
-  cat("Run time :", if (runtime < 60) paste(round(runtime, 2), "secs") else paste(round(runtime / 60, 2), "min"), "\n")
+  cat("Run time :", hl_format_duration(secs), "\n")
   sink()
-  close(con)
+  close(hl_log$con)
+  message("[", hl_now(), "] Done in ", hl_format_duration(secs), ".")
+  hl_log <<- NULL
 }
 
 #------------------------------------------------------- runner state ---------
@@ -188,8 +269,9 @@ hl_persist <- function(extra = character(0)) {
   invisible(nm)
 }
 
+# Copy of the parameter file in the run folder.
 hl_copy_params <- function(params, global_output) {
-  file.copy(attr(params, "file"), paste0(global_output, "/headless_parameters_", basename(attr(params, "file"))))
+  invisible(file.copy(attr(params, "file"), paste0(global_output, "/headless_parameters_", basename(attr(params, "file")))))
 }
 
 #------------------------------------------------------------ start_launch ----
@@ -204,8 +286,8 @@ hl_start_launch <- function(app_dir, global_output, entity_name, peril_choice, l
   # some scripts use paths relative to it (e.g. "www/WEIGHTS_DISTRIBUTION.xlsx").
   setwd(app_dir)
 
-  source(paste0(app_dir, "/start/0 - inialization_variable.R"))
-  source(paste0(app_dir, "/start/0 - functions_load_gross_clymene_exposure.R"))
+  hl_source(paste0(app_dir, "/start/0 - inialization_variable.R"))
+  hl_source(paste0(app_dir, "/start/0 - functions_load_gross_clymene_exposure.R"))
 
   AOC   <<- "No"
   ELT1x <<- "No"
@@ -263,13 +345,21 @@ hl_common_params <- function(params) {
 }
 
 #----------------------------------------------------------- error report ----
-# On error, print where it happened (last calls), so that the log is useful.
+# On error: R has already printed the error message in the console. The
+# handler writes the message and the last calls (where it happened) to the log,
+# closes it and quits with status 1.
 options(error = function() {
-  calls <- sys.calls()
-  txt <- vapply(calls, function(cl) paste(deparse(cl, nlines = 1L, width.cutoff = 150L), collapse = ""), "")
-  txt <- txt[!grepl("^(local|eval|withVisible|source|function|withCallingHandlers|doTryCatch|tryCatch)", txt)]
-  cat("\n[headless] Error call stack (most recent last):\n")
-  cat(paste0("  ", utils::tail(txt, 12)), sep = "\n")
+  if (!is.null(hl_log)) {
+    calls <- sys.calls()
+    txt <- vapply(calls, function(cl) paste(deparse(cl, nlines = 1L, width.cutoff = 150L), collapse = ""), "")
+    txt <- txt[!grepl("^(local|eval|withVisible|source|function|withCallingHandlers|doTryCatch|tryCatch)", txt)]
+    cat("\nERROR:", geterrmessage())
+    cat("Call stack (most recent last):\n")
+    cat(paste0("  ", utils::tail(txt, 12)), sep = "\n")
+    while (sink.number() > 0) sink()
+    close(hl_log$con)
+    message("[", hl_now(), "] Stopped with an error. Details in the log: ", hl_log$file)
+  }
   # developer option: HL_DEBUG_DUMP=<file> saves all frames for debugger()
   if (Sys.getenv("HL_DEBUG_DUMP") != "") {
     dump.frames("hl_dump", to.file = FALSE)

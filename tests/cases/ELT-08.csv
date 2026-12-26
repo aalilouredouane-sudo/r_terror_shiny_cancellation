@@ -1,0 +1,8 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Terrorism
+mapped_exposure_folder,{IN}/frozen/exposure_te
+area_folder,{IN}/cases/areas_te_geneva_only/areas
+tonnage_resolution,100

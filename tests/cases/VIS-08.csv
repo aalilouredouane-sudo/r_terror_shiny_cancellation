@@ -1,0 +1,12 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Conflagration
+visualise_exposure,TRUE
+visualise_elt,TRUE
+visualise_weighted_maps,FALSE
+mapped_exposure_folder,{IN}/frozen/exposure_cf_industrial
+area_folder,{IN}/conflagration_industrial/areas
+elt_folder,{IN}/frozen/elt_cf_industrial
+elt_conflagration_type,Industrial site failure

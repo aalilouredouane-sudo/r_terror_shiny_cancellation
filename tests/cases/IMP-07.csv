@@ -1,0 +1,7 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Terrorism
+exposure_folder,{IN}/terrorism/ofiles
+clymene_peril_iso2,CF

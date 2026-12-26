@@ -1,0 +1,146 @@
+id,group,step,peril,title,objective,source,expected,mode,check,allowed,needs,night
+IMP-01,IMP,import,TE,"Terrorism import, default mapping",Default one-pass import of the TE exposure,server.R icd_button + load_mapped_data_button,same RData and reports as Shiny,parity,,,,no
+IMP-02,IMP,import,CF gas,"Gas leak import, default mapping",Default import for the gas leak peril,server.R icd_button,same RData and reports as Shiny,parity,,,,no
+IMP-03,IMP,import,CF industrial,"Industrial import, default mapping",Default import for industrial site failure: Seveso 2 sites extracted as areas,server.R icd_button,"same RData, same Industrial_sites_areas (58 sites)",parity,,,,no
+IMP-04,IMP,import,TE,Notus cube,Net exposure of the XL sites read from a Notus cube,icd/1 - load_exposure_data_1.R; KNOWN_ISSUES MOD-01,same RData as Shiny,parity,,,,no
+IMP-05,IMP,import,TE,Notus cube with half of the sites,Sites missing from the cube,KNOWN_ISSUES IMP-15,same RData as Shiny (missing sites dropped without warning),parity,,,,no
+IMP-06,IMP,import,TE,Notus cube with zero net exposure,Net exposure 0 for every site,icd/1 - load_exposure_data_1.R,same RData as Shiny,parity,,,,no
+IMP-07,IMP,import,TE,Clymene peril iso2 forced,Terrorism exposure read with the conflagration Clymene peril code,ui.R icd_iso2_clymene,same behaviour as Shiny,parity,,,,no
+IMP-08,IMP,import,TE,Mapping files split in several files,site_file_split smaller than the number of sites (3 files),icd/1 - load_exposure_data_1.R,same RData as Shiny,parity,,,,no
+IMP-09,IMP,import,TE,Number of sites an exact multiple of site_file_split,Known bug: last file with an empty row,KNOWN_ISSUES IMP-01,both stop with 'Mapping uncomplete',parity,Mapping uncomplete,,,no
+IMP-10,IMP,import,CF industrial,No Seveso 2 site above the threshold,Industrial import when no site is extracted,KNOWN_ISSUES IMP-11,"both stop ('site_list_df' not found, KNOWN_ISSUES IMP-11)",parity,,,,no
+IMP-11,IMP,import,CF industrial,Low extraction threshold,More industrial sites extracted (threshold 1e6),icd/1 - load_exposure_data_1.R,same RData and areas as Shiny,parity,,,,no
+IMP-12,IMP,import,TE,"Custom mapping, pass 1",Pass 1 writes the mapping files and stops,run_import.R (no Shiny equivalent: Shiny waits for a click),"mapping files written, pass-1 state saved, next steps shown",hl_ok,pass 1 done,,,no
+IMP-13,IMP,import,TE,"Custom mapping, pass 2",RData built from edited mapping files,server.R load_mapped_data_button after editing,same RData as Shiny with the same edited files,parity,,,IMP-12,no
+IMP-14,IMP,import,TE,Custom mapping: new segment,50 sites moved to the segment 'Commercial',icd/1 - load_mapped_data.R,same RData as Shiny,parity,,,IMP-12,no
+IMP-15,IMP,import,TE,Custom mapping: multisite,30 sites flagged MULTISITE = TRUE,icd/1 - load_mapped_data.R,same RData as Shiny,parity,,,IMP-12,no
+IMP-16,IMP,import,TE,Custom mapping: spaces and underscores,SEGMENT and STEC_LOB cleaned by the tool,KNOWN_ISSUES IMP-05,same RData as Shiny,parity,,,IMP-12,no
+IMP-17,IMP,import,TE,Custom mapping: empty STEC_LOB,One empty STEC_LOB cell,KNOWN_ISSUES IMP-02,both stop with 'Mapping uncomplete',parity,Mapping uncomplete,,IMP-12,no
+IMP-18,IMP,import,TE,Custom mapping: site removed,One site removed from the mapping files,KNOWN_ISSUES IMP-03,same RData as Shiny (site dropped without warning),parity,,,IMP-12,no
+IMP-19,IMP,import,TE,Custom mapping: site duplicated,One site written twice,KNOWN_ISSUES IMP-04,same RData as Shiny (site counted twice),parity,,,IMP-12,no
+IMP-20,IMP,import,TE,Custom mapping saved by Excel (French),"Mapping files saved as 'CSV (point-virgule)': ';', Windows line endings, Windows-1252, VRAI/FAUX",icd/1 - load_mapped_data.R (fread); entities edit the files in Excel on Windows,same behaviour as Shiny,parity,,,IMP-12,no
+IMP-21,IMP,import,TE,"Custom mapping saved by Excel (French, CSV UTF-8)",Same as IMP-20 with UTF-8 and a byte order mark,icd/1 - load_mapped_data.R (fread); entities edit the files in Excel on Windows,same behaviour as Shiny,parity,,,IMP-12,no
+IMP-22,IMP,import,TE,Multisite flags saved by Excel (French),IMP-15 (30 multisite sites) saved by Excel: TRUE becomes VRAI,elt/2 - vulnerability_property.R (MULTISITE==TRUE),"same behaviour as Shiny; MULTISITE read as text, so no site is treated as multisite (KNOWN_ISSUES IMP-19)",parity,,,IMP-12,no
+ELT-01,ELT,elt,TE,"Terrorism ELT, 3 areas","Base ELT (Bern, Geneva, Zurich, 12 TNT)",server.R elt_button,same ELTs as Shiny,parity,,,,yes
+ELT-02,ELT,elt,CF gas,"Gas leak ELT, 3 areas",Base gas leak ELT,server.R elt_button,same ELTs as Shiny,parity,,,,yes
+ELT-03,ELT,elt,CF industrial,"Industrial ELT, 58 sites",Base industrial ELT,server.R elt_button,same ELTs as Shiny,parity,,,,yes
+ELT-04,ELT,elt,TE,Tonnage resolution as FY20,Number of TNT charges per point: as FY20,ui.R elt_number_tonnage,same ELT as Shiny,parity,,,,yes
+ELT-05,ELT,elt,TE,Tonnage resolution 8,Number of TNT charges per point: 8,ui.R elt_number_tonnage,same ELT as Shiny,parity,,,,yes
+ELT-06,ELT,elt,TE,Tonnage resolution 25,Number of TNT charges per point: 25,ui.R elt_number_tonnage,same ELT as Shiny,parity,,,,yes
+ELT-07,ELT,elt,TE,Tonnage resolution 50,Number of TNT charges per point: 50,ui.R elt_number_tonnage,same ELT as Shiny,parity,,,,yes
+ELT-08,ELT,elt,TE,Tonnage resolution 100,Number of TNT charges per point: 100,ui.R elt_number_tonnage,same ELT as Shiny,parity,,,,yes
+ELT-09,ELT,elt,TE,Tonnage resolution Unknown,Number of TNT charges per point: Unknown,ui.R elt_number_tonnage,"both stop ('length.out', KNOWN_ISSUES ELT-04)",parity,,,,yes
+ELT-10,ELT,elt,TE,DR threshold 0.5,Total destruction from a damage ratio of 0.5,ui.R elt_dr_treshold,same ELT as Shiny,parity,,,,yes
+ELT-11,ELT,elt,TE,DR threshold 1,No forced total destruction,ui.R elt_dr_treshold,same ELT as Shiny,parity,,,,yes
+ELT-12,ELT,elt,TE,Area grid 100 m,Finer grid,ui.R elt_area_grid,same ELT as Shiny,parity,,,,yes
+ELT-13,ELT,elt,TE,Area grid 400 m,Coarser grid,ui.R elt_area_grid,same ELT as Shiny,parity,,,,yes
+ELT-14,ELT,elt,TE,"One thread, small jobs","Parallel settings (1 core, 10 points per job)","ui.R elt_multithread, elt_eachthread",same ELT as Shiny (and as ELT-01 for Geneva),parity,,,,yes
+ELT-15,ELT,elt,TE,Area with a single point,Area file with one point,elt/2 - vulnerability_property.R,same behaviour as Shiny,parity,,,,yes
+ELT-16,ELT,elt,TE,Area without exposure,No site within the impact radius,elt/2 - vulnerability_property.R,same behaviour as Shiny (zero losses),parity,,,,yes
+ELT-17,ELT,elt,TE,Area profiles in the area file,Points with the profiles High and NoCloseSite,elt/2 - retreatement_elt_first.R,same ELT as Shiny (profiles copied in the ELT),parity,,,,yes
+ELT-18,ELT,elt,CF gas,"Gas leak ELT, Geneva",Gas leak on one area,server.R elt_button,same ELT as Shiny,parity,,,,yes
+ELT-19,ELT,elt,CF industrial,"Industrial ELT, other site surface and grid","Site surface 100, grid 20, on 5 sites","ui.R elt_indus_surface, elt_indus_grid",same ELT as Shiny,parity,,,,yes
+ELT-20,ELT,elt,TE,ELT from a custom mapping with a new segment,Exposure of IMP-14 (segment Commercial),elt/2 - vulnerability_property.R,"same ELT as Shiny, with Commercial loss columns",parity,,,IMP-14,yes
+YLT-01,YLT,yelt,TE,"Terrorism YELT, predefined weights","Base TE YELT (weighting 1, linear)",server.R yelt_button,same catfiles and reports as Shiny,parity,,,,no
+YLT-02,YLT,yelt,TE,Equiprobable weights,weighting 0,yelt/3 - yelt_generation.R,same outputs as Shiny,parity,,,,no
+YLT-03,YLT,yelt,TE,Spline interpolation,interpolation spline,yelt/3 - yelt_functions.R,same outputs as Shiny,parity,,,,no
+YLT-04,YLT,yelt,TE,x_log_linear interpolation,interpolation x_log_linear,KNOWN_ISSUES YELT-15,same outputs as Shiny,parity,,,,no
+YLT-05,YLT,yelt,TE,Poisson frequency,mean = var (Poisson instead of negative binomial),yelt/3 -load_hazard_generators.R,same outputs as Shiny,parity,,,,no
+YLT-06,YLT,yelt,TE,High frequency,Mean 2 events a year,yelt/3 - yelt_functions.R,same outputs as Shiny,parity,,,,no
+YLT-07,YLT,yelt,TE,Zero frequency,No event simulated,yelt/3 - yelt_functions.R,"both stop ('Freq' not found, KNOWN_ISSUES YELT-16)",parity,,,,no
+YLT-08,YLT,yelt,TE,Uniform severity only,Weight 1 on the uniform part,start/0 - inialization_variable.R r_sev,same outputs as Shiny,parity,,,,no
+YLT-09,YLT,yelt,TE,GPD severity only,Weight 1 on the GPD part,start/0 - inialization_variable.R r_sev,same outputs as Shiny,parity,,,,no
+YLT-10,YLT,yelt,TE,Severity cap above the ELT,"TNT up to 100 000 kg, ELT up to 20 001 kg",yelt/3 - yelt_functions.R (interpolation outside the ELT),"both stop ('column(s) not found: NA', KNOWN_ISSUES YELT-17)",parity,,,,no
+YLT-11,YLT,yelt,TE,Severity floor 100 kg,TNT drawn above 100 kg,ui.R yelt_severity_floor,same outputs as Shiny,parity,,,,no
+YLT-12,YLT,yelt,TE,Severity floor above the cap,"Floor 50 000 kg, cap 20 001 kg",yelt/3 - yelt_functions.R,"both stop ('column(s) not found: NA', KNOWN_ISSUES YELT-17)",parity,,,,no
+YLT-13,YLT,yelt,TE,Two RunIDs,Two allocation rows: two YELT programs,yelt/3 - yelt_generation.R,same outputs as Shiny (two catfile sets),parity,,,,no
+YLT-14,YLT,yelt,TE,Two macro zones,Geneva in a second frequency zone (FRA),yelt/3 - yelt_functions.R,same outputs as Shiny,parity,,,,no
+YLT-15,YLT,yelt,TE,Two severity types,Geneva with its own severity,yelt/3 - yelt_functions.R,same outputs as Shiny,parity,,,,no
+YLT-16,YLT,yelt,TE,Area with a zero weight,Bern never hit,yelt/3 - yelt_generation.R,same outputs as Shiny,parity,,,,no
+YLT-17,YLT,yelt,TE,Allocation weights below 1,Weights summing to 0.6,yelt/3 - yelt_generation.R,same behaviour as Shiny,parity,,,,no
+YLT-18,YLT,yelt,TE,Macro zone without frequency file,Zone XXX in the allocation,yelt/3 - yelt_functions.R,"both stop ('argument is of length zero', KNOWN_ISSUES YELT-18)",parity,,,,no
+YLT-19,YLT,yelt,TE,Area without ELT,"Lausanne in the allocation, no ELT",yelt/3 - yelt_functions.R,"both stop ('argument is of length zero', KNOWN_ISSUES YELT-18)",parity,,,,no
+YLT-20,YLT,yelt,TE,Area name not in the OSM referential,"Geneva renamed AreaOne, weighting 1",yelt/3 - yelt_generation.R (cities_referential),"both stop ('get1index', KNOWN_ISSUES YELT-19)",parity,,,,no
+YLT-21,YLT,yelt,TE,High profile in the ELT,10 Geneva points High: TNT floor 100 kg with weighting 1,"KNOWN_ISSUES YELT-14, DEC-02",same outputs as Shiny,parity,,,,no
+YLT-22,YLT,yelt,TE,Custom weight referential,Airports weight 0.5 in Western Europe,ui.R yelt_weight_ref,same outputs as Shiny,parity,,,,no
+YLT-23,YLT,yelt,TE,Two segments,Engineering LoBs in their own segment,yelt/3 - report_downsizing.R,same outputs as Shiny (one catfile per segment),parity,,,,no
+YLT-24,YLT,yelt,TE,LoB missing from one ELT,One loss column missing in Bern,yelt/3 - retreatement_yelt_first.R,"both stop ('inconsistent' columns, KNOWN_ISSUES YELT-20)",parity,,,,no
+YLT-25,YLT,yelt,TE,Mapping LoB not in the ELT,Extra row in the Clymene mapping,KNOWN_ISSUES YELT-01,both stop ('.SDcols are not column names'),parity,SDcols,,,no
+YLT-26,YLT,yelt,TE,ELT LoB not mapped,A LoB of the ELT missing from the mapping,yelt/3 - report_downsizing.R,"same outputs as Shiny: message 'LoB mapping is not valid' but the run goes on, LoB left out (KNOWN_ISSUES YELT-25)",parity,,,,no
+YLT-27,YLT,yelt,TE,Two keys mapped to one catfile LoB,GS mapped to US,yelt/3 - report_downsizing.R,same outputs as Shiny,parity,,,,no
+YLT-28,YLT,yelt,TE,Adjustment factors,"PGF 0.1, PEA 0.05, DQR 0.02","ui.R yelt_pgf, yelt_pea, yelt_drq",same outputs as Shiny,parity,,,,no
+YLT-29,YLT,yelt,TE,Materiality threshold 0,Every loss kept,ui.R yelt_simulated_losses,same outputs as Shiny,parity,,,,no
+YLT-30,YLT,yelt,TE,Very high materiality threshold,Every loss neglected (1e12),ui.R yelt_simulated_losses,same behaviour as Shiny,parity,,,,no
+YLT-31,YLT,yelt,TE,Miss factor correlation without supplementation,mf_correlation 0.5,ui.R yelt_correl_miss_factors,same outputs as Shiny,parity,,,,no
+YLT-32,YLT,yelt,TE,First event ID,start_event_id 1000,ui.R event_id_start,same outputs as Shiny,parity,,,,no
+YLT-33,YLT,yelt,TE,Full-size YELT saved,save_full_yelt TRUE,ui.R yelt_save_full,same outputs as Shiny,parity,,,,no
+YLT-34,YLT,yelt,TE,Number of years not round,12 345 years,yelt/3 - report_downsizing.R,"both stop ('invalid times value', KNOWN_ISSUES YELT-21)",parity,,,,no
+YLT-35,YLT,yelt,TE,Small number of years,1 000 years,yelt/3 - report_downsizing.R,"both stop ('invalid times value', KNOWN_ISSUES YELT-21)",parity,,,,no
+YLT-36,YLT,yelt,TE,Production number of years,500 000 years (default),ui.R yelt_number_trial,same outputs as Shiny,parity,,,,no
+YLT-37,YLT,yelt,TE,"Weighting 2, GRM column order",Update ELT weights from the area profiles,"KNOWN_ISSUES YELT-11, YELT-12",both stop (weighting 2 unusable),parity,Error,,,no
+YLT-38,YLT,yelt,TE,"Weighting 2, GRM order, profile Highrisk",Update ELT weights from the area profiles,"KNOWN_ISSUES YELT-11, YELT-12",both stop (weighting 2 unusable),parity,Error,,,no
+YLT-39,YLT,yelt,TE,"Weighting 2, column order expected by the code",Update ELT weights from the area profiles,"KNOWN_ISSUES YELT-11, YELT-12",both stop (weighting 2 unusable),parity,Error,,,no
+YLT-40,YLT,yelt,TE,"Weighting 2, expected order, profile Highrisk",Update ELT weights from the area profiles,"KNOWN_ISSUES YELT-11, YELT-12",both stop (weighting 2 unusable),parity,Error,,,no
+YLT-41,YLT,yelt,CF gas,Gas leak YELT,Base gas leak YELT (weighting 0),server.R yelt_button,same outputs as Shiny,parity,,,,no
+YLT-42,YLT,yelt,CF gas,Gas leak with weighting 1,Predefined weights outside Terrorism,yelt/3 - yelt_generation.R,same outputs as Shiny,parity,,,,no
+YLT-43,YLT,yelt,CF gas,Gas leak with spline interpolation,interpolation spline,yelt/3 - yelt_functions.R,same outputs as Shiny,parity,,,,no
+YLT-44,YLT,yelt,CF gas,Gas leak with two macro zones,Identity frequency correlation of conflagration,yelt/3 - yelt_functions.R,same outputs as Shiny,parity,,,,no
+YLT-45,YLT,yelt,CF industrial,Industrial YELT,Base industrial YELT (SevXX renamed),server.R yelt_button,same outputs as Shiny,parity,,,,no
+YLT-46,YLT,yelt,CF industrial,"Industrial YELT, SevXX not renamed",Allocation as written by the import,USER_GUIDE section 4,"both stop ('Non-numeric argument', KNOWN_ISSUES YELT-22)",parity,,,,no
+SUP-01,SUP,yelt,TE,Fitted LoBs,"2 fitted LoBs, Weibull and Pareto RT","server.R suppf_button, suppp_button",same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-02,SUP,yelt,TE,"Fitted LoBs, Lognormale",Both LoBs with the distribution Lognormale,ui.R suppp_distribution,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-03,SUP,yelt,TE,"Fitted LoBs, Generalized Pareto",Both LoBs with the distribution Generalized Pareto,ui.R suppp_distribution,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-04,SUP,yelt,TE,"Fitted LoBs, Weibull",Both LoBs with the distribution Weibull,ui.R suppp_distribution,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-05,SUP,yelt,TE,"Fitted LoBs, Pareto Right Truncated",Both LoBs with the distribution Pareto Right Truncated,ui.R suppp_distribution,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-06,SUP,yelt,TE,French CSV format,"Inputs with ';' and decimal ','",ui.R suppf_format,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-07,SUP,yelt,TE,German CSV format,Inputs with ';' and decimal '.',ui.R suppf_format,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-08,SUP,yelt,TE,Property / non-property correlation 0,supplementation_correlation 0,ui.R suppf_correlation,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-09,SUP,yelt,TE,Property / non-property correlation 1,supplementation_correlation 1,ui.R suppf_correlation,"both stop ('not positive semi definite', KNOWN_ISSUES YELT-23)",parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-10,SUP,yelt,TE,No miss factor,Miss factors 0,supplementation/3 - random_loss_generator.R,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-11,SUP,yelt,TE,Miss factor correlation,mf_correlation 0.5 with supplementation,supplementation/3 - random_loss_generator.R,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-12,SUP,yelt,TE,Scenario return periods below 1/lambda,RP 5 to 25 years,KNOWN_ISSUES YELT-09,same behaviour as Shiny (degenerate fit),parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-13,SUP,yelt,TE,Supplementation with two RunIDs,Only the first RunID is fitted,KNOWN_ISSUES YELT-07,same behaviour as Shiny; the command line warns that no catfile is written,parity,did not reach the simulation,Custom Distribution-|Severity_Supp_,,no
+SUP-14,SUP,yelt,TE,Custom LoB,1 custom LoB (Supp_Life),supplementation/3 - fit_custom.R,same outputs as Shiny (except the file named after the run time),parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-15,SUP,yelt,TE,Two custom LoBs,"Supp_Life and Supp_Accident, correlated",supplementation/3 - fit_custom.R,"both stop ('dimnames', KNOWN_ISSUES YELT-24)",parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-16,SUP,yelt,TE,Fitted and custom LoBs mixed,Not handled by the tool,KNOWN_ISSUES YELT-06,both stop ('subscript out of bounds'),parity,subscript out of bounds,Custom Distribution-|Severity_Supp_,,no
+SUP-17,SUP,yelt,TE,Distribution file with the Shiny labels,Dist given as '2/ NB - Weibull',run_yelt.R hl_read_dist_choices,same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-18,SUP,yelt,TE,Distribution file with an extra LoB,A LoB that is not fitted,run_yelt.R,same outputs as Shiny; the command line warns that the LoB is ignored,parity,ignored,Custom Distribution-|Severity_Supp_,,no
+SUP-19,SUP,yelt,TE,Distribution file: LoB given twice,Check of the distribution file,run_yelt.R,"stops before the simulation, nothing written",hl_error,more than once,,,no
+SUP-20,SUP,yelt,TE,Distribution file: unknown distribution,Check of the distribution file,run_yelt.R,"stops before the simulation, nothing written",hl_error,Unknown distribution,,,no
+SUP-21,SUP,yelt,TE,Distribution file: fitted LoB missing,Check of the distribution file,run_yelt.R,"stops before the simulation, nothing written",hl_error,No distribution given,,,no
+SUP-22,SUP,yelt,TE,Distribution file: wrong columns,Check of the distribution file,run_yelt.R,"stops before the simulation, nothing written",hl_error,columns LoBName and Dist,,,no
+SUP-23,SUP,yelt,TE,No distribution file,Fitted LoBs without supplementation_distributions,run_yelt.R,"stops before the simulation, nothing written",hl_error,Give their severity distribution,,,no
+SUP-24,SUP,yelt,CF gas,Fitted LoBs on a gas leak YELT,Supplementation of a conflagration YELT,supplementation/ (peril independent),same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-25,SUP,yelt,CF industrial,Fitted LoBs on an industrial YELT,Supplementation of a conflagration YELT,supplementation/ (peril independent),same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+SUP-26,SUP,yelt,CF gas,Custom LoB on a gas leak YELT,Supplementation of a conflagration YELT,supplementation/ (peril independent),same outputs as Shiny,parity,,Custom Distribution-|Severity_Supp_,,no
+VIS-01,VIS,visualisation,TE,All Terrorism maps,"Exposure, ELT and weighted maps",server.R data_visu_button,same maps as Shiny,parity,,,,no
+VIS-02,VIS,visualisation,TE,Exposure maps only,visualise_exposure only,server.R data_visu_button,same maps as Shiny,parity,,,,no
+VIS-03,VIS,visualisation,TE,ELT maps only,visualise_elt only,server.R data_visu_button,same maps as Shiny,parity,,,,no
+VIS-04,VIS,visualisation,TE,Weighted maps only,visualise_weighted_maps only,server.R data_visu_button,same maps as Shiny,parity,,,,no
+VIS-05,VIS,visualisation,TE,"Weighted maps, custom referential",Weight referential given,ui.R visu_weight_ref,same maps as Shiny,parity,,,,no
+VIS-06,VIS,visualisation,CF gas,Gas leak maps,Exposure and ELT maps,server.R data_visu_button,same maps as Shiny,parity,,,,no
+VIS-07,VIS,visualisation,CF industrial,Industrial ELT maps,ELT maps of the industrial sites,server.R data_visu_button,same maps as Shiny,parity,,,,no
+VIS-08,VIS,visualisation,CF industrial,Industrial exposure maps,Area of one point,KNOWN_ISSUES VIS-01,both stop ('missing value where TRUE/FALSE needed'),parity,missing value where TRUE/FALSE needed,,,no
+VIS-09,VIS,visualisation,CF gas,Weighted maps asked for conflagration,Terrorism-only option,server.R data_visu_button,same behaviour as Shiny (option ignored),parity,,,,no
+PAR-01,PAR,yelt,TE,Required parameter missing,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Missing parameter 'hazard_folder',,,no
+PAR-02,PAR,yelt,TE,Unknown peril,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Parameter 'peril' must be one of,,,no
+PAR-03,PAR,yelt,TE,Unknown weighting,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Parameter 'weighting' must be one of,,,no
+PAR-04,PAR,yelt,TE,Unknown interpolation,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Parameter 'interpolation' must be one of,,,no
+PAR-05,PAR,yelt,TE,Folder not found,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Folder of parameter 'elt_folder' not found,,,no
+PAR-06,PAR,yelt,TE,File not found,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,File of parameter 'mapping_clymene_file' not found,,,no
+PAR-07,PAR,yelt,TE,Output folder inside an input folder,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,overlaps with input,,,no
+PAR-08,PAR,yelt,TE,Not a boolean,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,must be TRUE or FALSE,,,no
+PAR-09,PAR,import,TE,mapping_folder with the default mapping,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,only used with mapping_mode = custom,,,no
+PAR-10,PAR,import,TE,Pass 2 on a folder that is not a pass-1 output,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,must be the output folder of the custom pass 1,,,no
+PAR-11,PAR,import,TE,Conflagration without conflagration_peril,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Missing parameter 'conflagration_peril',,,no
+PAR-12,PAR,elt,TE,Exposure folder without RData,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,exactly one \*Model_inputs_ready.RData,,,no
+PAR-13,PAR,visualisation,TE,Nothing to visualise,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Nothing to do,,,no
+PAR-14,PAR,elt,TE,Unknown tonnage resolution,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Parameter 'tonnage_resolution' must be one of,,,no
+PAR-17,PAR,yelt,TE,Not a number,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Parameter 'yelt_trials' must be a number,,,no
+PAR-18,PAR,elt,TE,Not a number (ELT),Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Parameter 'dr_threshold' must be a number,,,no
+PAR-15,PAR,yelt,TE,Duplicated parameter,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,Duplicated parameters,,,no
+PAR-16,PAR,yelt,TE,Wrong columns in the parameter file,Check of the parameter file before anything is written,"headless/common.R, run_*.R","stops with a message naming the parameter, nothing written",hl_error,must have the columns PARAMETER and VALUE,,,no
+TPL-01,TPL,import,TE,Import template,A template filled with the test values (all defaults written out),templates/parameters_import.csv,same outputs as Shiny and as IMP-01,parity,,,,no
+TPL-02,TPL,elt,TE,ELT template,A template filled with the test values (all defaults written out),templates/parameters_elt.csv,same ELT as Shiny,parity,,,,yes
+TPL-03,TPL,yelt,TE,YELT template,A template filled with the test values (all defaults written out),templates/parameters_yelt.csv,same outputs as Shiny and as YLT-01,parity,,,,no
+TPL-04,TPL,visualisation,TE,Visualisation template,A template filled with the test values (all defaults written out),templates/parameters_visualisation.csv,same maps as Shiny,parity,,,,no

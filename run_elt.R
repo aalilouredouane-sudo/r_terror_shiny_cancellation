@@ -1,16 +1,21 @@
 #-------------------------------------------------------------------------------
-# Step 2 - ELT (headless replacement of the "ELT" tab, run without AoC)
+# Step 2 - ELT (replaces the "ELT" tab of Shiny, run without AoC)
 #
 # Usage:  Rscript run_elt.R <parameters_elt.csv>
 #
 # Reads the RData of step 1 (mapped_exposure_folder) and the areas
-# (area_folder) and writes the stochastic loss tables (ELT) of every area.
+# (area_folder), and writes the stochastic loss tables (ELT) of every area in
+# <output>/ELT/ELT_Central/.
+#
+# Console: the main steps. Log (headless_elt_log.txt): everything. The
+# parallel workers print directly in the console.
 #-------------------------------------------------------------------------------
 
+# Folder of this script = folder of the tool (the runner can be run from anywhere).
 hl_script_dir <- function() {
   a <- commandArgs(trailingOnly = FALSE)
-  f <- sub("^--file=", "", grep("^--file=", a, value = TRUE))   # Rscript
-  if (length(f) == 0 && "-f" %in% a) f <- a[which(a == "-f")[1] + 1]   # R -f
+  f <- sub("^--file=", "", grep("^--file=", a, value = TRUE))           # Rscript
+  if (length(f) == 0 && "-f" %in% a) f <- a[which(a == "-f")[1] + 1]    # R -f
   if (length(f) == 0) stop("Run this script with Rscript or R -f")
   normalizePath(dirname(f[1]), winslash = "/")
 }
@@ -21,6 +26,8 @@ if (length(args) != 1) stop("Usage: Rscript run_elt.R <parameters_elt.csv>")
 hl_app_dir <- hl_script_dir()
 source(file.path(hl_app_dir, "headless", "common.R"))
 
+#------------------------------------------------------------- parameters ----
+# Every parameter is checked before anything is written.
 hl_params <- hl_read_params(args[1])
 hl_common <- hl_common_params(hl_params)
 
@@ -32,27 +39,35 @@ if (hl_common$peril_choice == "Conflagration") {
   hl_conflag <- hl_check_choice(hl_get(hl_params, "conflagration_peril"), "conflagration_peril",
                                 c("Gaz leak", "Industrial site failure"))
 }
+hl_check_numbers(hl_params, c("dr_threshold", "area_grid_resolution", "threads", "job_size",
+                              "industrial_site_surface", "industrial_grid_resolution"))
 if (length(list.files(hl_mapped_expo, pattern = "Model_inputs_ready.RData")) != 1) {
   stop("mapped_exposure_folder must contain exactly one *Model_inputs_ready.RData file: ", hl_mapped_expo)
 }
 
+message("TC headless - ELT - ", hl_common$peril_choice,
+        if (hl_common$peril_choice == "Conflagration") paste0(" (", hl_conflag, ")") else "")
+hl_step("Loading the R packages")
 hl_load_packages(hl_app_dir)
-options(warn = -1)   # house_button
+options(warn = -1)   # as house_button in server.R
 
 hl_t0 <- Sys.time()
 hl_o  <- hl_create_output(hl_common$output_root, c(hl_mapped_expo, hl_area, hl_app_dir))
 UUID_output <- hl_o$UUID_output
-hl_con <- hl_start_log(hl_o$global_output, "elt")
+hl_start_log(hl_o$global_output, "elt", hl_t0)
 hl_copy_params(hl_params, hl_o$global_output)
 
-# start_launch (ELT only)
+#----------------------------------------------------------- start_launch ----
+# "Start" tab with only the ELT step ticked.
 hl_start_launch(app_dir = hl_app_dir, global_output = hl_o$global_output,
                 entity_name = hl_common$entity_name, peril_choice = hl_common$peril_choice,
                 local_currency = hl_common$local_currency,
                 Import = FALSE, ELT = TRUE, YELT = FALSE, data_visu = FALSE,
                 Notus_Cube = NULL)
 
-# elt_button (server.R lines 453-545 and 992-1030, non-AoC path)
+#------------------------------------------------------------- elt_button ----
+# Same global variables as observeEvent(input$elt_button) in server.R
+# (lines 453-545 and 992-1030, path without AoC), then the same scripts.
 local({
   Import <<- FALSE
   ELT    <<- TRUE
@@ -80,7 +95,7 @@ local({
   }
 
   if (peril_type == "TE") {
-    # only if modelling industrial conflagration
+    # only used for the industrial conflagration (Shiny defaults)
     new_industrial_site_range      <<- 200
     new_industrial_site_resolution <<- 40
   } else {
@@ -119,16 +134,19 @@ local({
   industrial_site_range      <<- new_industrial_site_range
   industrial_site_resolution <<- new_industrial_site_resolution
 
-  print("apply retreatment code")
+  print("apply retreatment code")   # server.R messages, kept in the log
 
   id_run <<- "Central"
 
   print("Starting ELT without AOC")
 
-  source(paste0(app_dir, "/start/0 - functions_vulnerability.R"))
-  source(paste0(app_dir, "/elt/2 - retreatement_elt_first.R"))
-  source(paste0(app_dir, "/elt/2 - advance_inputs.R"))
-  source(paste0(app_dir, "/elt/2 - vulnerability_property.R"))
+  hl_step("Preparing the exposure and the areas")
+  hl_source(paste0(app_dir, "/start/0 - functions_vulnerability.R"))
+  hl_source(paste0(app_dir, "/elt/2 - retreatement_elt_first.R"))
+  hl_source(paste0(app_dir, "/elt/2 - advance_inputs.R"))
+  hl_step("Computing the ELT of every area (long step)")
+  hl_source(paste0(app_dir, "/elt/2 - vulnerability_property.R"))
+  hl_step("ELT ready in ", paste0(global_output, "/ELT/ELT_Central"))
 })
 
-hl_stop_log(hl_con, hl_t0)
+hl_stop_log()

@@ -1,0 +1,8 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Terrorism
+exposure_folder,{IN}/terrorism/ofiles
+mapping_mode,custom
+site_file_split,500

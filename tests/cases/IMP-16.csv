@@ -1,0 +1,10 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Terrorism
+exposure_folder,{IN}/terrorism/ofiles
+mapping_mode,custom
+site_file_split,500
+import_output_folder,{RUN:IMP-12}
+mapping_folder,{IN}/cases/mapping_custom_spaces/mapping

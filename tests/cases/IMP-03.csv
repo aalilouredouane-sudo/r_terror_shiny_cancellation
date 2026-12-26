@@ -1,0 +1,7 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Conflagration
+exposure_folder,{IN}/conflagration_industrial/ofiles_subset_v2
+conflagration_peril,Industrial site failure

@@ -1,0 +1,10 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Conflagration
+mapped_exposure_folder,{IN}/frozen/exposure_cf_industrial
+area_folder,{IN}/cases/areas_cf_industrial_subset/areas
+conflagration_peril,Industrial site failure
+industrial_site_surface,100
+industrial_grid_resolution,20

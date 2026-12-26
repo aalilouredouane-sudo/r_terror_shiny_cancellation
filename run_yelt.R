@@ -1,6 +1,6 @@
 #-------------------------------------------------------------------------------
-# Step 3 - YELT (headless replacement of the "YELT", "Supplementation" and
-#          "Severity choice" tabs, run without AoC)
+# Step 3 - YELT (replaces the "YELT", "Supplementation" and "Severity choice"
+#          tabs of Shiny, run without AoC)
 #
 # Usage:  Rscript run_yelt.R <parameters_yelt.csv>
 #
@@ -15,12 +15,15 @@
 # (the Shiny labels, e.g. "2/ NB - Weibull", are accepted too).
 # The file is checked before the simulation. The fit diagnostics of each LoB
 # are kept in <output>/Supplementation_fit/<RunID>/<LoB>/.
+#
+# Console: the main steps. Log (headless_yelt_log.txt): everything.
 #-------------------------------------------------------------------------------
 
+# Folder of this script = folder of the tool (the runner can be run from anywhere).
 hl_script_dir <- function() {
   a <- commandArgs(trailingOnly = FALSE)
-  f <- sub("^--file=", "", grep("^--file=", a, value = TRUE))   # Rscript
-  if (length(f) == 0 && "-f" %in% a) f <- a[which(a == "-f")[1] + 1]   # R -f
+  f <- sub("^--file=", "", grep("^--file=", a, value = TRUE))           # Rscript
+  if (length(f) == 0 && "-f" %in% a) f <- a[which(a == "-f")[1] + 1]    # R -f
   if (length(f) == 0) stop("Run this script with Rscript or R -f")
   normalizePath(dirname(f[1]), winslash = "/")
 }
@@ -31,6 +34,8 @@ if (length(args) != 1) stop("Usage: Rscript run_yelt.R <parameters_yelt.csv>")
 hl_app_dir <- hl_script_dir()
 source(file.path(hl_app_dir, "headless", "common.R"))
 
+#------------------------------------------------------------- parameters ----
+# Every parameter is checked before anything is written.
 hl_params <- hl_read_params(args[1])
 hl_common <- hl_common_params(hl_params)
 
@@ -44,6 +49,9 @@ hl_weighting <- hl_check_choice(hl_get(hl_params, "weighting", required = FALSE,
 hl_interp    <- hl_check_choice(hl_get(hl_params, "interpolation", required = FALSE, default = "linear"), "interpolation",
                                 c("linear", "spline", "x_log_linear"))
 hl_run_supp  <- hl_get_bool(hl_params, "run_supplementation", default = FALSE)
+invisible(hl_get_bool(hl_params, "save_full_yelt", default = FALSE))   # checked now, read in yelt_button
+hl_check_numbers(hl_params, c("severity_floor", "pgf", "pea", "dqr", "yelt_trials", "loss_materiality_threshold",
+                              "mf_correlation", "start_event_id", "supplementation_correlation"))
 
 if (hl_run_supp) {
   hl_supp_folder <- hl_check_dir(hl_get(hl_params, "supplementation_folder"), "supplementation_folder")
@@ -56,8 +64,10 @@ if (hl_run_supp) {
   hl_supp_dist_file <- ""
 }
 
+message("TC headless - YELT - ", hl_common$peril_choice, if (hl_run_supp) " - with supplementation" else "")
+hl_step("Loading the R packages")
 hl_load_packages(hl_app_dir)
-options(warn = -1)   # house_button
+options(warn = -1)   # as house_button in server.R
 
 #--------------------------------------------- severity distribution choices ---
 # Radio button choices of the Shiny "Severity choice" tab (ui.R line 1176).
@@ -99,7 +109,8 @@ hl_get_dist_choice <- function(lob) {
   hit
 }
 
-# Checked before the simulation: every fitted LoB needs a distribution.
+# Checked before the simulation (and before the output folder is created):
+# every fitted LoB needs a distribution.
 hl_dist_choices <- NULL
 if (hl_run_supp) {
   hl_fit_lobs <- hl_fitted_lobs(hl_supp_folder, hl_supp_format)
@@ -112,7 +123,7 @@ if (hl_run_supp) {
     miss <- setdiff(hl_fit_lobs, hl_dist_choices$LoBName)
     if (length(miss) > 0) stop("No distribution given in ", hl_supp_dist_file, " for the fitted LoB(s): ", paste(miss, collapse = ", "))
     extra <- setdiff(hl_dist_choices$LoBName, hl_fit_lobs)
-    if (length(extra) > 0) cat("Note: not fitted in this run, ignored:", paste(extra, collapse = ", "), "\n")
+    if (length(extra) > 0) hl_warn("LoB(s) of supplementation_distributions not fitted in this run, ignored: ", paste(extra, collapse = ", "))
   }
 }
 
@@ -120,10 +131,11 @@ hl_t0 <- Sys.time()
 hl_o  <- hl_create_output(hl_common$output_root,
                           c(hl_elt, hl_area, hl_hazard, hl_mapping, hl_weight, hl_supp_folder, hl_supp_dist_file, hl_app_dir))
 UUID_output <- hl_o$UUID_output
-hl_con <- hl_start_log(hl_o$global_output, "yelt")
+hl_start_log(hl_o$global_output, "yelt", hl_t0)
 hl_copy_params(hl_params, hl_o$global_output)
 
-# start_launch (YELT only)
+#----------------------------------------------------------- start_launch ----
+# "Start" tab with only the YELT step ticked.
 hl_start_launch(app_dir = hl_app_dir, global_output = hl_o$global_output,
                 entity_name = hl_common$entity_name, peril_choice = hl_common$peril_choice,
                 local_currency = hl_common$local_currency,
@@ -132,8 +144,9 @@ hl_start_launch(app_dir = hl_app_dir, global_output = hl_o$global_output,
 
 hl_persist()   # survive the rm(list=ls(all=TRUE)) of report_downsizing.R
 
-#----------------------------------------------------------- yelt_button -------
-# server.R lines 1050-1125 and 1972-2040 (non-AoC path)
+#------------------------------------------------------------ yelt_button ----
+# Same global variables as observeEvent(input$yelt_button) in server.R
+# (lines 1050-1125 and 1972-2040, path without AoC), then the same scripts.
 local({
   Import <<- FALSE
   ELT    <<- FALSE
@@ -183,7 +196,7 @@ local({
 
   id_run <<- "Central"
 
-  print("Start YELT without AoC")
+  print("Start YELT without AoC")   # server.R messages, kept in the log
 
   geog_area                 <<- new_geog_area
   hazard_gen                <<- new_hazard_gen
@@ -208,24 +221,30 @@ local({
   expo_data_path <<- ifelse(Import, import_data_path, elt_data_path)
   start_event_id <<- new_start_event_id
 
-  source(paste0(app_dir, "/yelt/3 - random_loss_generatorF.R"))
+  hl_step("Reading the ELT, the areas and the hazard generator")
+  hl_source(paste0(app_dir, "/yelt/3 - random_loss_generatorF.R"))
   if (expo_pretreatment == -2) {
-    source(paste0(app_dir, "/yelt/3 - retreatement_yelt_first.R"))
+    hl_source(paste0(app_dir, "/yelt/3 - retreatement_yelt_first.R"))
   }
-  source(paste0(app_dir, "/yelt/3 -load_hazard_generators.R"))
-  source(paste0(app_dir, "/yelt/3 - yelt_generation.R"))
+  hl_source(paste0(app_dir, "/yelt/3 -load_hazard_generators.R"))
+  hl_step("Simulating the YELT (", format(YELT_trial_full_size, big.mark = " "), " years)")
+  hl_source(paste0(app_dir, "/yelt/3 - yelt_generation.R"))
 
   if (Run_supplementation) {
-    source(paste0(app_dir, "/supplementation/3 - generalfunctions.R"))
+    hl_source(paste0(app_dir, "/supplementation/3 - generalfunctions.R"))
     # Shiny then shows the supplementation tab: see below
   } else {
-    source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
-    source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
+    hl_step("Downsizing, catfiles and reports")
+    hl_source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
+    hl_source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
     print("YELT Done")
+    hl_step("YELT ready in ", paste0(hl_o$global_output, "/YELT/YELT_Central"))   # global_output was removed by report_downsizing.R
   }
 })
 
-#------------------------------------------------------- supplementation -------
+#-------------------------------------------------------- supplementation ----
+# Replays the Shiny sequence: "Supplementation" tab (suppf_button), then one
+# "Severity choice" (suppp_button) per fitted LoB, then the simulation.
 if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_persist)
 
   hl_waiting      <- FALSE        # TRUE when Shiny would wait for the "Severity choice" button
@@ -246,13 +265,13 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
     hl_waiting <<- TRUE
   }
 
-  # supplementation_action (server.R lines 2343-2471, non-AoC)
+  # supplementation_action (server.R lines 2343-2471, path without AoC)
   supplementation_action <- function() {
 
     if (run_indice <= length(Zones_simu_results) & LoB_step1 == 0 & LoB_step2 == 0) {
 
-      source(paste0(app_dir, "/supplementation/3 - fit_frequency.R"))
-      source(paste0(app_dir, "/supplementation/3 - fit_scenar_param.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_frequency.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar_param.R"))
 
       if (exists("LoB_step1temp")) {
         LoB_step1 <<- LoB_step1temp
@@ -261,14 +280,14 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
         LoB_step2 <<- LoB_step2temp
       }
 
-      source(paste0(app_dir, "/supplementation/3 - fit_scenar_poisson.R"))
-      source(paste0(app_dir, "/supplementation/3 - fit_scenar_negbin.R"))
-      source(paste0(app_dir, "/supplementation/3 - scenar_graphicalfunctions.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar_poisson.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar_negbin.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - scenar_graphicalfunctions.R"))
     }
 
     if (LoB_step1 != 0) {
       if (LoB_step1 <= length(lob_names_fit)) {
-        source(paste0(app_dir, "/supplementation/3 - fit_scenar.R"))
+        hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar.R"))
         hl_tab_suppp(run_indice, LoB_step1, lob_names_fit)
       }
     }
@@ -282,11 +301,14 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
       # update_tab_suppp(): display only
       run_indice <<- run_indice - 1
 
-      source(paste0(app_dir, "/supplementation/3 - save_inputs.R"))
-      source(paste0(app_dir, "/supplementation/3 - random_loss_generator.R"))
-      source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
-      source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
+      hl_step("Supplementation: simulating the non-property losses")
+      hl_source(paste0(app_dir, "/supplementation/3 - save_inputs.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - random_loss_generator.R"))
+      hl_step("Downsizing, catfiles and reports")
+      hl_source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
+      hl_source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
       print("YELT Done")
+      hl_step("YELT ready in ", paste0(hl_o$global_output, "/YELT/YELT_Central"))   # global_output was removed by report_downsizing.R
       hl_done <<- TRUE
     }
   }
@@ -318,11 +340,11 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
       supplementation_action()
 
     } else {
-      source(paste0(app_dir, "/supplementation/3 - fit_frequency.R"))
-      source(paste0(app_dir, "/supplementation/3 - fit_scenar_param.R"))
-      source(paste0(app_dir, "/supplementation/3 - fit_scenar_poisson.R"))
-      source(paste0(app_dir, "/supplementation/3 - fit_scenar_negbin.R"))
-      source(paste0(app_dir, "/supplementation/3 - scenar_graphicalfunctions.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_frequency.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar_param.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar_poisson.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - fit_scenar_negbin.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - scenar_graphicalfunctions.R"))
       print("Supplementation done.")
     }
   }
@@ -330,7 +352,7 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
   hl_clicks <- 0
   hl_persist("supplementation_action")   # the server function's objects survive the wipe in Shiny
 
-  # suppf_button (server.R lines 2142-2275, non-AoC)
+  # suppf_button (server.R lines 2142-2275, path without AoC)
   local({
     set.seed(0)
 
@@ -365,7 +387,8 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
 
     print("Supplementation user parameters filled")
 
-    source(paste0(app_dir, "/supplementation/3 - datatreatment.R"))
+    hl_step("Supplementation: reading the inputs of ", I.Main$Folder)
+    hl_source(paste0(app_dir, "/supplementation/3 - datatreatment.R"))
 
     run_indice <<- 1
     LoB_step1  <<- 0
@@ -375,15 +398,19 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
 
     if (LoB_step2 > 0) {
       while (LoB_step2 <= length(lob_names_custom)) {
-        source(paste0(app_dir, "/supplementation/3 - fit_custom.R"))
+        hl_step("Supplementation: custom LoB ", lob_names_custom[LoB_step2])
+        hl_source(paste0(app_dir, "/supplementation/3 - fit_custom.R"))
         LoB_step2 <<- LoB_step2 + 1
       }
 
-      source(paste0(app_dir, "/supplementation/3 - save_inputs.R"))
-      source(paste0(app_dir, "/supplementation/3 - random_loss_generator.R"))
-      source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
-      source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
+      hl_step("Supplementation: simulating the non-property losses")
+      hl_source(paste0(app_dir, "/supplementation/3 - save_inputs.R"))
+      hl_source(paste0(app_dir, "/supplementation/3 - random_loss_generator.R"))
+      hl_step("Downsizing, catfiles and reports")
+      hl_source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
+      hl_source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
       print("YELT Done")
+      hl_step("YELT ready in ", paste0(hl_o$global_output, "/YELT/YELT_Central"))   # global_output was removed by report_downsizing.R
       hl_done <<- TRUE
     }
   })
@@ -395,15 +422,15 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
     run_id <- names(Zones_simu_results)[run_indice]
     lob    <- lob_names_fit[LoB_step1]
     ch     <- hl_get_dist_choice(lob)
-    cat("Severity choice for", lob, "(", run_id, "):", ch, "\n")
+    hl_step("Supplementation: fitted LoB ", lob, " (RunID ", run_id, "), distribution ", ch)
     hl_suppp_button(ch)
   }
 
   if (!hl_done) {
-    cat("\nWARNING: the supplementation did not reach the simulation step.\n",
-        "This is the Shiny behaviour with several RunIDs: after the last LoB of a RunID,\n",
-        "the next RunID is never fitted. RunID reached:", run_indice, "of", length(Zones_simu_results), "\n")
+    hl_warn("the supplementation did not reach the simulation step: no catfile written. ",
+            "This is the Shiny behaviour with several RunIDs (KNOWN_ISSUES YELT-07): after the last LoB ",
+            "of a RunID, the next RunID is never fitted. RunID reached: ", run_indice, " of ", length(Zones_simu_results), ".")
   }
 }
 
-hl_stop_log(hl_con, hl_t0)
+hl_stop_log()

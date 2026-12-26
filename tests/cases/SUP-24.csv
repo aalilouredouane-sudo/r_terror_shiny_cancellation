@@ -1,0 +1,17 @@
+PARAMETER,VALUE
+output_folder,{OUT}
+entity_name,CHE
+currency,CHF
+peril,Conflagration
+elt_folder,{IN}/frozen/elt_cf_gas
+area_folder,{IN}/conflagration_gas_leak/areas
+hazard_folder,{IN}/conflagration_gas_leak/hazard_FAKE
+mapping_clymene_file,{IN}/cases/mapping_cf_supp_fit/Mapping_Clymene_STECLoB.csv
+yelt_trials,50000
+weighting,0
+interpolation,linear
+run_supplementation,TRUE
+supplementation_folder,{IN}/supplementation_FAKE_fit
+supplementation_format,English
+supplementation_correlation,0.75
+supplementation_distributions,{IN}/supplementation_FAKE_fit_distributions.csv
