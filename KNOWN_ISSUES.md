@@ -24,6 +24,11 @@ Sources: reading of the code, parity tests (`tests/evidence/README.md`) and the 
 | IMP-11 | The industrial import stops if no Seveso 2 site is above the extraction threshold (`site_list_df` never created). With fewer than 20 sites, the top 20 and quartile selection gives NA indexes. | Crash / NA. | test (first industrial subset) | kept |
 | IMP-12 | Sites with an empty BusinessUnit get `NA` in the default STEC_LOB key (`...#NA#...`) but an empty field in the file. | The key differs depending on how the user builds it. | test | kept |
 | IMP-13 | The mapping files list the sites of every LoB, including those the ELT leaves out (macro LoBs such as MOTOR, `elt/2 - vulnerability_property.R`). | The user maps sites that are never modelled. | test | kept |
+| IMP-14 | Notus cube: no sample and no description of its format. The format is only known from the code (`SiteId`, `Coverage` = B / C / I, `GulExposure`, `NetExposure`, one row per site and coverage). | Tested with a FAKE cube; to check with a real one from AXA XL. | code | kept |
+| IMP-15 | Notus cube: a site missing from the cube, or with a missing coverage row, is dropped (inner merge, and `summarise` returns no row with dplyr >= 1.0). | Exposure lost without warning. | test, both | kept |
+| IMP-16 | Notus cube: a coverage row written twice makes several rows for the site, then the merge with the mapping files multiplies them (4 rows in the test). | Exposure counted several times, without warning. | test, both | kept |
+| IMP-17 | Notus cube: the coverage extraction `GulExposure[Coverage=="B"]` depends on the dplyr version (dplyr 0.8 requires exactly one value per site, dplyr >= 1.0 accepts 0 or several). | Same cube, different behaviour depending on the installed dplyr. | code | kept |
+| IMP-18 | Notus cube: sites of the cube that are not in the exposure are ignored, and the cube is not reconciled with the Clymene values (TIV, NIV are taken as they are). | No reconciliation report although the cube is meant for exposure reconciliation (user guide). | test, both | kept |
 
 ## ELT (step 2)
 

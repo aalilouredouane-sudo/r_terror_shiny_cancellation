@@ -96,6 +96,27 @@ tool and pass 2 restores them.
 
 The issues seen here are listed in `KNOWN_ISSUES.md` (IMP-01 to IMP-12).
 
+## Import with a Notus exposure cube
+
+The cube (AXA XL only, user guide page 13) replaces the TIV / NIV computation of the
+import (`icd/1 - load_exposure_data_1.R`, lines 269-290). No real cube was available: the
+format is the one the code reads (`SiteId`, `Coverage` B / C / I, `GulExposure`,
+`NetExposure`, one row per site and coverage). The FAKE cube
+(`terrorism/notus_FAKE/Notus_cube_FAKE.csv`, made by `scripts/make_notus_cube_fake.R`)
+holds, for the 1103 sites, the coverage values as GulExposure and the NIV computed by the
+tool without cube, split by coverage, as NetExposure.
+
+| ID | Objective | Expected | Result | Report |
+|----|-----------|----------|--------|--------|
+| PAR-TE-IMPORT-03 | Import with the Notus cube | same outputs | RData identical, 2 xlsx equal, 2 html maps equal, mapping file identical to the one Shiny wrote | `import_te_notus_compare.csv`, `import_te_notus_html_compare.csv` |
+| NOTUS-01 | Cube built from the tool's own NIV vs import without cube | same TIV and NIV per site | 1103 sites in both; TIV equal, NIV equal within 5e-8; same columns, other order | - |
+| NOTUS-ERR-01 | One site missing from the cube | same behaviour | both: the site is dropped (1102 sites, NIV 164 646 227), no warning | - |
+| NOTUS-ERR-02 | One coverage row missing for a site | same behaviour | both: the whole site is dropped (1102 sites), no warning | - |
+| NOTUS-ERR-03 | One coverage row written twice | same behaviour | both: the site is counted 4 times (1106 rows for 1103 Ids, NIV +56 700), no warning | - |
+| NOTUS-ERR-04 | A site of the cube missing from the exposure | same behaviour | both: ignored (1103 sites, NIV unchanged) | - |
+
+The issues are listed in `KNOWN_ISSUES.md` (IMP-14 to IMP-18).
+
 ## Data visualisation
 
 `run_visualisation.R` against the original "Data visualisation" tab
