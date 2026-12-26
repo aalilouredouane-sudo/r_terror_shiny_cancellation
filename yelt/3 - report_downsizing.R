@@ -5,25 +5,25 @@ print("Starting downsizing step...")
 
 n_trial<-YELT_trial_full_size
 Macro_Zones_simu_results<-list()
-Macro_Zones_simu_results_1<-list()
-Macro_Zones_simu_results_2<-list()
-Macro_Zones_simu_results_3<-list()
-Macro_Zones_simu_results_4<-list()
-Macro_Zones_simu_results_5<-list()
-Macro_Zones_simu_results_6<-list()
-Macro_Zones_simu_results_7<-list()
-Macro_Zones_simu_results_8<-list()
-Macro_Zones_simu_results_9<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_1<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_2<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_3<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_4<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_5<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_6<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_7<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_8<-list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_9<-list()
 yearly_sim_Clymene_list<-list()
-yearly_sim_Clymene_list_1<-list()
-yearly_sim_Clymene_list_2<-list()
-yearly_sim_Clymene_list_3<-list()
-yearly_sim_Clymene_list_4<-list()
-yearly_sim_Clymene_list_5<-list()
-yearly_sim_Clymene_list_6<-list()
-yearly_sim_Clymene_list_7<-list()
-yearly_sim_Clymene_list_8<-list()
-yearly_sim_Clymene_list_9<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_1<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_2<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_3<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_4<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_5<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_6<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_7<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_8<-list()
+# [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_9<-list()
 
 # For AOC : save mapping
 path_mapping <-paste0(global_output,"/Inputs/Mapping")
@@ -43,25 +43,25 @@ for(runID in names(area_program)){
     yearly_complete[[runID]] <- NULL
   }else{
     yearly_sim  <- Zones_simu_results[[runID]]
-    yearly_sim_1  <- Zones_simu_results_1[[runID]]
-    yearly_sim_2  <- Zones_simu_results_2[[runID]]
-    yearly_sim_3  <- Zones_simu_results_3[[runID]]
-    yearly_sim_4  <- Zones_simu_results_4[[runID]]
-    yearly_sim_5  <- Zones_simu_results_5[[runID]]
-    yearly_sim_6  <- Zones_simu_results_6[[runID]]
-    yearly_sim_7  <- Zones_simu_results_7[[runID]]
-    yearly_sim_8  <- Zones_simu_results_8[[runID]]
-    yearly_sim_9  <- Zones_simu_results_9[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_1  <- Zones_simu_results_1[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_2  <- Zones_simu_results_2[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_3  <- Zones_simu_results_3[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_4  <- Zones_simu_results_4[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_5  <- Zones_simu_results_5[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_6  <- Zones_simu_results_6[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_7  <- Zones_simu_results_7[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_8  <- Zones_simu_results_8[[runID]]
+    # [convergence study, unofficial seed disabled] yearly_sim_9  <- Zones_simu_results_9[[runID]]
     Zones_simu_results[[runID]] <- NULL
-    Zones_simu_results_1[[runID]] <- NULL
-    Zones_simu_results_2[[runID]] <- NULL
-    Zones_simu_results_3[[runID]] <- NULL
-    Zones_simu_results_4[[runID]] <- NULL
-    Zones_simu_results_5[[runID]] <- NULL
-    Zones_simu_results_6[[runID]] <- NULL
-    Zones_simu_results_7[[runID]] <- NULL
-    Zones_simu_results_8[[runID]] <- NULL
-    Zones_simu_results_9[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_1[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_2[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_3[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_4[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_5[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_6[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_7[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_8[[runID]] <- NULL
+    # [convergence study, unofficial seed disabled] Zones_simu_results_9[[runID]] <- NULL
   }
   if(Run_supplementation){ #Then need to identiy which LoBs are supplemented or not for the reporting part
     
@@ -74,157 +74,157 @@ for(runID in names(area_program)){
     Pure_property_LoBS <- unique(paste0(Property_mapping$segment,"_",Property_mapping$lobstec))
   }
   yearly_sim_Clymene_list[[runID]] <- yearly_sim
-  yearly_sim_Clymene_list_1[[runID]] <- yearly_sim_1
-  yearly_sim_Clymene_list_2[[runID]] <- yearly_sim_2
-  yearly_sim_Clymene_list_3[[runID]] <- yearly_sim_3
-  yearly_sim_Clymene_list_4[[runID]] <- yearly_sim_4
-  yearly_sim_Clymene_list_5[[runID]] <- yearly_sim_5
-  yearly_sim_Clymene_list_6[[runID]] <- yearly_sim_6
-  yearly_sim_Clymene_list_7[[runID]] <- yearly_sim_7
-  yearly_sim_Clymene_list_8[[runID]] <- yearly_sim_8
-  yearly_sim_Clymene_list_9[[runID]] <- yearly_sim_9
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_1[[runID]] <- yearly_sim_1
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_2[[runID]] <- yearly_sim_2
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_3[[runID]] <- yearly_sim_3
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_4[[runID]] <- yearly_sim_4
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_5[[runID]] <- yearly_sim_5
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_6[[runID]] <- yearly_sim_6
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_7[[runID]] <- yearly_sim_7
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_8[[runID]] <- yearly_sim_8
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list_9[[runID]] <- yearly_sim_9
   yearly_sim <- as.data.table(from_clymene_to_lob_catfile(yearly_sim,mapping_clymene_catfile))
-  yearly_sim_1 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_1,mapping_clymene_catfile))
-  yearly_sim_2 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_2,mapping_clymene_catfile))
-  yearly_sim_3 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_3,mapping_clymene_catfile))
-  yearly_sim_4 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_4,mapping_clymene_catfile))
-  yearly_sim_5 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_5,mapping_clymene_catfile))
-  yearly_sim_6 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_6,mapping_clymene_catfile))
-  yearly_sim_7 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_7,mapping_clymene_catfile))
-  yearly_sim_8 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_8,mapping_clymene_catfile))
-  yearly_sim_9 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_9,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_1 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_1,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_2 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_2,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_3 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_3,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_4 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_4,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_5 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_5,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_6 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_6,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_7 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_7,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_8 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_8,mapping_clymene_catfile))
+  # [convergence study, unofficial seed disabled] yearly_sim_9 <- as.data.table(from_clymene_to_lob_catfile(yearly_sim_9,mapping_clymene_catfile))
   
   catfile_segment_granularity <-  unique(unlist(lapply(strsplit(colnames(yearly_sim[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_1 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_1[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_2 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_2[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_3 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_3[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_4 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_4[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_5 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_5[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_6 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_6[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_7 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_7[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_8 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_8[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
-  catfile_segment_granularity_9 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_9[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_1 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_1[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_2 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_2[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_3 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_3[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_4 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_4[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_5 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_5[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_6 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_6[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_7 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_7[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_8 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_8[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
+  # [convergence study, unofficial seed disabled] catfile_segment_granularity_9 <-  unique(unlist(lapply(strsplit(colnames(yearly_sim_9[,-c("EVENTID","YEAR" ,"AREA" ,"LAT" ,"LON"  ,"TNT"  ,"TOTAL_LOSS")]),split = "_"),function(l){l[1]})))
   
   # print(length(unique(yearly_sim[,YEAR])))
   tmp<-setdiff(colnames(yearly_sim),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_1<-setdiff(colnames(yearly_sim_1),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_2<-setdiff(colnames(yearly_sim_2),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_3<-setdiff(colnames(yearly_sim_3),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_4<-setdiff(colnames(yearly_sim_4),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_5<-setdiff(colnames(yearly_sim_5),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_6<-setdiff(colnames(yearly_sim_6),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_7<-setdiff(colnames(yearly_sim_7),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_8<-setdiff(colnames(yearly_sim_8),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
-  tmp_9<-setdiff(colnames(yearly_sim_9),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_1<-setdiff(colnames(yearly_sim_1),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_2<-setdiff(colnames(yearly_sim_2),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_3<-setdiff(colnames(yearly_sim_3),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_4<-setdiff(colnames(yearly_sim_4),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_5<-setdiff(colnames(yearly_sim_5),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_6<-setdiff(colnames(yearly_sim_6),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_7<-setdiff(colnames(yearly_sim_7),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_8<-setdiff(colnames(yearly_sim_8),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] tmp_9<-setdiff(colnames(yearly_sim_9),c("YEAR","EVENTID","LAT","LON", "TNT","AREA","TOTAL_LOSS"))
 
   yelt_sim<-yearly_sim[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_1<-yearly_sim_1[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_2<-yearly_sim_2[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_3<-yearly_sim_3[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_4<-yearly_sim_4[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_5<-yearly_sim_5[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_6<-yearly_sim_6[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_7<-yearly_sim_7[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_8<-yearly_sim_8[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
-  yelt_sim_9<-yearly_sim_9[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_1<-yearly_sim_1[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_2<-yearly_sim_2[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_3<-yearly_sim_3[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_4<-yearly_sim_4[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_5<-yearly_sim_5[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_6<-yearly_sim_6[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_7<-yearly_sim_7[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_8<-yearly_sim_8[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
+  # [convergence study, unofficial seed disabled] yelt_sim_9<-yearly_sim_9[,c("YEAR","EVENTID","LAT","LON", "TNT","AREA")]
 
   yearly_sim$TOTAL_LOSS<-rowSums(yearly_sim[,..tmp])
-  yearly_sim_1$TOTAL_LOSS<-rowSums(yearly_sim_1[,..tmp_1])
-  yearly_sim_2$TOTAL_LOSS<-rowSums(yearly_sim_2[,..tmp_2])
-  yearly_sim_3$TOTAL_LOSS<-rowSums(yearly_sim_3[,..tmp_3])
-  yearly_sim_4$TOTAL_LOSS<-rowSums(yearly_sim_4[,..tmp_4])
-  yearly_sim_5$TOTAL_LOSS<-rowSums(yearly_sim_5[,..tmp_5])
-  yearly_sim_6$TOTAL_LOSS<-rowSums(yearly_sim_6[,..tmp_6])
-  yearly_sim_7$TOTAL_LOSS<-rowSums(yearly_sim_7[,..tmp_7])
-  yearly_sim_8$TOTAL_LOSS<-rowSums(yearly_sim_8[,..tmp_8])
-  yearly_sim_9$TOTAL_LOSS<-rowSums(yearly_sim_9[,..tmp_9])
+  # [convergence study, unofficial seed disabled] yearly_sim_1$TOTAL_LOSS<-rowSums(yearly_sim_1[,..tmp_1])
+  # [convergence study, unofficial seed disabled] yearly_sim_2$TOTAL_LOSS<-rowSums(yearly_sim_2[,..tmp_2])
+  # [convergence study, unofficial seed disabled] yearly_sim_3$TOTAL_LOSS<-rowSums(yearly_sim_3[,..tmp_3])
+  # [convergence study, unofficial seed disabled] yearly_sim_4$TOTAL_LOSS<-rowSums(yearly_sim_4[,..tmp_4])
+  # [convergence study, unofficial seed disabled] yearly_sim_5$TOTAL_LOSS<-rowSums(yearly_sim_5[,..tmp_5])
+  # [convergence study, unofficial seed disabled] yearly_sim_6$TOTAL_LOSS<-rowSums(yearly_sim_6[,..tmp_6])
+  # [convergence study, unofficial seed disabled] yearly_sim_7$TOTAL_LOSS<-rowSums(yearly_sim_7[,..tmp_7])
+  # [convergence study, unofficial seed disabled] yearly_sim_8$TOTAL_LOSS<-rowSums(yearly_sim_8[,..tmp_8])
+  # [convergence study, unofficial seed disabled] yearly_sim_9$TOTAL_LOSS<-rowSums(yearly_sim_9[,..tmp_9])
 
   yelt_sim[,TOTAL_LOSS:=yearly_sim[,TOTAL_LOSS]]
-  yelt_sim_1[,TOTAL_LOSS:=yearly_sim_1[,TOTAL_LOSS]]
-  yelt_sim_2[,TOTAL_LOSS:=yearly_sim_2[,TOTAL_LOSS]]
-  yelt_sim_3[,TOTAL_LOSS:=yearly_sim_3[,TOTAL_LOSS]]
-  yelt_sim_4[,TOTAL_LOSS:=yearly_sim_4[,TOTAL_LOSS]]
-  yelt_sim_5[,TOTAL_LOSS:=yearly_sim_5[,TOTAL_LOSS]]
-  yelt_sim_6[,TOTAL_LOSS:=yearly_sim_6[,TOTAL_LOSS]]
-  yelt_sim_7[,TOTAL_LOSS:=yearly_sim_7[,TOTAL_LOSS]]
-  yelt_sim_8[,TOTAL_LOSS:=yearly_sim_8[,TOTAL_LOSS]]
-  yelt_sim_9[,TOTAL_LOSS:=yearly_sim_9[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_1[,TOTAL_LOSS:=yearly_sim_1[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_2[,TOTAL_LOSS:=yearly_sim_2[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_3[,TOTAL_LOSS:=yearly_sim_3[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_4[,TOTAL_LOSS:=yearly_sim_4[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_5[,TOTAL_LOSS:=yearly_sim_5[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_6[,TOTAL_LOSS:=yearly_sim_6[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_7[,TOTAL_LOSS:=yearly_sim_7[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_8[,TOTAL_LOSS:=yearly_sim_8[,TOTAL_LOSS]]
+  # [convergence study, unofficial seed disabled] yelt_sim_9[,TOTAL_LOSS:=yearly_sim_9[,TOTAL_LOSS]]
 
   # writes validation files
   # full simulation catfile               
   if(save_YELT_full_size==TRUE){
     fwrite(yearly_sim,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_1,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_1.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_2,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_2.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_3,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_3.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_4,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_4.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_5,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_5.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_6,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_6.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_7,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_7.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_8,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_8.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
-    fwrite(yearly_sim_9,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_9.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_1,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_1.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_2,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_2.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_3,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_3.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_4,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_4.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_5,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_5.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_6,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_6.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_7,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_7.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_8,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_8.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_sim_9,file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"trials","YELT_full_size_9.csv",sep="_"),sep=",",dec=".",row.names=FALSE)
   }
   
   # AEP200 detail
   yearly_summary <- get_sim_QT(yearly_sim, 0.995)
-  yearly_summary_1 <- get_sim_QT(yearly_sim_1, 0.995)
-  yearly_summary_2 <- get_sim_QT(yearly_sim_2, 0.995)
-  yearly_summary_3 <- get_sim_QT(yearly_sim_3, 0.995)
-  yearly_summary_4 <- get_sim_QT(yearly_sim_4, 0.995)
-  yearly_summary_5 <- get_sim_QT(yearly_sim_5, 0.995)
-  yearly_summary_6 <- get_sim_QT(yearly_sim_6, 0.995)
-  yearly_summary_7 <- get_sim_QT(yearly_sim_7, 0.995)
-  yearly_summary_8 <- get_sim_QT(yearly_sim_8, 0.995)
-  yearly_summary_9 <- get_sim_QT(yearly_sim_9, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_1 <- get_sim_QT(yearly_sim_1, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_2 <- get_sim_QT(yearly_sim_2, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_3 <- get_sim_QT(yearly_sim_3, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_4 <- get_sim_QT(yearly_sim_4, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_5 <- get_sim_QT(yearly_sim_5, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_6 <- get_sim_QT(yearly_sim_6, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_7 <- get_sim_QT(yearly_sim_7, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_8 <- get_sim_QT(yearly_sim_8, 0.995)
+  # [convergence study, unofficial seed disabled] yearly_summary_9 <- get_sim_QT(yearly_sim_9, 0.995)
   
   # For AoC : only save it for Central run
   if(id_run == "Central"){
     fwrite(yearly_summary$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_1$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_1.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_2$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_2.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_3$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_3.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_4$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_4.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_5$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_5.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_6$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_6.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_7$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_7.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_8$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_8.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
-    fwrite(yearly_summary_9$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_9.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_1$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_1.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_2$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_2.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_3$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_3.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_4$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_4.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_5$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_5.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_6$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_6.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_7$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_7.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_8$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_8.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(yearly_summary_9$Scen_detail, file=paste(paste(path_full_YELT,"/",runID,sep=""),formatC(n_trial, format = "e",digits = 0),"YELT_Complete_full_size_99.5_Scenario_detail_9.csv",sep="_"),sep=",",dec=".",row.names=FALSE,append=FALSE)
   }
   
   # Main full size YELT metrics
   tmp <- c("Mean"=yearly_summary[["Mean"]], "Var"=yearly_summary[["Scen_VaR"]], "TVar"=yearly_summary[["Scen_TVaR"]])
   tmp <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp)))
-  tmp_1 <- c("Mean"=yearly_summary_1[["Mean"]], "Var"=yearly_summary_1[["Scen_VaR"]], "TVar"=yearly_summary_1[["Scen_TVaR"]])
-  tmp_1 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_1)))
-  tmp_2 <- c("Mean"=yearly_summary_2[["Mean"]], "Var"=yearly_summary_2[["Scen_VaR"]], "TVar"=yearly_summary_2[["Scen_TVaR"]])
-  tmp_2 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_2)))
-  tmp_3 <- c("Mean"=yearly_summary_3[["Mean"]], "Var"=yearly_summary_3[["Scen_VaR"]], "TVar"=yearly_summary_3[["Scen_TVaR"]])
-  tmp_3 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_3)))
-  tmp_4 <- c("Mean"=yearly_summary_4[["Mean"]], "Var"=yearly_summary_4[["Scen_VaR"]], "TVar"=yearly_summary_4[["Scen_TVaR"]])
-  tmp_4 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_4)))
-  tmp_5 <- c("Mean"=yearly_summary_5[["Mean"]], "Var"=yearly_summary_5[["Scen_VaR"]], "TVar"=yearly_summary_5[["Scen_TVaR"]])
-  tmp_5 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_5)))
-  tmp_6 <- c("Mean"=yearly_summary_6[["Mean"]], "Var"=yearly_summary_6[["Scen_VaR"]], "TVar"=yearly_summary_6[["Scen_TVaR"]])
-  tmp_6 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_6)))
-  tmp_7 <- c("Mean"=yearly_summary_7[["Mean"]], "Var"=yearly_summary_7[["Scen_VaR"]], "TVar"=yearly_summary_7[["Scen_TVaR"]])
-  tmp_7 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_7)))
-  tmp_8 <- c("Mean"=yearly_summary_8[["Mean"]], "Var"=yearly_summary_8[["Scen_VaR"]], "TVar"=yearly_summary_8[["Scen_TVaR"]])
-  tmp_8 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_8)))
-  tmp_9 <- c("Mean"=yearly_summary_9[["Mean"]], "Var"=yearly_summary_9[["Scen_VaR"]], "TVar"=yearly_summary_9[["Scen_TVaR"]])
-  tmp_9 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_9)))
+  # [convergence study, unofficial seed disabled] tmp_1 <- c("Mean"=yearly_summary_1[["Mean"]], "Var"=yearly_summary_1[["Scen_VaR"]], "TVar"=yearly_summary_1[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_1 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_1)))
+  # [convergence study, unofficial seed disabled] tmp_2 <- c("Mean"=yearly_summary_2[["Mean"]], "Var"=yearly_summary_2[["Scen_VaR"]], "TVar"=yearly_summary_2[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_2 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_2)))
+  # [convergence study, unofficial seed disabled] tmp_3 <- c("Mean"=yearly_summary_3[["Mean"]], "Var"=yearly_summary_3[["Scen_VaR"]], "TVar"=yearly_summary_3[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_3 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_3)))
+  # [convergence study, unofficial seed disabled] tmp_4 <- c("Mean"=yearly_summary_4[["Mean"]], "Var"=yearly_summary_4[["Scen_VaR"]], "TVar"=yearly_summary_4[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_4 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_4)))
+  # [convergence study, unofficial seed disabled] tmp_5 <- c("Mean"=yearly_summary_5[["Mean"]], "Var"=yearly_summary_5[["Scen_VaR"]], "TVar"=yearly_summary_5[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_5 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_5)))
+  # [convergence study, unofficial seed disabled] tmp_6 <- c("Mean"=yearly_summary_6[["Mean"]], "Var"=yearly_summary_6[["Scen_VaR"]], "TVar"=yearly_summary_6[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_6 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_6)))
+  # [convergence study, unofficial seed disabled] tmp_7 <- c("Mean"=yearly_summary_7[["Mean"]], "Var"=yearly_summary_7[["Scen_VaR"]], "TVar"=yearly_summary_7[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_7 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_7)))
+  # [convergence study, unofficial seed disabled] tmp_8 <- c("Mean"=yearly_summary_8[["Mean"]], "Var"=yearly_summary_8[["Scen_VaR"]], "TVar"=yearly_summary_8[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_8 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_8)))
+  # [convergence study, unofficial seed disabled] tmp_9 <- c("Mean"=yearly_summary_9[["Mean"]], "Var"=yearly_summary_9[["Scen_VaR"]], "TVar"=yearly_summary_9[["Scen_TVaR"]])
+  # [convergence study, unofficial seed disabled] tmp_9 <- data.frame(t(c(Area=runID, Sim_size=n_trial, tmp_9)))
   
   # For AoC : only save it for Central run
   if(id_run == "Central"){
     fwrite(tmp, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_1, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_1.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_2, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_2.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_3, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_3.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_4, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_4.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_5, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_5.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_6, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_6.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_7, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_7.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_8, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_8.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
-    fwrite(tmp_9, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_9.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_1, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_1.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_2, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_2.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_3, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_3.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_4, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_4.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_5, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_5.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_6, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_6.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_7, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_7.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_8, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_8.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_9, file=paste(paste(path_full_YELT,"/",runID,sep=""),"YELT_Complete_full_size_simulated_KPI_9.csv",sep="_"),row.names=FALSE,sep=",",dec=".",append=FALSE)
   }
   
   # stores current runID YELT variables
@@ -232,75 +232,76 @@ for(runID in names(area_program)){
   names(tmp_results) <- runID
   Macro_Zones_simu_results <- c(Macro_Zones_simu_results, tmp_results)
   
-  tmp_results_1 <- list(list(YELT=yelt_sim_1, YELT_data=yearly_sim_1, YELT_summary=yearly_summary_1))
-  names(tmp_results_1) <- runID
-  Macro_Zones_simu_results_1 <- c(Macro_Zones_simu_results_1, tmp_results_1)
+  # [convergence study, unofficial seed disabled] tmp_results_1 <- list(list(YELT=yelt_sim_1, YELT_data=yearly_sim_1, YELT_summary=yearly_summary_1))
+  # [convergence study, unofficial seed disabled] names(tmp_results_1) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_1 <- c(Macro_Zones_simu_results_1, tmp_results_1)
   
-  tmp_results_2 <- list(list(YELT=yelt_sim_2, YELT_data=yearly_sim_2, YELT_summary=yearly_summary_2))
-  names(tmp_results_2) <- runID
-  Macro_Zones_simu_results_2 <- c(Macro_Zones_simu_results_2, tmp_results_2)
+  # [convergence study, unofficial seed disabled] tmp_results_2 <- list(list(YELT=yelt_sim_2, YELT_data=yearly_sim_2, YELT_summary=yearly_summary_2))
+  # [convergence study, unofficial seed disabled] names(tmp_results_2) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_2 <- c(Macro_Zones_simu_results_2, tmp_results_2)
   
-  tmp_results_3 <- list(list(YELT=yelt_sim_3, YELT_data=yearly_sim_3, YELT_summary=yearly_summary_3))
-  names(tmp_results_3) <- runID
-  Macro_Zones_simu_results_3 <- c(Macro_Zones_simu_results_3, tmp_results_3)
+  # [convergence study, unofficial seed disabled] tmp_results_3 <- list(list(YELT=yelt_sim_3, YELT_data=yearly_sim_3, YELT_summary=yearly_summary_3))
+  # [convergence study, unofficial seed disabled] names(tmp_results_3) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_3 <- c(Macro_Zones_simu_results_3, tmp_results_3)
   
-  tmp_results_4 <- list(list(YELT=yelt_sim_4, YELT_data=yearly_sim_4, YELT_summary=yearly_summary_4))
-  names(tmp_results_4) <- runID
-  Macro_Zones_simu_results_4 <- c(Macro_Zones_simu_results_4, tmp_results_4)
+  # [convergence study, unofficial seed disabled] tmp_results_4 <- list(list(YELT=yelt_sim_4, YELT_data=yearly_sim_4, YELT_summary=yearly_summary_4))
+  # [convergence study, unofficial seed disabled] names(tmp_results_4) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_4 <- c(Macro_Zones_simu_results_4, tmp_results_4)
   
-  tmp_results_5 <- list(list(YELT=yelt_sim_5, YELT_data=yearly_sim_5, YELT_summary=yearly_summary_5))
-  names(tmp_results_5) <- runID
-  Macro_Zones_simu_results_5 <- c(Macro_Zones_simu_results_5, tmp_results_5)
+  # [convergence study, unofficial seed disabled] tmp_results_5 <- list(list(YELT=yelt_sim_5, YELT_data=yearly_sim_5, YELT_summary=yearly_summary_5))
+  # [convergence study, unofficial seed disabled] names(tmp_results_5) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_5 <- c(Macro_Zones_simu_results_5, tmp_results_5)
   
-  tmp_results_6 <- list(list(YELT=yelt_sim_6, YELT_data=yearly_sim_6, YELT_summary=yearly_summary_6))
-  names(tmp_results_6) <- runID
-  Macro_Zones_simu_results_6 <- c(Macro_Zones_simu_results_6, tmp_results_6)
+  # [convergence study, unofficial seed disabled] tmp_results_6 <- list(list(YELT=yelt_sim_6, YELT_data=yearly_sim_6, YELT_summary=yearly_summary_6))
+  # [convergence study, unofficial seed disabled] names(tmp_results_6) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_6 <- c(Macro_Zones_simu_results_6, tmp_results_6)
   
-  tmp_results_7 <- list(list(YELT=yelt_sim_7, YELT_data=yearly_sim_7, YELT_summary=yearly_summary_7))
-  names(tmp_results_7) <- runID
-  Macro_Zones_simu_results_7 <- c(Macro_Zones_simu_results_7, tmp_results_7)
+  # [convergence study, unofficial seed disabled] tmp_results_7 <- list(list(YELT=yelt_sim_7, YELT_data=yearly_sim_7, YELT_summary=yearly_summary_7))
+  # [convergence study, unofficial seed disabled] names(tmp_results_7) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_7 <- c(Macro_Zones_simu_results_7, tmp_results_7)
   
-  tmp_results_8 <- list(list(YELT=yelt_sim_8, YELT_data=yearly_sim_8, YELT_summary=yearly_summary_8))
-  names(tmp_results_8) <- runID
-  Macro_Zones_simu_results_8 <- c(Macro_Zones_simu_results_8, tmp_results_8)
+  # [convergence study, unofficial seed disabled] tmp_results_8 <- list(list(YELT=yelt_sim_8, YELT_data=yearly_sim_8, YELT_summary=yearly_summary_8))
+  # [convergence study, unofficial seed disabled] names(tmp_results_8) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_8 <- c(Macro_Zones_simu_results_8, tmp_results_8)
   
-  tmp_results_9 <- list(list(YELT=yelt_sim_9, YELT_data=yearly_sim_9, YELT_summary=yearly_summary_9))
-  names(tmp_results_9) <- runID
-  Macro_Zones_simu_results_9 <- c(Macro_Zones_simu_results_9, tmp_results_9)
+  # [convergence study, unofficial seed disabled] tmp_results_9 <- list(list(YELT=yelt_sim_9, YELT_data=yearly_sim_9, YELT_summary=yearly_summary_9))
+  # [convergence study, unofficial seed disabled] names(tmp_results_9) <- runID
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_9 <- c(Macro_Zones_simu_results_9, tmp_results_9)
 }
 
-rm(tmp_results, tmp_results_1, tmp_results_2, tmp_results_3, tmp_results_4, tmp_results_5, tmp_results_6, tmp_results_7, tmp_results_8, tmp_results_9,
-   yearly_summary, yearly_summary_1, yearly_summary_2, yearly_summary_3, yearly_summary_4, yearly_summary_5, yearly_summary_6, yearly_summary_7, yearly_summary_8, yearly_summary_9,
-   yearly_sim, yearly_sim_1, yearly_sim_2, yearly_sim_3, yearly_sim_4, yearly_sim_5, yearly_sim_6, yearly_sim_7, yearly_sim_8, yearly_sim_9,
-   yelt_sim, yelt_sim_1, yelt_sim_2, yelt_sim_3, yelt_sim_4, yelt_sim_5, yelt_sim_6, yelt_sim_7, yelt_sim_8, yelt_sim_9,
-   yearly_complete)
+# [convergence study, unofficial seed disabled] rm(tmp_results, tmp_results_1, tmp_results_2, tmp_results_3, tmp_results_4, tmp_results_5, tmp_results_6, tmp_results_7, tmp_results_8, tmp_results_9,
+   # [convergence study, unofficial seed disabled] yearly_summary, yearly_summary_1, yearly_summary_2, yearly_summary_3, yearly_summary_4, yearly_summary_5, yearly_summary_6, yearly_summary_7, yearly_summary_8, yearly_summary_9,
+   # [convergence study, unofficial seed disabled] yearly_sim, yearly_sim_1, yearly_sim_2, yearly_sim_3, yearly_sim_4, yearly_sim_5, yearly_sim_6, yearly_sim_7, yearly_sim_8, yearly_sim_9,
+   # [convergence study, unofficial seed disabled] yelt_sim, yelt_sim_1, yelt_sim_2, yelt_sim_3, yelt_sim_4, yelt_sim_5, yelt_sim_6, yelt_sim_7, yelt_sim_8, yelt_sim_9,
+   # [convergence study, unofficial seed disabled] yearly_complete)
+rm(tmp_results, yearly_summary, yearly_sim, yelt_sim, yearly_complete)
 gc()
 
 Macro_Zones_simu_results_reporting <- list()
-Macro_Zones_simu_results_reporting_1 <- list()
-Macro_Zones_simu_results_reporting_2 <- list()
-Macro_Zones_simu_results_reporting_3 <- list()
-Macro_Zones_simu_results_reporting_4 <- list()
-Macro_Zones_simu_results_reporting_5 <- list()
-Macro_Zones_simu_results_reporting_6 <- list()
-Macro_Zones_simu_results_reporting_7 <- list()
-Macro_Zones_simu_results_reporting_8 <- list()
-Macro_Zones_simu_results_reporting_9 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_1 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_2 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_3 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_4 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_5 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_6 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_7 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_8 <- list()
+# [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_9 <- list()
 
 # downsizing procedure
 for (z in names(Macro_Zones_simu_results)){
   
   print(paste("Starting downsizing for ",z,sep=""))
   yearly_sim_Clymene <- yearly_sim_Clymene_list[[z]]
-  yearly_sim_Clymene_1 <- yearly_sim_Clymene_list_1[[z]]
-  yearly_sim_Clymene_2 <- yearly_sim_Clymene_list_2[[z]]
-  yearly_sim_Clymene_3 <- yearly_sim_Clymene_list_3[[z]]
-  yearly_sim_Clymene_4 <- yearly_sim_Clymene_list_4[[z]]
-  yearly_sim_Clymene_5 <- yearly_sim_Clymene_list_5[[z]]
-  yearly_sim_Clymene_6 <- yearly_sim_Clymene_list_6[[z]]
-  yearly_sim_Clymene_7 <- yearly_sim_Clymene_list_7[[z]]
-  yearly_sim_Clymene_8 <- yearly_sim_Clymene_list_8[[z]]
-  yearly_sim_Clymene_9 <- yearly_sim_Clymene_list_9[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_1 <- yearly_sim_Clymene_list_1[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_2 <- yearly_sim_Clymene_list_2[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_3 <- yearly_sim_Clymene_list_3[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_4 <- yearly_sim_Clymene_list_4[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_5 <- yearly_sim_Clymene_list_5[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_6 <- yearly_sim_Clymene_list_6[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_7 <- yearly_sim_Clymene_list_7[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_8 <- yearly_sim_Clymene_list_8[[z]]
+  # [convergence study, unofficial seed disabled] yearly_sim_Clymene_9 <- yearly_sim_Clymene_list_9[[z]]
   
   # creates output directory
   path_dwzd_tmp <- paste(path_dwzd_YELT,z,sep="/")
@@ -309,302 +310,302 @@ for (z in names(Macro_Zones_simu_results)){
   
   # retrieves necessary column for the catfile creation
   zone_yelt <- Macro_Zones_simu_results[[z]][["YELT"]]
-  zone_yelt_1 <- Macro_Zones_simu_results_1[[z]][["YELT"]]
-  zone_yelt_2 <- Macro_Zones_simu_results_2[[z]][["YELT"]]
-  zone_yelt_3 <- Macro_Zones_simu_results_3[[z]][["YELT"]]
-  zone_yelt_4 <- Macro_Zones_simu_results_4[[z]][["YELT"]]
-  zone_yelt_5 <- Macro_Zones_simu_results_5[[z]][["YELT"]]
-  zone_yelt_6 <- Macro_Zones_simu_results_6[[z]][["YELT"]]
-  zone_yelt_7 <- Macro_Zones_simu_results_7[[z]][["YELT"]]
-  zone_yelt_8 <- Macro_Zones_simu_results_8[[z]][["YELT"]]
-  zone_yelt_9 <- Macro_Zones_simu_results_9[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_1 <- Macro_Zones_simu_results_1[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_2 <- Macro_Zones_simu_results_2[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_3 <- Macro_Zones_simu_results_3[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_4 <- Macro_Zones_simu_results_4[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_5 <- Macro_Zones_simu_results_5[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_6 <- Macro_Zones_simu_results_6[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_7 <- Macro_Zones_simu_results_7[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_8 <- Macro_Zones_simu_results_8[[z]][["YELT"]]
+  # [convergence study, unofficial seed disabled] zone_yelt_9 <- Macro_Zones_simu_results_9[[z]][["YELT"]]
   
   segment_yelt <- Macro_Zones_simu_results[[z]][["YELT_data"]]
-  segment_yelt_1 <- Macro_Zones_simu_results_1[[z]][["YELT_data"]]
-  segment_yelt_2 <- Macro_Zones_simu_results_2[[z]][["YELT_data"]]
-  segment_yelt_3 <- Macro_Zones_simu_results_3[[z]][["YELT_data"]]
-  segment_yelt_4 <- Macro_Zones_simu_results_4[[z]][["YELT_data"]]
-  segment_yelt_5 <- Macro_Zones_simu_results_5[[z]][["YELT_data"]]
-  segment_yelt_6 <- Macro_Zones_simu_results_6[[z]][["YELT_data"]]
-  segment_yelt_7 <- Macro_Zones_simu_results_7[[z]][["YELT_data"]]
-  segment_yelt_8 <- Macro_Zones_simu_results_8[[z]][["YELT_data"]]
-  segment_yelt_9 <- Macro_Zones_simu_results_9[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_1 <- Macro_Zones_simu_results_1[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_2 <- Macro_Zones_simu_results_2[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_3 <- Macro_Zones_simu_results_3[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_4 <- Macro_Zones_simu_results_4[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_5 <- Macro_Zones_simu_results_5[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_6 <- Macro_Zones_simu_results_6[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_7 <- Macro_Zones_simu_results_7[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_8 <- Macro_Zones_simu_results_8[[z]][["YELT_data"]]
+  # [convergence study, unofficial seed disabled] segment_yelt_9 <- Macro_Zones_simu_results_9[[z]][["YELT_data"]]
   
   lob_names <- setdiff(colnames(segment_yelt),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_1 <- setdiff(colnames(segment_yelt_1),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_2 <- setdiff(colnames(segment_yelt_2),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_3 <- setdiff(colnames(segment_yelt_3),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_4 <- setdiff(colnames(segment_yelt_4),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_5 <- setdiff(colnames(segment_yelt_5),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_6 <- setdiff(colnames(segment_yelt_6),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_7 <- setdiff(colnames(segment_yelt_7),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_8 <- setdiff(colnames(segment_yelt_8),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
-  lob_names_9 <- setdiff(colnames(segment_yelt_9),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_1 <- setdiff(colnames(segment_yelt_1),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_2 <- setdiff(colnames(segment_yelt_2),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_3 <- setdiff(colnames(segment_yelt_3),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_4 <- setdiff(colnames(segment_yelt_4),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_5 <- setdiff(colnames(segment_yelt_5),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_6 <- setdiff(colnames(segment_yelt_6),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_7 <- setdiff(colnames(segment_yelt_7),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_8 <- setdiff(colnames(segment_yelt_8),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
+  # [convergence study, unofficial seed disabled] lob_names_9 <- setdiff(colnames(segment_yelt_9),c("YEAR","EVENTID","AREA","LAT","LON", "TNT","TOTAL_LOSS"))
   
   base_names <- c("YEAR","EVENTID")
   
   Macro_Zones_simu_results[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_1[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_2[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_3[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_4[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_5[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_6[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_7[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_8[[z]][["YELT_segment"]] <- list()
-  Macro_Zones_simu_results_9[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_1[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_2[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_3[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_4[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_5[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_6[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_7[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_8[[z]][["YELT_segment"]] <- list()
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_9[[z]][["YELT_segment"]] <- list()
   
   for (segment in catfile_segment_granularity){
     Macro_Zones_simu_results[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results[[z]][["YELT_segment"]], list(lob_names[grep(paste("^",segment,"_",sep=""),lob_names)]))
-    Macro_Zones_simu_results_1[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_1[[z]][["YELT_segment"]], list(lob_names_1[grep(paste("^",segment,"_",sep=""),lob_names_1)]))
-    Macro_Zones_simu_results_2[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_2[[z]][["YELT_segment"]], list(lob_names_2[grep(paste("^",segment,"_",sep=""),lob_names_2)]))
-    Macro_Zones_simu_results_3[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_3[[z]][["YELT_segment"]], list(lob_names_3[grep(paste("^",segment,"_",sep=""),lob_names_3)]))
-    Macro_Zones_simu_results_4[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_4[[z]][["YELT_segment"]], list(lob_names_4[grep(paste("^",segment,"_",sep=""),lob_names_4)]))
-    Macro_Zones_simu_results_5[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_5[[z]][["YELT_segment"]], list(lob_names_5[grep(paste("^",segment,"_",sep=""),lob_names_5)]))
-    Macro_Zones_simu_results_6[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_6[[z]][["YELT_segment"]], list(lob_names_6[grep(paste("^",segment,"_",sep=""),lob_names_6)]))
-    Macro_Zones_simu_results_7[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_7[[z]][["YELT_segment"]], list(lob_names_7[grep(paste("^",segment,"_",sep=""),lob_names_7)]))
-    Macro_Zones_simu_results_8[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_8[[z]][["YELT_segment"]], list(lob_names_8[grep(paste("^",segment,"_",sep=""),lob_names_8)]))
-    Macro_Zones_simu_results_9[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_9[[z]][["YELT_segment"]], list(lob_names_9[grep(paste("^",segment,"_",sep=""),lob_names_9)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_1[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_1[[z]][["YELT_segment"]], list(lob_names_1[grep(paste("^",segment,"_",sep=""),lob_names_1)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_2[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_2[[z]][["YELT_segment"]], list(lob_names_2[grep(paste("^",segment,"_",sep=""),lob_names_2)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_3[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_3[[z]][["YELT_segment"]], list(lob_names_3[grep(paste("^",segment,"_",sep=""),lob_names_3)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_4[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_4[[z]][["YELT_segment"]], list(lob_names_4[grep(paste("^",segment,"_",sep=""),lob_names_4)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_5[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_5[[z]][["YELT_segment"]], list(lob_names_5[grep(paste("^",segment,"_",sep=""),lob_names_5)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_6[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_6[[z]][["YELT_segment"]], list(lob_names_6[grep(paste("^",segment,"_",sep=""),lob_names_6)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_7[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_7[[z]][["YELT_segment"]], list(lob_names_7[grep(paste("^",segment,"_",sep=""),lob_names_7)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_8[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_8[[z]][["YELT_segment"]], list(lob_names_8[grep(paste("^",segment,"_",sep=""),lob_names_8)]))
+    # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_9[[z]][["YELT_segment"]] <- c(Macro_Zones_simu_results_9[[z]][["YELT_segment"]], list(lob_names_9[grep(paste("^",segment,"_",sep=""),lob_names_9)]))
   }
   
   names(Macro_Zones_simu_results[[z]][["YELT_segment"]]) <- catfile_segment_granularity
-  names(Macro_Zones_simu_results_1[[z]][["YELT_segment"]]) <- catfile_segment_granularity_1
-  names(Macro_Zones_simu_results_2[[z]][["YELT_segment"]]) <- catfile_segment_granularity_2
-  names(Macro_Zones_simu_results_3[[z]][["YELT_segment"]]) <- catfile_segment_granularity_3
-  names(Macro_Zones_simu_results_4[[z]][["YELT_segment"]]) <- catfile_segment_granularity_4
-  names(Macro_Zones_simu_results_5[[z]][["YELT_segment"]]) <- catfile_segment_granularity_5
-  names(Macro_Zones_simu_results_6[[z]][["YELT_segment"]]) <- catfile_segment_granularity_6
-  names(Macro_Zones_simu_results_7[[z]][["YELT_segment"]]) <- catfile_segment_granularity_7
-  names(Macro_Zones_simu_results_8[[z]][["YELT_segment"]]) <- catfile_segment_granularity_8
-  names(Macro_Zones_simu_results_9[[z]][["YELT_segment"]]) <- catfile_segment_granularity_9
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_1[[z]][["YELT_segment"]]) <- catfile_segment_granularity_1
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_2[[z]][["YELT_segment"]]) <- catfile_segment_granularity_2
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_3[[z]][["YELT_segment"]]) <- catfile_segment_granularity_3
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_4[[z]][["YELT_segment"]]) <- catfile_segment_granularity_4
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_5[[z]][["YELT_segment"]]) <- catfile_segment_granularity_5
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_6[[z]][["YELT_segment"]]) <- catfile_segment_granularity_6
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_7[[z]][["YELT_segment"]]) <- catfile_segment_granularity_7
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_8[[z]][["YELT_segment"]]) <- catfile_segment_granularity_8
+  # [convergence study, unofficial seed disabled] names(Macro_Zones_simu_results_9[[z]][["YELT_segment"]]) <- catfile_segment_granularity_9
   
   # assess the Gross and Net results AEP
   yearly_sto <- zone_yelt[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_1 <- zone_yelt_1[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_2 <- zone_yelt_2[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_3 <- zone_yelt_3[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_4 <- zone_yelt_4[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_5 <- zone_yelt_5[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_6 <- zone_yelt_6[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_7 <- zone_yelt_7[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_8 <- zone_yelt_8[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
-  yearly_sto_9 <- zone_yelt_9[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_1 <- zone_yelt_1[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_2 <- zone_yelt_2[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_3 <- zone_yelt_3[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_4 <- zone_yelt_4[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_5 <- zone_yelt_5[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_6 <- zone_yelt_6[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_7 <- zone_yelt_7[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_8 <- zone_yelt_8[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
+  # [convergence study, unofficial seed disabled] yearly_sto_9 <- zone_yelt_9[,.(Gross_AEP=sum(TOTAL_LOSS),Gross_OEP=max(TOTAL_LOSS)),keyby=.(YEAR)]
   
   yearly_sto <- setorder(yearly_sto,"Gross_AEP")
-  yearly_sto_1 <- setorder(yearly_sto_1,"Gross_AEP")
-  yearly_sto_2 <- setorder(yearly_sto_2,"Gross_AEP")
-  yearly_sto_3 <- setorder(yearly_sto_3,"Gross_AEP")
-  yearly_sto_4 <- setorder(yearly_sto_4,"Gross_AEP")
-  yearly_sto_5 <- setorder(yearly_sto_5,"Gross_AEP")
-  yearly_sto_6 <- setorder(yearly_sto_6,"Gross_AEP")
-  yearly_sto_7 <- setorder(yearly_sto_7,"Gross_AEP")
-  yearly_sto_8 <- setorder(yearly_sto_8,"Gross_AEP")
-  yearly_sto_9 <- setorder(yearly_sto_9,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_1 <- setorder(yearly_sto_1,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_2 <- setorder(yearly_sto_2,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_3 <- setorder(yearly_sto_3,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_4 <- setorder(yearly_sto_4,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_5 <- setorder(yearly_sto_5,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_6 <- setorder(yearly_sto_6,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_7 <- setorder(yearly_sto_7,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_8 <- setorder(yearly_sto_8,"Gross_AEP")
+  # [convergence study, unofficial seed disabled] yearly_sto_9 <- setorder(yearly_sto_9,"Gross_AEP")
   
   yearly_sto_dwnzd <- yearly_sto[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_1 <- yearly_sto_1[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_2 <- yearly_sto_2[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_3 <- yearly_sto_3[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_4 <- yearly_sto_4[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_5 <- yearly_sto_5[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_6 <- yearly_sto_6[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_7 <- yearly_sto_7[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_8 <- yearly_sto_8[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
-  yearly_sto_dwnzd_9 <- yearly_sto_9[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_1 <- yearly_sto_1[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_2 <- yearly_sto_2[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_3 <- yearly_sto_3[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_4 <- yearly_sto_4[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_5 <- yearly_sto_5[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_6 <- yearly_sto_6[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_7 <- yearly_sto_7[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_8 <- yearly_sto_8[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
+  # [convergence study, unofficial seed disabled] yearly_sto_dwnzd_9 <- yearly_sto_9[seq(from=0,to=n_trial,by=n_trial/catfile_target_size),]
   
   # write fullsized/downsized simulation checks on AEP(aggregated view)
   l_tmp <- order(yearly_sto$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
   tmp <- cbind(RP,Gross_AEP=yearly_sto[l_tmp,Gross_AEP])
-  l_tmp_1 <- order(yearly_sto_1$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_1 <- cbind(RP,Gross_AEP=yearly_sto_1[l_tmp_1,Gross_AEP])
-  l_tmp_2 <- order(yearly_sto_2$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_2 <- cbind(RP,Gross_AEP=yearly_sto_2[l_tmp_2,Gross_AEP])
-  l_tmp_3 <- order(yearly_sto_3$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_3 <- cbind(RP,Gross_AEP=yearly_sto_3[l_tmp_3,Gross_AEP])
-  l_tmp_4 <- order(yearly_sto_4$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_4 <- cbind(RP,Gross_AEP=yearly_sto_4[l_tmp_4,Gross_AEP])
-  l_tmp_5 <- order(yearly_sto_5$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_5 <- cbind(RP,Gross_AEP=yearly_sto_5[l_tmp_5,Gross_AEP])
-  l_tmp_6 <- order(yearly_sto_6$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_6 <- cbind(RP,Gross_AEP=yearly_sto_6[l_tmp_6,Gross_AEP])
-  l_tmp_7 <- order(yearly_sto_7$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_7 <- cbind(RP,Gross_AEP=yearly_sto_7[l_tmp_7,Gross_AEP])
-  l_tmp_8 <- order(yearly_sto_8$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_8 <- cbind(RP,Gross_AEP=yearly_sto_8[l_tmp_8,Gross_AEP])
-  l_tmp_9 <- order(yearly_sto_9$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
-  tmp_9 <- cbind(RP,Gross_AEP=yearly_sto_9[l_tmp_9,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_1 <- order(yearly_sto_1$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_1 <- cbind(RP,Gross_AEP=yearly_sto_1[l_tmp_1,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_2 <- order(yearly_sto_2$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_2 <- cbind(RP,Gross_AEP=yearly_sto_2[l_tmp_2,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_3 <- order(yearly_sto_3$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_3 <- cbind(RP,Gross_AEP=yearly_sto_3[l_tmp_3,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_4 <- order(yearly_sto_4$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_4 <- cbind(RP,Gross_AEP=yearly_sto_4[l_tmp_4,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_5 <- order(yearly_sto_5$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_5 <- cbind(RP,Gross_AEP=yearly_sto_5[l_tmp_5,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_6 <- order(yearly_sto_6$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_6 <- cbind(RP,Gross_AEP=yearly_sto_6[l_tmp_6,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_7 <- order(yearly_sto_7$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_7 <- cbind(RP,Gross_AEP=yearly_sto_7[l_tmp_7,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_8 <- order(yearly_sto_8$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_8 <- cbind(RP,Gross_AEP=yearly_sto_8[l_tmp_8,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_9 <- order(yearly_sto_9$Gross_AEP)[ceiling(n_trial*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_9 <- cbind(RP,Gross_AEP=yearly_sto_9[l_tmp_9,Gross_AEP])
   
   l_tmp <- order(yearly_sto_dwnzd$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
   tmp <- cbind(tmp,Gross_AEP_dwnzd=yearly_sto_dwnzd[l_tmp,Gross_AEP])
-  l_tmp_1 <- order(yearly_sto_dwnzd_1$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_1 <- cbind(tmp_1,Gross_AEP_dwnzd=yearly_sto_dwnzd_1[l_tmp_1,Gross_AEP])
-  l_tmp_2 <- order(yearly_sto_dwnzd_2$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_2 <- cbind(tmp_2,Gross_AEP_dwnzd=yearly_sto_dwnzd_2[l_tmp_2,Gross_AEP])
-  l_tmp_3 <- order(yearly_sto_dwnzd_3$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_3 <- cbind(tmp_3,Gross_AEP_dwnzd=yearly_sto_dwnzd_3[l_tmp_3,Gross_AEP])
-  l_tmp_4 <- order(yearly_sto_dwnzd_4$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_4 <- cbind(tmp_4,Gross_AEP_dwnzd=yearly_sto_dwnzd_4[l_tmp_4,Gross_AEP])
-  l_tmp_5 <- order(yearly_sto_dwnzd_5$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_5 <- cbind(tmp_5,Gross_AEP_dwnzd=yearly_sto_dwnzd_5[l_tmp_5,Gross_AEP])
-  l_tmp_6 <- order(yearly_sto_dwnzd_6$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_6 <- cbind(tmp_6,Gross_AEP_dwnzd=yearly_sto_dwnzd_6[l_tmp_6,Gross_AEP])
-  l_tmp_7 <- order(yearly_sto_dwnzd_7$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_7 <- cbind(tmp_7,Gross_AEP_dwnzd=yearly_sto_dwnzd_7[l_tmp_7,Gross_AEP])
-  l_tmp_8 <- order(yearly_sto_dwnzd_8$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_8 <- cbind(tmp_8,Gross_AEP_dwnzd=yearly_sto_dwnzd_8[l_tmp_8,Gross_AEP])
-  l_tmp_9 <- order(yearly_sto_dwnzd_9$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
-  tmp_9 <- cbind(tmp_9,Gross_AEP_dwnzd=yearly_sto_dwnzd_9[l_tmp_9,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_1 <- order(yearly_sto_dwnzd_1$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_1 <- cbind(tmp_1,Gross_AEP_dwnzd=yearly_sto_dwnzd_1[l_tmp_1,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_2 <- order(yearly_sto_dwnzd_2$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_2 <- cbind(tmp_2,Gross_AEP_dwnzd=yearly_sto_dwnzd_2[l_tmp_2,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_3 <- order(yearly_sto_dwnzd_3$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_3 <- cbind(tmp_3,Gross_AEP_dwnzd=yearly_sto_dwnzd_3[l_tmp_3,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_4 <- order(yearly_sto_dwnzd_4$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_4 <- cbind(tmp_4,Gross_AEP_dwnzd=yearly_sto_dwnzd_4[l_tmp_4,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_5 <- order(yearly_sto_dwnzd_5$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_5 <- cbind(tmp_5,Gross_AEP_dwnzd=yearly_sto_dwnzd_5[l_tmp_5,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_6 <- order(yearly_sto_dwnzd_6$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_6 <- cbind(tmp_6,Gross_AEP_dwnzd=yearly_sto_dwnzd_6[l_tmp_6,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_7 <- order(yearly_sto_dwnzd_7$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_7 <- cbind(tmp_7,Gross_AEP_dwnzd=yearly_sto_dwnzd_7[l_tmp_7,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_8 <- order(yearly_sto_dwnzd_8$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_8 <- cbind(tmp_8,Gross_AEP_dwnzd=yearly_sto_dwnzd_8[l_tmp_8,Gross_AEP])
+  # [convergence study, unofficial seed disabled] l_tmp_9 <- order(yearly_sto_dwnzd_9$Gross_AEP)[ceiling(catfile_target_size*(1-1/RP))]
+  # [convergence study, unofficial seed disabled] tmp_9 <- cbind(tmp_9,Gross_AEP_dwnzd=yearly_sto_dwnzd_9[l_tmp_9,Gross_AEP])
   
   tmp <- rbind(tmp,c("PP_mean",mean(yearly_sto$Gross_AEP),mean(yearly_sto_dwnzd$Gross_AEP)))
   tmp <- rbind(tmp,c("PP_sd",sd(yearly_sto$Gross_AEP),sd(yearly_sto_dwnzd$Gross_AEP)))
-  tmp_1 <- rbind(tmp_1,c("PP_mean",mean(yearly_sto_1$Gross_AEP),mean(yearly_sto_dwnzd_1$Gross_AEP)))
-  tmp_1 <- rbind(tmp_1,c("PP_sd",sd(yearly_sto_1$Gross_AEP),sd(yearly_sto_dwnzd_1$Gross_AEP)))
-  tmp_2 <- rbind(tmp_2,c("PP_mean",mean(yearly_sto_2$Gross_AEP),mean(yearly_sto_dwnzd_2$Gross_AEP)))
-  tmp_2 <- rbind(tmp_2,c("PP_sd",sd(yearly_sto_2$Gross_AEP),sd(yearly_sto_dwnzd_2$Gross_AEP)))
-  tmp_3 <- rbind(tmp_3,c("PP_mean",mean(yearly_sto_3$Gross_AEP),mean(yearly_sto_dwnzd_3$Gross_AEP)))
-  tmp_3 <- rbind(tmp_3,c("PP_sd",sd(yearly_sto_3$Gross_AEP),sd(yearly_sto_dwnzd_3$Gross_AEP)))
-  tmp_4 <- rbind(tmp_4,c("PP_mean",mean(yearly_sto_4$Gross_AEP),mean(yearly_sto_dwnzd_4$Gross_AEP)))
-  tmp_4 <- rbind(tmp_4,c("PP_sd",sd(yearly_sto_4$Gross_AEP),sd(yearly_sto_dwnzd_4$Gross_AEP)))
-  tmp_5 <- rbind(tmp_5,c("PP_mean",mean(yearly_sto_5$Gross_AEP),mean(yearly_sto_dwnzd_5$Gross_AEP)))
-  tmp_5 <- rbind(tmp_5,c("PP_sd",sd(yearly_sto_5$Gross_AEP),sd(yearly_sto_dwnzd_5$Gross_AEP)))
-  tmp_6 <- rbind(tmp_6,c("PP_mean",mean(yearly_sto_6$Gross_AEP),mean(yearly_sto_dwnzd_6$Gross_AEP)))
-  tmp_6 <- rbind(tmp_6,c("PP_sd",sd(yearly_sto_6$Gross_AEP),sd(yearly_sto_dwnzd_6$Gross_AEP)))
-  tmp_7 <- rbind(tmp_7,c("PP_mean",mean(yearly_sto_7$Gross_AEP),mean(yearly_sto_dwnzd_7$Gross_AEP)))
-  tmp_7 <- rbind(tmp_7,c("PP_sd",sd(yearly_sto_7$Gross_AEP),sd(yearly_sto_dwnzd_7$Gross_AEP)))
-  tmp_8 <- rbind(tmp_8,c("PP_mean",mean(yearly_sto_8$Gross_AEP),mean(yearly_sto_dwnzd_8$Gross_AEP)))
-  tmp_8 <- rbind(tmp_8,c("PP_sd",sd(yearly_sto_8$Gross_AEP),sd(yearly_sto_dwnzd_8$Gross_AEP)))
-  tmp_9 <- rbind(tmp_9,c("PP_mean",mean(yearly_sto_9$Gross_AEP),mean(yearly_sto_dwnzd_9$Gross_AEP)))
-  tmp_9 <- rbind(tmp_9,c("PP_sd",sd(yearly_sto_9$Gross_AEP),sd(yearly_sto_dwnzd_9$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_1 <- rbind(tmp_1,c("PP_mean",mean(yearly_sto_1$Gross_AEP),mean(yearly_sto_dwnzd_1$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_1 <- rbind(tmp_1,c("PP_sd",sd(yearly_sto_1$Gross_AEP),sd(yearly_sto_dwnzd_1$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_2 <- rbind(tmp_2,c("PP_mean",mean(yearly_sto_2$Gross_AEP),mean(yearly_sto_dwnzd_2$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_2 <- rbind(tmp_2,c("PP_sd",sd(yearly_sto_2$Gross_AEP),sd(yearly_sto_dwnzd_2$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_3 <- rbind(tmp_3,c("PP_mean",mean(yearly_sto_3$Gross_AEP),mean(yearly_sto_dwnzd_3$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_3 <- rbind(tmp_3,c("PP_sd",sd(yearly_sto_3$Gross_AEP),sd(yearly_sto_dwnzd_3$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_4 <- rbind(tmp_4,c("PP_mean",mean(yearly_sto_4$Gross_AEP),mean(yearly_sto_dwnzd_4$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_4 <- rbind(tmp_4,c("PP_sd",sd(yearly_sto_4$Gross_AEP),sd(yearly_sto_dwnzd_4$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_5 <- rbind(tmp_5,c("PP_mean",mean(yearly_sto_5$Gross_AEP),mean(yearly_sto_dwnzd_5$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_5 <- rbind(tmp_5,c("PP_sd",sd(yearly_sto_5$Gross_AEP),sd(yearly_sto_dwnzd_5$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_6 <- rbind(tmp_6,c("PP_mean",mean(yearly_sto_6$Gross_AEP),mean(yearly_sto_dwnzd_6$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_6 <- rbind(tmp_6,c("PP_sd",sd(yearly_sto_6$Gross_AEP),sd(yearly_sto_dwnzd_6$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_7 <- rbind(tmp_7,c("PP_mean",mean(yearly_sto_7$Gross_AEP),mean(yearly_sto_dwnzd_7$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_7 <- rbind(tmp_7,c("PP_sd",sd(yearly_sto_7$Gross_AEP),sd(yearly_sto_dwnzd_7$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_8 <- rbind(tmp_8,c("PP_mean",mean(yearly_sto_8$Gross_AEP),mean(yearly_sto_dwnzd_8$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_8 <- rbind(tmp_8,c("PP_sd",sd(yearly_sto_8$Gross_AEP),sd(yearly_sto_dwnzd_8$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_9 <- rbind(tmp_9,c("PP_mean",mean(yearly_sto_9$Gross_AEP),mean(yearly_sto_dwnzd_9$Gross_AEP)))
+  # [convergence study, unofficial seed disabled] tmp_9 <- rbind(tmp_9,c("PP_sd",sd(yearly_sto_9$Gross_AEP),sd(yearly_sto_dwnzd_9$Gross_AEP)))
   
   tmp <- data.table(tmp)
-  tmp_1 <- data.table(tmp_1)
-  tmp_2 <- data.table(tmp_2)
-  tmp_3 <- data.table(tmp_3)
-  tmp_4 <- data.table(tmp_4)
-  tmp_5 <- data.table(tmp_5)
-  tmp_6 <- data.table(tmp_6)
-  tmp_7 <- data.table(tmp_7)
-  tmp_8 <- data.table(tmp_8)
-  tmp_9 <- data.table(tmp_9)
+  # [convergence study, unofficial seed disabled] tmp_1 <- data.table(tmp_1)
+  # [convergence study, unofficial seed disabled] tmp_2 <- data.table(tmp_2)
+  # [convergence study, unofficial seed disabled] tmp_3 <- data.table(tmp_3)
+  # [convergence study, unofficial seed disabled] tmp_4 <- data.table(tmp_4)
+  # [convergence study, unofficial seed disabled] tmp_5 <- data.table(tmp_5)
+  # [convergence study, unofficial seed disabled] tmp_6 <- data.table(tmp_6)
+  # [convergence study, unofficial seed disabled] tmp_7 <- data.table(tmp_7)
+  # [convergence study, unofficial seed disabled] tmp_8 <- data.table(tmp_8)
+  # [convergence study, unofficial seed disabled] tmp_9 <- data.table(tmp_9)
   
   tmp$Gross_AEP <- as.numeric(tmp$Gross_AEP)
   tmp$Gross_AEP_dwnzd <- as.numeric(tmp$Gross_AEP_dwnzd)
-  tmp_1$Gross_AEP <- as.numeric(tmp_1$Gross_AEP)
-  tmp_1$Gross_AEP_dwnzd <- as.numeric(tmp_1$Gross_AEP_dwnzd)
-  tmp_2$Gross_AEP <- as.numeric(tmp_2$Gross_AEP)
-  tmp_2$Gross_AEP_dwnzd <- as.numeric(tmp_2$Gross_AEP_dwnzd)
-  tmp_3$Gross_AEP <- as.numeric(tmp_3$Gross_AEP)
-  tmp_3$Gross_AEP_dwnzd <- as.numeric(tmp_3$Gross_AEP_dwnzd)
-  tmp_4$Gross_AEP <- as.numeric(tmp_4$Gross_AEP)
-  tmp_4$Gross_AEP_dwnzd <- as.numeric(tmp_4$Gross_AEP_dwnzd)
-  tmp_5$Gross_AEP <- as.numeric(tmp_5$Gross_AEP)
-  tmp_5$Gross_AEP_dwnzd <- as.numeric(tmp_5$Gross_AEP_dwnzd)
-  tmp_6$Gross_AEP <- as.numeric(tmp_6$Gross_AEP)
-  tmp_6$Gross_AEP_dwnzd <- as.numeric(tmp_6$Gross_AEP_dwnzd)
-  tmp_7$Gross_AEP <- as.numeric(tmp_7$Gross_AEP)
-  tmp_7$Gross_AEP_dwnzd <- as.numeric(tmp_7$Gross_AEP_dwnzd)
-  tmp_8$Gross_AEP <- as.numeric(tmp_8$Gross_AEP)
-  tmp_8$Gross_AEP_dwnzd <- as.numeric(tmp_8$Gross_AEP_dwnzd)
-  tmp_9$Gross_AEP <- as.numeric(tmp_9$Gross_AEP)
-  tmp_9$Gross_AEP_dwnzd <- as.numeric(tmp_9$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_1$Gross_AEP <- as.numeric(tmp_1$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_1$Gross_AEP_dwnzd <- as.numeric(tmp_1$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_2$Gross_AEP <- as.numeric(tmp_2$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_2$Gross_AEP_dwnzd <- as.numeric(tmp_2$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_3$Gross_AEP <- as.numeric(tmp_3$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_3$Gross_AEP_dwnzd <- as.numeric(tmp_3$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_4$Gross_AEP <- as.numeric(tmp_4$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_4$Gross_AEP_dwnzd <- as.numeric(tmp_4$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_5$Gross_AEP <- as.numeric(tmp_5$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_5$Gross_AEP_dwnzd <- as.numeric(tmp_5$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_6$Gross_AEP <- as.numeric(tmp_6$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_6$Gross_AEP_dwnzd <- as.numeric(tmp_6$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_7$Gross_AEP <- as.numeric(tmp_7$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_7$Gross_AEP_dwnzd <- as.numeric(tmp_7$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_8$Gross_AEP <- as.numeric(tmp_8$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_8$Gross_AEP_dwnzd <- as.numeric(tmp_8$Gross_AEP_dwnzd)
+  # [convergence study, unofficial seed disabled] tmp_9$Gross_AEP <- as.numeric(tmp_9$Gross_AEP)
+  # [convergence study, unofficial seed disabled] tmp_9$Gross_AEP_dwnzd <- as.numeric(tmp_9$Gross_AEP_dwnzd)
   
   # For AoC : only save it for Central run
   if(id_run == "Central"){
     write.csv(tmp, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_1, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_1.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_2, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_2.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_3, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_3.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_4, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_4.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_5, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_5.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_6, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_6.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_7, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_7.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_8, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_8.csv",sep=""),row.names=FALSE,quote=FALSE)
-    write.csv(tmp_9, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_9.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_1, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_1.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_2, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_2.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_3, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_3.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_4, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_4.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_5, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_5.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_6, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_6.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_7, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_7.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_8, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_8.csv",sep=""),row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] write.csv(tmp_9, file=paste(path_dwzd_tmp,"/",z,"_Final_YELT_Complete_simulation_downsizing_convergence_9.csv",sep=""),row.names=FALSE,quote=FALSE)
   }
 
   # loop on Segment to write segments downsized final catfiles
   year_dwnzd <- sort(yearly_sto_dwnzd$YEAR)
-  year_dwnzd_1 <- sort(yearly_sto_dwnzd_1$YEAR)
-  year_dwnzd_2 <- sort(yearly_sto_dwnzd_2$YEAR)
-  year_dwnzd_3 <- sort(yearly_sto_dwnzd_3$YEAR)
-  year_dwnzd_4 <- sort(yearly_sto_dwnzd_4$YEAR)
-  year_dwnzd_5 <- sort(yearly_sto_dwnzd_5$YEAR)
-  year_dwnzd_6 <- sort(yearly_sto_dwnzd_6$YEAR)
-  year_dwnzd_7 <- sort(yearly_sto_dwnzd_7$YEAR)
-  year_dwnzd_8 <- sort(yearly_sto_dwnzd_8$YEAR)
-  year_dwnzd_9 <- sort(yearly_sto_dwnzd_9$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_1 <- sort(yearly_sto_dwnzd_1$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_2 <- sort(yearly_sto_dwnzd_2$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_3 <- sort(yearly_sto_dwnzd_3$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_4 <- sort(yearly_sto_dwnzd_4$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_5 <- sort(yearly_sto_dwnzd_5$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_6 <- sort(yearly_sto_dwnzd_6$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_7 <- sort(yearly_sto_dwnzd_7$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_8 <- sort(yearly_sto_dwnzd_8$YEAR)
+  # [convergence study, unofficial seed disabled] year_dwnzd_9 <- sort(yearly_sto_dwnzd_9$YEAR)
   
   #create catfile used for the result report
   Macro_Zones_simu_results_reporting[[z]] <- Macro_Zones_simu_results[[z]][["YELT_data"]][YEAR %in% year_dwnzd,]
-  Macro_Zones_simu_results_reporting_1[[z]] <- Macro_Zones_simu_results_1[[z]][["YELT_data"]][YEAR %in% year_dwnzd_1,]
-  Macro_Zones_simu_results_reporting_2[[z]] <- Macro_Zones_simu_results_2[[z]][["YELT_data"]][YEAR %in% year_dwnzd_2,]
-  Macro_Zones_simu_results_reporting_3[[z]] <- Macro_Zones_simu_results_3[[z]][["YELT_data"]][YEAR %in% year_dwnzd_3,]
-  Macro_Zones_simu_results_reporting_4[[z]] <- Macro_Zones_simu_results_4[[z]][["YELT_data"]][YEAR %in% year_dwnzd_4,]
-  Macro_Zones_simu_results_reporting_5[[z]] <- Macro_Zones_simu_results_5[[z]][["YELT_data"]][YEAR %in% year_dwnzd_5,]
-  Macro_Zones_simu_results_reporting_6[[z]] <- Macro_Zones_simu_results_6[[z]][["YELT_data"]][YEAR %in% year_dwnzd_6,]
-  Macro_Zones_simu_results_reporting_7[[z]] <- Macro_Zones_simu_results_7[[z]][["YELT_data"]][YEAR %in% year_dwnzd_7,]
-  Macro_Zones_simu_results_reporting_8[[z]] <- Macro_Zones_simu_results_8[[z]][["YELT_data"]][YEAR %in% year_dwnzd_8,]
-  Macro_Zones_simu_results_reporting_9[[z]] <- Macro_Zones_simu_results_9[[z]][["YELT_data"]][YEAR %in% year_dwnzd_9,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_1[[z]] <- Macro_Zones_simu_results_1[[z]][["YELT_data"]][YEAR %in% year_dwnzd_1,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_2[[z]] <- Macro_Zones_simu_results_2[[z]][["YELT_data"]][YEAR %in% year_dwnzd_2,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_3[[z]] <- Macro_Zones_simu_results_3[[z]][["YELT_data"]][YEAR %in% year_dwnzd_3,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_4[[z]] <- Macro_Zones_simu_results_4[[z]][["YELT_data"]][YEAR %in% year_dwnzd_4,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_5[[z]] <- Macro_Zones_simu_results_5[[z]][["YELT_data"]][YEAR %in% year_dwnzd_5,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_6[[z]] <- Macro_Zones_simu_results_6[[z]][["YELT_data"]][YEAR %in% year_dwnzd_6,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_7[[z]] <- Macro_Zones_simu_results_7[[z]][["YELT_data"]][YEAR %in% year_dwnzd_7,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_8[[z]] <- Macro_Zones_simu_results_8[[z]][["YELT_data"]][YEAR %in% year_dwnzd_8,]
+  # [convergence study, unofficial seed disabled] Macro_Zones_simu_results_reporting_9[[z]] <- Macro_Zones_simu_results_9[[z]][["YELT_data"]][YEAR %in% year_dwnzd_9,]
   
   #create catfile without segment split, only saved for central run
   
   # For AoC : only save it for Central run
   if(id_run == "Central"){
     tmp_lob_names_seg <- setdiff(colnames(Macro_Zones_simu_results[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_1 <- setdiff(colnames(Macro_Zones_simu_results_1[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_2 <- setdiff(colnames(Macro_Zones_simu_results_2[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_3 <- setdiff(colnames(Macro_Zones_simu_results_3[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_4 <- setdiff(colnames(Macro_Zones_simu_results_4[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_5 <- setdiff(colnames(Macro_Zones_simu_results_5[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_6 <- setdiff(colnames(Macro_Zones_simu_results_6[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_7 <- setdiff(colnames(Macro_Zones_simu_results_7[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_8 <- setdiff(colnames(Macro_Zones_simu_results_8[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
-    tmp_lob_names_seg_9 <- setdiff(colnames(Macro_Zones_simu_results_9[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_1 <- setdiff(colnames(Macro_Zones_simu_results_1[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_2 <- setdiff(colnames(Macro_Zones_simu_results_2[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_3 <- setdiff(colnames(Macro_Zones_simu_results_3[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_4 <- setdiff(colnames(Macro_Zones_simu_results_4[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_5 <- setdiff(colnames(Macro_Zones_simu_results_5[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_6 <- setdiff(colnames(Macro_Zones_simu_results_6[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_7 <- setdiff(colnames(Macro_Zones_simu_results_7[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_8 <- setdiff(colnames(Macro_Zones_simu_results_8[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
+    # [convergence study, unofficial seed disabled] tmp_lob_names_seg_9 <- setdiff(colnames(Macro_Zones_simu_results_9[[z]]$YELT_data),c("EVENTID","YEAR","TOTAL_LOSS","LON","LAT","TNT","AREA"))
     
     unique_tmp_lob_names_seg <- unique(unlist(lapply(strsplit(tmp_lob_names_seg,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_1 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_1,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_2 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_2,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_3 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_3,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_4 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_4,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_5 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_5,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_6 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_6,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_7 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_7,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_8 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_8,split="_"),function(l){l[2]})))
-    unique_tmp_lob_names_seg_9 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_9,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_1 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_1,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_2 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_2,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_3 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_3,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_4 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_4,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_5 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_5,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_6 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_6,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_7 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_7,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_8 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_8,split="_"),function(l){l[2]})))
+    # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg_9 <- unique(unlist(lapply(strsplit(tmp_lob_names_seg_9,split="_"),function(l){l[2]})))
     
     tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
     
     tmp_catfile_segment <- catfile_segment(catfile=Macro_Zones_simu_results_reporting[[z]], unique_lobs_name=unique_tmp_lob_names_seg, start_ev=start_event_id)
-    tmp_catfile_segment_1 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_1[[z]], unique_lobs_name=unique_tmp_lob_names_seg_1, start_ev=start_event_id)
-    tmp_catfile_segment_2 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_2[[z]], unique_lobs_name=unique_tmp_lob_names_seg_2, start_ev=start_event_id)
-    tmp_catfile_segment_3 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_3[[z]], unique_lobs_name=unique_tmp_lob_names_seg_3, start_ev=start_event_id)
-    tmp_catfile_segment_4 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_4[[z]], unique_lobs_name=unique_tmp_lob_names_seg_4, start_ev=start_event_id)
-    tmp_catfile_segment_5 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_5[[z]], unique_lobs_name=unique_tmp_lob_names_seg_5, start_ev=start_event_id)
-    tmp_catfile_segment_6 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_6[[z]], unique_lobs_name=unique_tmp_lob_names_seg_6, start_ev=start_event_id)
-    tmp_catfile_segment_7 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_7[[z]], unique_lobs_name=unique_tmp_lob_names_seg_7, start_ev=start_event_id)
-    tmp_catfile_segment_8 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_8[[z]], unique_lobs_name=unique_tmp_lob_names_seg_8, start_ev=start_event_id)
-    tmp_catfile_segment_9 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_9[[z]], unique_lobs_name=unique_tmp_lob_names_seg_9, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_1 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_1[[z]], unique_lobs_name=unique_tmp_lob_names_seg_1, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_2 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_2[[z]], unique_lobs_name=unique_tmp_lob_names_seg_2, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_3 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_3[[z]], unique_lobs_name=unique_tmp_lob_names_seg_3, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_4 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_4[[z]], unique_lobs_name=unique_tmp_lob_names_seg_4, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_5 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_5[[z]], unique_lobs_name=unique_tmp_lob_names_seg_5, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_6 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_6[[z]], unique_lobs_name=unique_tmp_lob_names_seg_6, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_7 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_7[[z]], unique_lobs_name=unique_tmp_lob_names_seg_7, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_8 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_8[[z]], unique_lobs_name=unique_tmp_lob_names_seg_8, start_ev=start_event_id)
+    # [convergence study, unofficial seed disabled] tmp_catfile_segment_9 <- catfile_segment(catfile=Macro_Zones_simu_results_reporting_9[[z]], unique_lobs_name=unique_tmp_lob_names_seg_9, start_ev=start_event_id)
     
     fwrite(tmp_catfile_segment, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
     fwrite(tmp_catfile_segment, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_1, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_1",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_1, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_1",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_2, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_2",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_2, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_2",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_3, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_3",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_3, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_3",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_4, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_4",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_4, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_4",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_5, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_5",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_5, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_5",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_6, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_6",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_6, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_6",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_7, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_7",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_7, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_7",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_8, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_8",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_8, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_8",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_9, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_9",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(tmp_catfile_segment_9, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_9",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_1, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_1",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_1, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_1",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_2, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_2",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_2, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_2",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_3, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_3",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_3, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_3",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_4, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_4",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_4, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_4",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_5, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_5",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_5, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_5",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_6, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_6",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_6, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_6",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_7, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_7",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_7, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_7",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_8, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_8",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_8, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_8",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_9, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","no_segment_9",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(tmp_catfile_segment_9, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","no_segment_9",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
   }
 
   print("Writing downsized catfiles...")
@@ -634,330 +635,331 @@ for (z in names(Macro_Zones_simu_results)){
     }
   }
 
-  for (segment in catfile_segment_granularity_1){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_1){
     
-      tmp_names_1 <- Macro_Zones_simu_results_1[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_1 <- Macro_Zones_simu_results_1[[z]][["YELT_data"]][YEAR %in% year_dwnzd_1, c(..base_names, ..tmp_names_1)]
+      # [convergence study, unofficial seed disabled] tmp_names_1 <- Macro_Zones_simu_results_1[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_1 <- Macro_Zones_simu_results_1[[z]][["YELT_data"]][YEAR %in% year_dwnzd_1, c(..base_names, ..tmp_names_1)]
       
-      segment_dwnzd_yelt_1$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_1)+start_event_id-1)-1
-      segment_dwnzd_yelt_1$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_1$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_1$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_1)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_1$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_1$YEAR)))
       
-      segment_nonnull_lobs_1 <- colnames(segment_dwnzd_yelt_1[, ..tmp_names_1])[colSums(segment_dwnzd_yelt_1[, ..tmp_names_1])>0]
-      segment_nonnull_events_1 <- rowSums(segment_dwnzd_yelt_1[, ..tmp_names_1])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_1 <- colnames(segment_dwnzd_yelt_1[, ..tmp_names_1])[colSums(segment_dwnzd_yelt_1[, ..tmp_names_1])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_1 <- rowSums(segment_dwnzd_yelt_1[, ..tmp_names_1])>0
       
-      if (length(segment_nonnull_lobs_1)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_1)>0){
         
-        segment_dwnzd_yelt_1 <- segment_dwnzd_yelt_1[segment_nonnull_events_1, c(..base_names, ..segment_nonnull_lobs_1)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_1 <- segment_dwnzd_yelt_1[segment_nonnull_events_1, c(..base_names, ..segment_nonnull_lobs_1)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_1, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_1",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_1, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_1",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_1, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_1",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_1, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_1",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_2){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_2){
     
-      tmp_names_2 <- Macro_Zones_simu_results_2[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_2 <- Macro_Zones_simu_results_2[[z]][["YELT_data"]][YEAR %in% year_dwnzd_2, c(..base_names, ..tmp_names_2)]
+      # [convergence study, unofficial seed disabled] tmp_names_2 <- Macro_Zones_simu_results_2[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_2 <- Macro_Zones_simu_results_2[[z]][["YELT_data"]][YEAR %in% year_dwnzd_2, c(..base_names, ..tmp_names_2)]
       
-      segment_dwnzd_yelt_2$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_2)+start_event_id-1)-1
-      segment_dwnzd_yelt_2$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_2$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_2$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_2)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_2$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_2$YEAR)))
       
-      segment_nonnull_lobs_2 <- colnames(segment_dwnzd_yelt_2[, ..tmp_names_2])[colSums(segment_dwnzd_yelt_2[, ..tmp_names_2])>0]
-      segment_nonnull_events_2 <- rowSums(segment_dwnzd_yelt_2[, ..tmp_names_2])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_2 <- colnames(segment_dwnzd_yelt_2[, ..tmp_names_2])[colSums(segment_dwnzd_yelt_2[, ..tmp_names_2])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_2 <- rowSums(segment_dwnzd_yelt_2[, ..tmp_names_2])>0
       
-      if (length(segment_nonnull_lobs_2)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_2)>0){
         
-        segment_dwnzd_yelt_2 <- segment_dwnzd_yelt_2[segment_nonnull_events_2, c(..base_names, ..segment_nonnull_lobs_2)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_2 <- segment_dwnzd_yelt_2[segment_nonnull_events_2, c(..base_names, ..segment_nonnull_lobs_2)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_2, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_2",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_2, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_2",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_2, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_2",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_2, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_2",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_3){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_3){
     
-      tmp_names_3 <- Macro_Zones_simu_results_3[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_3 <- Macro_Zones_simu_results_3[[z]][["YELT_data"]][YEAR %in% year_dwnzd_3, c(..base_names, ..tmp_names_3)]
+      # [convergence study, unofficial seed disabled] tmp_names_3 <- Macro_Zones_simu_results_3[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_3 <- Macro_Zones_simu_results_3[[z]][["YELT_data"]][YEAR %in% year_dwnzd_3, c(..base_names, ..tmp_names_3)]
       
-      segment_dwnzd_yelt_3$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_3)+start_event_id-1)-1
-      segment_dwnzd_yelt_3$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_3$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_3$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_3)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_3$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_3$YEAR)))
       
-      segment_nonnull_lobs_3 <- colnames(segment_dwnzd_yelt_3[, ..tmp_names_3])[colSums(segment_dwnzd_yelt_3[, ..tmp_names_3])>0]
-      segment_nonnull_events_3 <- rowSums(segment_dwnzd_yelt_3[, ..tmp_names_3])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_3 <- colnames(segment_dwnzd_yelt_3[, ..tmp_names_3])[colSums(segment_dwnzd_yelt_3[, ..tmp_names_3])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_3 <- rowSums(segment_dwnzd_yelt_3[, ..tmp_names_3])>0
       
-      if (length(segment_nonnull_lobs_3)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_3)>0){
         
-        segment_dwnzd_yelt_3 <- segment_dwnzd_yelt_3[segment_nonnull_events_3, c(..base_names, ..segment_nonnull_lobs_3)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_3 <- segment_dwnzd_yelt_3[segment_nonnull_events_3, c(..base_names, ..segment_nonnull_lobs_3)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_3, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_3",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_3, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_3",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_3, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_3",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_3, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_3",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_4){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_4){
     
-      tmp_names_4 <- Macro_Zones_simu_results_4[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_4 <- Macro_Zones_simu_results_4[[z]][["YELT_data"]][YEAR %in% year_dwnzd_4, c(..base_names, ..tmp_names_4)]
+      # [convergence study, unofficial seed disabled] tmp_names_4 <- Macro_Zones_simu_results_4[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_4 <- Macro_Zones_simu_results_4[[z]][["YELT_data"]][YEAR %in% year_dwnzd_4, c(..base_names, ..tmp_names_4)]
       
-      segment_dwnzd_yelt_4$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_4)+start_event_id-1)-1
-      segment_dwnzd_yelt_4$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_4$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_4$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_4)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_4$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_4$YEAR)))
       
-      segment_nonnull_lobs_4 <- colnames(segment_dwnzd_yelt_4[, ..tmp_names_4])[colSums(segment_dwnzd_yelt_4[, ..tmp_names_4])>0]
-      segment_nonnull_events_4 <- rowSums(segment_dwnzd_yelt_4[, ..tmp_names_4])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_4 <- colnames(segment_dwnzd_yelt_4[, ..tmp_names_4])[colSums(segment_dwnzd_yelt_4[, ..tmp_names_4])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_4 <- rowSums(segment_dwnzd_yelt_4[, ..tmp_names_4])>0
       
-      if (length(segment_nonnull_lobs_4)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_4)>0){
         
-        segment_dwnzd_yelt_4 <- segment_dwnzd_yelt_4[segment_nonnull_events_4, c(..base_names, ..segment_nonnull_lobs_4)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_4 <- segment_dwnzd_yelt_4[segment_nonnull_events_4, c(..base_names, ..segment_nonnull_lobs_4)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_4, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_4",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_4, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_4",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_4, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_4",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_4, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_4",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_5){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_5){
     
-      tmp_names_5 <- Macro_Zones_simu_results_5[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_5 <- Macro_Zones_simu_results_5[[z]][["YELT_data"]][YEAR %in% year_dwnzd_5, c(..base_names, ..tmp_names_5)]
+      # [convergence study, unofficial seed disabled] tmp_names_5 <- Macro_Zones_simu_results_5[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_5 <- Macro_Zones_simu_results_5[[z]][["YELT_data"]][YEAR %in% year_dwnzd_5, c(..base_names, ..tmp_names_5)]
       
-      segment_dwnzd_yelt_5$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_5)+start_event_id-1)-1
-      segment_dwnzd_yelt_5$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_5$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_5$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_5)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_5$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_5$YEAR)))
       
-      segment_nonnull_lobs_5 <- colnames(segment_dwnzd_yelt_5[, ..tmp_names_5])[colSums(segment_dwnzd_yelt_5[, ..tmp_names_5])>0]
-      segment_nonnull_events_5 <- rowSums(segment_dwnzd_yelt_5[, ..tmp_names_5])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_5 <- colnames(segment_dwnzd_yelt_5[, ..tmp_names_5])[colSums(segment_dwnzd_yelt_5[, ..tmp_names_5])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_5 <- rowSums(segment_dwnzd_yelt_5[, ..tmp_names_5])>0
       
-      if (length(segment_nonnull_lobs_5)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_5)>0){
         
-        segment_dwnzd_yelt_5 <- segment_dwnzd_yelt_5[segment_nonnull_events_5, c(..base_names, ..segment_nonnull_lobs_5)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_5 <- segment_dwnzd_yelt_5[segment_nonnull_events_5, c(..base_names, ..segment_nonnull_lobs_5)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_5, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_5",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_5, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_5",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_5, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_5",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_5, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_5",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_6){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_6){
     
-      tmp_names_6 <- Macro_Zones_simu_results_6[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_6 <- Macro_Zones_simu_results_6[[z]][["YELT_data"]][YEAR %in% year_dwnzd_6, c(..base_names, ..tmp_names_6)]
+      # [convergence study, unofficial seed disabled] tmp_names_6 <- Macro_Zones_simu_results_6[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_6 <- Macro_Zones_simu_results_6[[z]][["YELT_data"]][YEAR %in% year_dwnzd_6, c(..base_names, ..tmp_names_6)]
       
-      segment_dwnzd_yelt_6$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_6)+start_event_id-1)-1
-      segment_dwnzd_yelt_6$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_6$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_6$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_6)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_6$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_6$YEAR)))
       
-      segment_nonnull_lobs_6 <- colnames(segment_dwnzd_yelt_6[, ..tmp_names_6])[colSums(segment_dwnzd_yelt_6[, ..tmp_names_6])>0]
-      segment_nonnull_events_6 <- rowSums(segment_dwnzd_yelt_6[, ..tmp_names_6])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_6 <- colnames(segment_dwnzd_yelt_6[, ..tmp_names_6])[colSums(segment_dwnzd_yelt_6[, ..tmp_names_6])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_6 <- rowSums(segment_dwnzd_yelt_6[, ..tmp_names_6])>0
       
-      if (length(segment_nonnull_lobs_6)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_6)>0){
         
-        segment_dwnzd_yelt_6 <- segment_dwnzd_yelt_6[segment_nonnull_events_6, c(..base_names, ..segment_nonnull_lobs_6)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_6 <- segment_dwnzd_yelt_6[segment_nonnull_events_6, c(..base_names, ..segment_nonnull_lobs_6)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_6, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_6",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_6, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_6",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_6, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_6",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_6, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_6",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_7){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_7){
     
-      tmp_names_7 <- Macro_Zones_simu_results_7[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_7 <- Macro_Zones_simu_results_7[[z]][["YELT_data"]][YEAR %in% year_dwnzd_7, c(..base_names, ..tmp_names_7)]
+      # [convergence study, unofficial seed disabled] tmp_names_7 <- Macro_Zones_simu_results_7[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_7 <- Macro_Zones_simu_results_7[[z]][["YELT_data"]][YEAR %in% year_dwnzd_7, c(..base_names, ..tmp_names_7)]
       
-      segment_dwnzd_yelt_7$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_7)+start_event_id-1)-1
-      segment_dwnzd_yelt_7$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_7$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_7$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_7)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_7$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_7$YEAR)))
       
-      segment_nonnull_lobs_7 <- colnames(segment_dwnzd_yelt_7[, ..tmp_names_7])[colSums(segment_dwnzd_yelt_7[, ..tmp_names_7])>0]
-      segment_nonnull_events_7 <- rowSums(segment_dwnzd_yelt_7[, ..tmp_names_7])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_7 <- colnames(segment_dwnzd_yelt_7[, ..tmp_names_7])[colSums(segment_dwnzd_yelt_7[, ..tmp_names_7])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_7 <- rowSums(segment_dwnzd_yelt_7[, ..tmp_names_7])>0
       
-      if (length(segment_nonnull_lobs_7)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_7)>0){
         
-        segment_dwnzd_yelt_7 <- segment_dwnzd_yelt_7[segment_nonnull_events_7, c(..base_names, ..segment_nonnull_lobs_7)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_7 <- segment_dwnzd_yelt_7[segment_nonnull_events_7, c(..base_names, ..segment_nonnull_lobs_7)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_7, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_7",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_7, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_7",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_7, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_7",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_7, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_7",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_8){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_8){
     
-      tmp_names_8 <- Macro_Zones_simu_results_8[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_8 <- Macro_Zones_simu_results_8[[z]][["YELT_data"]][YEAR %in% year_dwnzd_8, c(..base_names, ..tmp_names_8)]
+      # [convergence study, unofficial seed disabled] tmp_names_8 <- Macro_Zones_simu_results_8[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_8 <- Macro_Zones_simu_results_8[[z]][["YELT_data"]][YEAR %in% year_dwnzd_8, c(..base_names, ..tmp_names_8)]
       
-      segment_dwnzd_yelt_8$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_8)+start_event_id-1)-1
-      segment_dwnzd_yelt_8$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_8$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_8$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_8)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_8$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_8$YEAR)))
       
-      segment_nonnull_lobs_8 <- colnames(segment_dwnzd_yelt_8[, ..tmp_names_8])[colSums(segment_dwnzd_yelt_8[, ..tmp_names_8])>0]
-      segment_nonnull_events_8 <- rowSums(segment_dwnzd_yelt_8[, ..tmp_names_8])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_8 <- colnames(segment_dwnzd_yelt_8[, ..tmp_names_8])[colSums(segment_dwnzd_yelt_8[, ..tmp_names_8])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_8 <- rowSums(segment_dwnzd_yelt_8[, ..tmp_names_8])>0
       
-      if (length(segment_nonnull_lobs_8)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_8)>0){
         
-        segment_dwnzd_yelt_8 <- segment_dwnzd_yelt_8[segment_nonnull_events_8, c(..base_names, ..segment_nonnull_lobs_8)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_8 <- segment_dwnzd_yelt_8[segment_nonnull_events_8, c(..base_names, ..segment_nonnull_lobs_8)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_8, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_8",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_8, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_8",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_8, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_8",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_8, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_8",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
 
-  for (segment in catfile_segment_granularity_9){
+  # [convergence study, unofficial seed disabled] for (segment in catfile_segment_granularity_9){
     
-      tmp_names_9 <- Macro_Zones_simu_results_9[[z]][["YELT_segment"]][[segment]]
-      segment_dwnzd_yelt_9 <- Macro_Zones_simu_results_9[[z]][["YELT_data"]][YEAR %in% year_dwnzd_9, c(..base_names, ..tmp_names_9)]
+      # [convergence study, unofficial seed disabled] tmp_names_9 <- Macro_Zones_simu_results_9[[z]][["YELT_segment"]][[segment]]
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_9 <- Macro_Zones_simu_results_9[[z]][["YELT_data"]][YEAR %in% year_dwnzd_9, c(..base_names, ..tmp_names_9)]
       
-      segment_dwnzd_yelt_9$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_9)+start_event_id-1)-1
-      segment_dwnzd_yelt_9$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_9$YEAR)))
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_9$EVENTID <- start_event_id:(nrow(segment_dwnzd_yelt_9)+start_event_id-1)-1
+      # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_9$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(segment_dwnzd_yelt_9$YEAR)))
       
-      segment_nonnull_lobs_9 <- colnames(segment_dwnzd_yelt_9[, ..tmp_names_9])[colSums(segment_dwnzd_yelt_9[, ..tmp_names_9])>0]
-      segment_nonnull_events_9 <- rowSums(segment_dwnzd_yelt_9[, ..tmp_names_9])>0
+      # [convergence study, unofficial seed disabled] segment_nonnull_lobs_9 <- colnames(segment_dwnzd_yelt_9[, ..tmp_names_9])[colSums(segment_dwnzd_yelt_9[, ..tmp_names_9])>0]
+      # [convergence study, unofficial seed disabled] segment_nonnull_events_9 <- rowSums(segment_dwnzd_yelt_9[, ..tmp_names_9])>0
       
-      if (length(segment_nonnull_lobs_9)>0){
+      # [convergence study, unofficial seed disabled] if (length(segment_nonnull_lobs_9)>0){
         
-        segment_dwnzd_yelt_9 <- segment_dwnzd_yelt_9[segment_nonnull_events_9, c(..base_names, ..segment_nonnull_lobs_9)]
+        # [convergence study, unofficial seed disabled] segment_dwnzd_yelt_9 <- segment_dwnzd_yelt_9[segment_nonnull_events_9, c(..base_names, ..segment_nonnull_lobs_9)]
         
-        tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
+        # [convergence study, unofficial seed disabled] tmp <- paste("MM",entity_name,entity_name,peril_type,peril_type,"000000",local_currency,sep="_")
         
-        # For AoC : only save it for Central run
-        if(id_run == "Central"){
-          fwrite(segment_dwnzd_yelt_9, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_9",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-          fwrite(segment_dwnzd_yelt_9, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_9",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-        }
-      }
-  }
+        # [convergence study, unofficial seed disabled] # For AoC : only save it for Central run
+        # [convergence study, unofficial seed disabled] if(id_run == "Central"){
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_9, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_",segment,"_9",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+          # [convergence study, unofficial seed disabled] fwrite(segment_dwnzd_yelt_9, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_",segment,"_9",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+        # [convergence study, unofficial seed disabled] }
+      # [convergence study, unofficial seed disabled] }
+  # [convergence study, unofficial seed disabled] }
   
   print("Writing downsized catfiles completed...")
 
   # For AoC : only save it for Central run
   if(id_run == "Central"){
     yearly_sim_Clymene <- yearly_sim_Clymene[YEAR %in% year_dwnzd][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL] 
-    yearly_sim_Clymene_1 <- yearly_sim_Clymene_1[YEAR %in% year_dwnzd_1][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_2 <- yearly_sim_Clymene_2[YEAR %in% year_dwnzd_2][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_3 <- yearly_sim_Clymene_3[YEAR %in% year_dwnzd_3][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_4 <- yearly_sim_Clymene_4[YEAR %in% year_dwnzd_4][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_5 <- yearly_sim_Clymene_5[YEAR %in% year_dwnzd_5][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_6 <- yearly_sim_Clymene_6[YEAR %in% year_dwnzd_6][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_7 <- yearly_sim_Clymene_7[YEAR %in% year_dwnzd_7][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_8 <- yearly_sim_Clymene_8[YEAR %in% year_dwnzd_8][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
-    yearly_sim_Clymene_9 <- yearly_sim_Clymene_9[YEAR %in% year_dwnzd_9][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_1 <- yearly_sim_Clymene_1[YEAR %in% year_dwnzd_1][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_2 <- yearly_sim_Clymene_2[YEAR %in% year_dwnzd_2][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_3 <- yearly_sim_Clymene_3[YEAR %in% year_dwnzd_3][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_4 <- yearly_sim_Clymene_4[YEAR %in% year_dwnzd_4][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_5 <- yearly_sim_Clymene_5[YEAR %in% year_dwnzd_5][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_6 <- yearly_sim_Clymene_6[YEAR %in% year_dwnzd_6][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_7 <- yearly_sim_Clymene_7[YEAR %in% year_dwnzd_7][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_8 <- yearly_sim_Clymene_8[YEAR %in% year_dwnzd_8][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_9 <- yearly_sim_Clymene_9[YEAR %in% year_dwnzd_9][,c('AREA','TNT','TOTAL_LOSS','LAT','LON'):=NULL]
     
     yearly_sim_Clymene$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene)+start_event_id-1)-1
-    yearly_sim_Clymene_1$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_1)+start_event_id-1)-1
-    yearly_sim_Clymene_2$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_2)+start_event_id-1)-1
-    yearly_sim_Clymene_3$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_3)+start_event_id-1)-1
-    yearly_sim_Clymene_4$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_4)+start_event_id-1)-1
-    yearly_sim_Clymene_5$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_5)+start_event_id-1)-1
-    yearly_sim_Clymene_6$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_6)+start_event_id-1)-1
-    yearly_sim_Clymene_7$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_7)+start_event_id-1)-1
-    yearly_sim_Clymene_8$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_8)+start_event_id-1)-1
-    yearly_sim_Clymene_9$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_9)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_1$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_1)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_2$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_2)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_3$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_3)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_4$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_4)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_5$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_5)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_6$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_6)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_7$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_7)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_8$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_8)+start_event_id-1)-1
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_9$EVENTID <- start_event_id:(nrow(yearly_sim_Clymene_9)+start_event_id-1)-1
     
     tmp_years <- factor(yearly_sim_Clymene$YEAR, levels=1:50000)
-    tmp_years_1 <- factor(yearly_sim_Clymene_1$YEAR, levels=1:50000)
-    tmp_years_2 <- factor(yearly_sim_Clymene_2$YEAR, levels=1:50000)
-    tmp_years_3 <- factor(yearly_sim_Clymene_3$YEAR, levels=1:50000)
-    tmp_years_4 <- factor(yearly_sim_Clymene_4$YEAR, levels=1:50000)
-    tmp_years_5 <- factor(yearly_sim_Clymene_5$YEAR, levels=1:50000)
-    tmp_years_6 <- factor(yearly_sim_Clymene_6$YEAR, levels=1:50000)
-    tmp_years_7 <- factor(yearly_sim_Clymene_7$YEAR, levels=1:50000)
-    tmp_years_8 <- factor(yearly_sim_Clymene_8$YEAR, levels=1:50000)
-    tmp_years_9 <- factor(yearly_sim_Clymene_9$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_1 <- factor(yearly_sim_Clymene_1$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_2 <- factor(yearly_sim_Clymene_2$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_3 <- factor(yearly_sim_Clymene_3$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_4 <- factor(yearly_sim_Clymene_4$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_5 <- factor(yearly_sim_Clymene_5$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_6 <- factor(yearly_sim_Clymene_6$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_7 <- factor(yearly_sim_Clymene_7$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_8 <- factor(yearly_sim_Clymene_8$YEAR, levels=1:50000)
+    # [convergence study, unofficial seed disabled] tmp_years_9 <- factor(yearly_sim_Clymene_9$YEAR, levels=1:50000)
     
     yearly_sim_Clymene$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene$YEAR)))
-    yearly_sim_Clymene_1$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_1$YEAR)))
-    yearly_sim_Clymene_2$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_2$YEAR)))
-    yearly_sim_Clymene_3$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_3$YEAR)))
-    yearly_sim_Clymene_4$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_4$YEAR)))
-    yearly_sim_Clymene_5$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_5$YEAR)))
-    yearly_sim_Clymene_6$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_6$YEAR)))
-    yearly_sim_Clymene_7$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_7$YEAR)))
-    yearly_sim_Clymene_8$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_8$YEAR)))
-    yearly_sim_Clymene_9$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_9$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_1$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_1$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_2$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_2$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_3$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_3$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_4$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_4$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_5$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_5$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_6$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_6$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_7$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_7$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_8$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_8$YEAR)))
+    # [convergence study, unofficial seed disabled] yearly_sim_Clymene_9$YEAR <- rep.int(x=1:catfile_target_size, times=as.numeric(table(yearly_sim_Clymene_9$YEAR)))
     
     final_pool_catfile <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene)
-    final_pool_catfile_1 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_1)
-    final_pool_catfile_2 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_2)
-    final_pool_catfile_3 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_3)
-    final_pool_catfile_4 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_4)
-    final_pool_catfile_5 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_5)
-    final_pool_catfile_6 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_6)
-    final_pool_catfile_7 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_7)
-    final_pool_catfile_8 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_8)
-    final_pool_catfile_9 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_9)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_1 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_1)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_2 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_2)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_3 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_3)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_4 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_4)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_5 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_5)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_6 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_6)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_7 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_7)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_8 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_8)
+    # [convergence study, unofficial seed disabled] final_pool_catfile_9 <- from_ManMade_to_pool_catfile(mapping_clymene_catfile, yearly_sim_Clymene_9)
     
     fwrite(final_pool_catfile, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
     fwrite(final_pool_catfile, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_1, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_1",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_1, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_1",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_2, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_2",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_2, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_2",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_3, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_3",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_3, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_3",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_4, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_4",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_4, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_4",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_5, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_5",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_5, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_5",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_6, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_6",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_6, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_6",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_7, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_7",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_7, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_7",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_8, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_8",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_8, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_8",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_9, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_9",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
-    fwrite(final_pool_catfile_9, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_9",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_1, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_1",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_1, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_1",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_2, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_2",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_2, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_2",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_3, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_3",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_3, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_3",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_4, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_4",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_4, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_4",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_5, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_5",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_5, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_5",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_6, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_6",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_6, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_6",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_7, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_7",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_7, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_7",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_8, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_8",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_8, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_8",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_9, file=paste(path_dwzd_tmp,"/","f1_",tmp,"_","pool_property_9",".csv",sep=""),sep=";",dec=",",row.names=FALSE,quote=FALSE)
+    # [convergence study, unofficial seed disabled] fwrite(final_pool_catfile_9, file=paste(path_dwzd_tmp,"/","f2_",tmp,"_","pool_property_9",".csv",sep=""),sep=",",dec=".",row.names=FALSE,quote=FALSE)
   }
 
   print(paste("Downsizing completed for ",z,sep=""))
   
 }
 
-rm(segment_yelt, segment_yelt_1, segment_yelt_2, segment_yelt_3, segment_yelt_4, segment_yelt_5, segment_yelt_6, segment_yelt_7, segment_yelt_8, segment_yelt_9,
-   zone_yelt, zone_yelt_1, zone_yelt_2, zone_yelt_3, zone_yelt_4, zone_yelt_5, zone_yelt_6, zone_yelt_7, zone_yelt_8, zone_yelt_9,
-   yearly_sto, yearly_sto_1, yearly_sto_2, yearly_sto_3, yearly_sto_4, yearly_sto_5, yearly_sto_6, yearly_sto_7, yearly_sto_8, yearly_sto_9,
-   yearly_sto_dwnzd, yearly_sto_dwnzd_1, yearly_sto_dwnzd_2, yearly_sto_dwnzd_3, yearly_sto_dwnzd_4, yearly_sto_dwnzd_5, yearly_sto_dwnzd_6, yearly_sto_dwnzd_7, yearly_sto_dwnzd_8, yearly_sto_dwnzd_9,
-   segment_dwnzd_yelt,
-   yearly_sim_Clymene, yearly_sim_Clymene_1, yearly_sim_Clymene_2, yearly_sim_Clymene_3, yearly_sim_Clymene_4, yearly_sim_Clymene_5, yearly_sim_Clymene_6, yearly_sim_Clymene_7, yearly_sim_Clymene_8, yearly_sim_Clymene_9,
-   yearly_sim_Clymene_list, yearly_sim_Clymene_list_1, yearly_sim_Clymene_list_2, yearly_sim_Clymene_list_3, yearly_sim_Clymene_list_4, yearly_sim_Clymene_list_5, yearly_sim_Clymene_list_6, yearly_sim_Clymene_list_7, yearly_sim_Clymene_list_8, yearly_sim_Clymene_list_9,
-   final_pool_catfile, final_pool_catfile_1, final_pool_catfile_2, final_pool_catfile_3, final_pool_catfile_4, final_pool_catfile_5, final_pool_catfile_6, final_pool_catfile_7, final_pool_catfile_8, final_pool_catfile_9,
-   lob_names, lob_names_1, lob_names_2, lob_names_3, lob_names_4, lob_names_5, lob_names_6, lob_names_7, lob_names_8, lob_names_9,
-   year_dwnzd, year_dwnzd_1, year_dwnzd_2, year_dwnzd_3, year_dwnzd_4, year_dwnzd_5, year_dwnzd_6, year_dwnzd_7, year_dwnzd_8, year_dwnzd_9,
-   tmp_lob_names_seg, tmp_lob_names_seg_1, tmp_lob_names_seg_2, tmp_lob_names_seg_3, tmp_lob_names_seg_4, tmp_lob_names_seg_5, tmp_lob_names_seg_6, tmp_lob_names_seg_7, tmp_lob_names_seg_8, tmp_lob_names_seg_9,
-   unique_tmp_lob_names_seg, unique_tmp_lob_names_seg_1, unique_tmp_lob_names_seg_2, unique_tmp_lob_names_seg_3, unique_tmp_lob_names_seg_4, unique_tmp_lob_names_seg_5, unique_tmp_lob_names_seg_6, unique_tmp_lob_names_seg_7, unique_tmp_lob_names_seg_8, unique_tmp_lob_names_seg_9,
-   tmp_catfile_segment, tmp_catfile_segment_1, tmp_catfile_segment_2, tmp_catfile_segment_3, tmp_catfile_segment_4, tmp_catfile_segment_5, tmp_catfile_segment_6, tmp_catfile_segment_7, tmp_catfile_segment_8, tmp_catfile_segment_9,
-   tmp_years, tmp_years_1, tmp_years_2, tmp_years_3, tmp_years_4, tmp_years_5, tmp_years_6, tmp_years_7, tmp_years_8, tmp_years_9)
+# [convergence study, unofficial seed disabled] rm(segment_yelt, segment_yelt_1, segment_yelt_2, segment_yelt_3, segment_yelt_4, segment_yelt_5, segment_yelt_6, segment_yelt_7, segment_yelt_8, segment_yelt_9,
+   # [convergence study, unofficial seed disabled] zone_yelt, zone_yelt_1, zone_yelt_2, zone_yelt_3, zone_yelt_4, zone_yelt_5, zone_yelt_6, zone_yelt_7, zone_yelt_8, zone_yelt_9,
+   # [convergence study, unofficial seed disabled] yearly_sto, yearly_sto_1, yearly_sto_2, yearly_sto_3, yearly_sto_4, yearly_sto_5, yearly_sto_6, yearly_sto_7, yearly_sto_8, yearly_sto_9,
+   # [convergence study, unofficial seed disabled] yearly_sto_dwnzd, yearly_sto_dwnzd_1, yearly_sto_dwnzd_2, yearly_sto_dwnzd_3, yearly_sto_dwnzd_4, yearly_sto_dwnzd_5, yearly_sto_dwnzd_6, yearly_sto_dwnzd_7, yearly_sto_dwnzd_8, yearly_sto_dwnzd_9,
+   # [convergence study, unofficial seed disabled] segment_dwnzd_yelt,
+   # [convergence study, unofficial seed disabled] yearly_sim_Clymene, yearly_sim_Clymene_1, yearly_sim_Clymene_2, yearly_sim_Clymene_3, yearly_sim_Clymene_4, yearly_sim_Clymene_5, yearly_sim_Clymene_6, yearly_sim_Clymene_7, yearly_sim_Clymene_8, yearly_sim_Clymene_9,
+   # [convergence study, unofficial seed disabled] yearly_sim_Clymene_list, yearly_sim_Clymene_list_1, yearly_sim_Clymene_list_2, yearly_sim_Clymene_list_3, yearly_sim_Clymene_list_4, yearly_sim_Clymene_list_5, yearly_sim_Clymene_list_6, yearly_sim_Clymene_list_7, yearly_sim_Clymene_list_8, yearly_sim_Clymene_list_9,
+   # [convergence study, unofficial seed disabled] final_pool_catfile, final_pool_catfile_1, final_pool_catfile_2, final_pool_catfile_3, final_pool_catfile_4, final_pool_catfile_5, final_pool_catfile_6, final_pool_catfile_7, final_pool_catfile_8, final_pool_catfile_9,
+   # [convergence study, unofficial seed disabled] lob_names, lob_names_1, lob_names_2, lob_names_3, lob_names_4, lob_names_5, lob_names_6, lob_names_7, lob_names_8, lob_names_9,
+   # [convergence study, unofficial seed disabled] year_dwnzd, year_dwnzd_1, year_dwnzd_2, year_dwnzd_3, year_dwnzd_4, year_dwnzd_5, year_dwnzd_6, year_dwnzd_7, year_dwnzd_8, year_dwnzd_9,
+   # [convergence study, unofficial seed disabled] tmp_lob_names_seg, tmp_lob_names_seg_1, tmp_lob_names_seg_2, tmp_lob_names_seg_3, tmp_lob_names_seg_4, tmp_lob_names_seg_5, tmp_lob_names_seg_6, tmp_lob_names_seg_7, tmp_lob_names_seg_8, tmp_lob_names_seg_9,
+   # [convergence study, unofficial seed disabled] unique_tmp_lob_names_seg, unique_tmp_lob_names_seg_1, unique_tmp_lob_names_seg_2, unique_tmp_lob_names_seg_3, unique_tmp_lob_names_seg_4, unique_tmp_lob_names_seg_5, unique_tmp_lob_names_seg_6, unique_tmp_lob_names_seg_7, unique_tmp_lob_names_seg_8, unique_tmp_lob_names_seg_9,
+   # [convergence study, unofficial seed disabled] tmp_catfile_segment, tmp_catfile_segment_1, tmp_catfile_segment_2, tmp_catfile_segment_3, tmp_catfile_segment_4, tmp_catfile_segment_5, tmp_catfile_segment_6, tmp_catfile_segment_7, tmp_catfile_segment_8, tmp_catfile_segment_9,
+   # [convergence study, unofficial seed disabled] tmp_years, tmp_years_1, tmp_years_2, tmp_years_3, tmp_years_4, tmp_years_5, tmp_years_6, tmp_years_7, tmp_years_8, tmp_years_9)
+rm(segment_yelt, zone_yelt, yearly_sto, yearly_sto_dwnzd, segment_dwnzd_yelt, yearly_sim_Clymene, yearly_sim_Clymene_list, final_pool_catfile, lob_names, year_dwnzd, tmp_lob_names_seg, unique_tmp_lob_names_seg, tmp_catfile_segment, tmp_years)
 gc()
 flush.console()
 

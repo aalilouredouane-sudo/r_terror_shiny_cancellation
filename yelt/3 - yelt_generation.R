@@ -294,15 +294,15 @@ if (enable_weights==0){
 # area_weights_methods <<- area_weights_methods
 
 Zones_simu_results<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=0)
-Zones_simu_results_1<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=1)
-Zones_simu_results_2<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=2)
-Zones_simu_results_3<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=3)
-Zones_simu_results_4<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=4)
-Zones_simu_results_5<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=5)
-Zones_simu_results_6<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=6)
-Zones_simu_results_7<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=7)
-Zones_simu_results_8<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=8)
-Zones_simu_results_9<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=9)
+# [convergence study, unofficial seed disabled] Zones_simu_results_1<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=1)
+# [convergence study, unofficial seed disabled] Zones_simu_results_2<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=2)
+# [convergence study, unofficial seed disabled] Zones_simu_results_3<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=3)
+# [convergence study, unofficial seed disabled] Zones_simu_results_4<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=4)
+# [convergence study, unofficial seed disabled] Zones_simu_results_5<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=5)
+# [convergence study, unofficial seed disabled] Zones_simu_results_6<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=6)
+# [convergence study, unofficial seed disabled] Zones_simu_results_7<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=7)
+# [convergence study, unofficial seed disabled] Zones_simu_results_8<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=8)
+# [convergence study, unofficial seed disabled] Zones_simu_results_9<-get_YELT(area_program,YELT_trial_full_size,Stoch_loss_tables,DQR_factor,Mode="YELT",seed=9)
 
 #	unlink(path_final_tables, recursive = T)
 

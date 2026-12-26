@@ -64,19 +64,94 @@ The first Terrorism run used dplyr 0.8.5, with the same results (`*_te_dplyr085_
 The local R 3.5.2 install was then given dplyr 1.0.0 in a separate library: the industrial
 import needs `filter()` to keep the data.table class, so production must run dplyr >= 1.0.
 
+## Change to the original code: convergence seeds disabled
+
+The code received is the version with the convergence study: the YELT is simulated with
+10 seeds (0 to 9), and every downsizing output is written once per seed (`_1` to `_9`
+suffixes). Production uses seed 0 only. The seeds 1 to 9 are now commented out (not
+deleted) in `yelt/3 - yelt_generation.R` (9 lines) and `yelt/3 - report_downsizing.R`
+(667 lines). Each line starts with `# [convergence study, unofficial seed disabled]`.
+The two `rm(...)` calls that listed every seed are kept commented, and each is followed
+by an `rm(...)` with the seed 0 names only. The AoC objects (`Input_parameters_1.1` to
+`_7`) were not touched. The Shiny reference copy got the same change.
+
+Why: with supplementation, `report_downsizing.R` reads `yearly_sim_1` to `_9`, which only
+the run without supplementation creates. The supplementation runs stopped with
+`object 'yearly_sim_1' not found`.
+
+| ID | Objective | Expected | Result | Report |
+|----|-----------|----------|--------|--------|
+| SEED-TE-YELT-01 | YELT, Terrorism, after the change vs before | seed 0 outputs unchanged, seed 1-9 outputs gone | 23 identical, 1 equal (xlsx), 81 seed 1-9 files gone, 3 different (see below) | `yelt_te_seed0_compare.csv` |
+| SUPP-TE-FIT-01 | Supplementation, 2 fitted LoBs (Weibull, Pareto Right Truncated) | run reaches the end | "Cheers !!", HEALTH and WC columns in the catfiles, Health and Casualty segments | - |
+| SUPP-TE-CUSTOM-01 | Supplementation, 1 custom LoB | run reaches the end, same result when run again | "Cheers !!", LIFE column, Life segment; run again: 36 identical, 1 equal, timestamped file names only | `yelt_te_supp_custom_rerun_compare.csv` |
+
+The 3 different files are written by `get_YELT` without a seed suffix
+(`yelt/3 - yelt_functions.R`, lines 71 and 389-390):
+- `..._YELT_PureProperty_full_size_simulated_KPI.csv` is appended by each seed: 10 rows
+  before, 1 row now. The seed 0 row is unchanged.
+- `..._99.5_Scenario_detail.csv` and `... - MM_Frequency_simulated_correlation.csv` were
+  overwritten by each seed, so they showed seed 9. They now show seed 0.
+
+### Supplementation: parity with the Shiny reference
+
+The reference script fills the "Supplementation" tab and clicks its button. Then, each
+time the "Severity choice" tab waits, it clicks with the distribution of the same file as
+the headless run (`supplementation_distributions`, one row per fitted LoB, columns
+`LoBName,Dist`).
+
+| ID | Objective | Expected | Result | Report |
+|----|-----------|----------|--------|--------|
+| PAR-SUPP-FIT-01 | Supplementation, 2 fitted LoBs (Weibull, Pareto Right Truncated) | same outputs | 72 identical, 1 equal (xlsx report), 8 extra | `yelt_te_supp_fit_compare.csv` |
+| PAR-SUPP-CUSTOM-01 | Supplementation, 1 custom LoB | same outputs | 36 identical, 1 equal (xlsx report); 2 different and 2 missing/extra pairs: timestamped file names only | `yelt_te_supp_custom_compare.csv` |
+
+- The 8 extra files are the headless copies of the fit diagnostics of each LoB
+  (`Supplementation_fit/<RunID>/<LoB>/`). Shiny overwrites these files for each LoB.
+  The copies of the last LoB were checked: identical to the files Shiny left.
+- Custom: the file `Custom Distribution-<date-time>.csv` has the time of the run in its
+  name, and `Severity_Supp_Life.csv` gives its path. The two `Custom Distribution` files
+  are identical.
+
+### Supplementation: distribution file checks
+
+The distribution of each fitted LoB is known in advance and given by the file
+`supplementation_distributions` (decision of 2026-12-25: there is no choice step in the
+headless run). The file is checked before the simulation; on error the run stops before
+the output folder is created.
+
+| ID | Objective | Expected | Result |
+|----|-----------|----------|--------|
+| SUPP-DIST-01 | Fitted LoBs, no distribution file (`yelt_te_supp_fit_nodist.csv`) | stops, names the fitted LoBs | stops: "The supplementation fits these LoBs: Supp_Health, Supp_WorkersComp. Give their severity distribution..." |
+| SUPP-DIST-02 | One fitted LoB missing from the file | stops, names the LoB | stops: "No distribution given ... for the fitted LoB(s): Supp_WorkersComp" |
+| SUPP-DIST-03 | Unknown distribution (`Gamma`) | stops, lists the allowed values | stops: "Unknown distribution(s) ...: Gamma. Allowed: Lognormale \| Weibull \| ..." |
+| SUPP-DIST-04 | Custom LoB only, no distribution file | runs (no fitted LoB) | "Cheers !!" |
+
+Two bugs of the original tool were found. Neither changes the results:
+- **The "Severity choice" table crashes with a Poisson frequency.** `update_tab_suppp`
+  (`server.R`, lines 2527-2528) copies the `r` and `p` columns of `lob_freq_info.csv`.
+  These columns only exist for a negative binomial. With a Poisson the observer stops
+  ("new columns would leave holes after existing columns"), and Shiny closes the session
+  before the choice tab is shown. The fit is already done at that point. The reference
+  script patches these two display lines in memory only, when the supplementation is on
+  (`server.R` files are not changed). The headless runner has no display, so it does not
+  have this bug.
+- **The run ends with an error after the outputs are written.** `report_downsizing.R` ends
+  with `rm(list=ls(all=TRUE))`, which also removes `AOC`. Then `if(AOC == 'Yes')` stops
+  with `object 'AOC' not found`, in the supplementation button (custom) and in
+  `supplementation_action` (fit). In Shiny the session closes, so the "YELT Done" message
+  is never shown. All the outputs, "Cheers !!" included, are written before.
+
 ## Run times
 
-Measured on the test machine. The exposure is reduced, so these times are not
-representative of a real entity.
+The wall-clock times of these runs are **not reliable**. The test machine (a laptop on
+battery) went to sleep or deep idle during most of the long runs: display off, then
+"DarkWake to FullWake from Deep Idle" in the power log. The headless and reference ELTs did
+not run under the same conditions, so their times can't be compared.
 
-| Run | Headless | Reference |
-|---|---|---|
-| ELT Terrorism | 10.3 min | 122 min (run alone) |
-| ELT gas leak | 27.7 min | 27.7 min (2 runs at the same time) |
-| ELT industrial | 138 min | 138 min (2 runs at the same time) |
-| YELT (each peril) | 26-30 s | 20-22 s |
+Check: the reference Terrorism ELT for Geneva alone, machine awake, takes 1.27 min. The
+headless one takes 1.28 min, and the same area took 33 min inside a reference run made
+during deep idle. There is no measurable run-time difference between Shiny and the
+headless runner.
 
-The reference ELT for Terrorism is about 12 times slower than the headless one, run alone
-(Bern: 41 min against 3.4 min, same 8 workers, same 24 jobs). The gas leak ELTs, on the same
-maps, take the same time with and without Shiny. The cause is not identified (it may come
-from running inside `testServer`). To look at when working on the run times.
+Measured machine awake (headless, reduced exposure, so not representative of a real
+entity): ELT Terrorism, 3 areas, 10.3 min; YELT, any peril, 20-30 s. Future runs will
+be launched with `caffeinate -i`.

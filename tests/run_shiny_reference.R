@@ -11,6 +11,12 @@
 # the input values of the parameter file (UI defaults otherwise). Each step is
 # run in a new R process, like a new Shiny session.
 #
+# YELT with supplementation (run_supplementation = TRUE): the "Supplementation"
+# tab is filled from the supplementation_* parameters, then each "Severity
+# choice" is taken from the supplementation_distributions file (same file as
+# the headless run). A display bug of update_tab_suppp is patched in memory
+# (see below).
+#
 # Warning: the original import step writes its mapping files INTO the exposure
 # folder. Give it a disposable copy of the inputs.
 #
@@ -53,11 +59,42 @@ if (!("DistributionS4" %in% rownames(installed.packages()))) {
   }
 }
 
+# Severity choices of the "Severity choice" tab (supplementation): same file
+# as the headless run (LoBName, Dist), short or full Shiny labels.
+dist_labels <- c("1/ NB - Lognormale", "2/ NB - Weibull", "3/ NB - Generalized Pareto", "4/ NB - Pareto Right Truncated")
+dist_short  <- c("Lognormale", "Weibull", "Generalized Pareto", "Pareto Right Truncated")
+dist_file   <- g("supplementation_distributions", "")
+dist_table  <- if (dist_file != "") read.csv(dist_file, stringsAsFactors = FALSE, strip.white = TRUE) else NULL
+dist_choice <- function(run_id, lob) {
+  if (is.null(dist_table)) stop("A fitted LoB needs a choice: give supplementation_distributions in the parameter file")
+  d <- dist_table$Dist[dist_table$LoBName == lob]
+  if (length(d) != 1) stop("No single choice for ", lob, " in ", dist_file)
+  if (d %in% dist_labels) d else dist_labels[match(d, dist_short)]
+}
+
 setwd(app_dir)                       # runApp() runs the app from its folder
 suppressPackageStartupMessages(library(shiny))
 if (packageVersion("shiny") < "1.5.0") stop("shiny >= 1.5.0 is needed for testServer")
 source("ui.R")
-source("server.R")                   # app_dir <<- getwd()
+if (step == "yelt" && gb("run_supplementation", FALSE)) {
+  # Display bug of the original tool, patched IN MEMORY only (server.R is not
+  # changed): update_tab_suppp() copies the r and p columns of lob_freq_info.csv
+  # into the "Severity choice" table. With a Poisson frequency these columns do
+  # not exist, the observer stops ("new columns would leave holes") and Shiny
+  # closes the session before the choice tab is shown. The fit itself is done
+  # before this point; only the display table is patched (NA instead of r, p).
+  srv <- readLines("server.R", warn = FALSE)
+  for (col in c("r", "p")) {
+    old_line <- paste0("CSVgridview_lob_freq_info$", col)
+    i <- which(trimws(sub("^temp\\[,[56]\\]= *", "", trimws(srv))) == old_line)
+    if (length(i) != 1) stop("Display patch: line not found for column ", col)
+    srv[i] <- sub(old_line, paste0("if (is.null(", old_line, ")) NA else ", old_line), srv[i], fixed = TRUE)
+  }
+  message("[reference] display patch applied to update_tab_suppp (Poisson frequency: no r, p columns)")
+  eval(parse(text = srv, keep.source = FALSE), envir = globalenv())
+} else {
+  source("server.R")
+}                                    # app_dir <<- getwd()
 app <- shinyApp(ui = ui, server = server)
 
 t0 <- Sys.time()
@@ -104,7 +141,6 @@ testServer(app, {
   }
 
   if (step == "yelt") {
-    if (gb("run_supplementation", FALSE)) stop("Supplementation is interactive in Shiny: not supported by this reference script yet")
     session$setInputs(yelt_area = g("area_folder", ""),
                       yelt_hazard = g("hazard_folder", ""),
                       yelt_elt = g("elt_folder", ""),
@@ -123,6 +159,29 @@ testServer(app, {
                       yelt_mapping_clymene = file_input(g("mapping_clymene_file", "")),
                       yelt_weight_ref = file_input(g("weight_referential_file", "")))
     session$setInputs(yelt_button = 1)
+
+    if (gb("run_supplementation", FALSE)) {
+      # "Supplementation" tab
+      session$setInputs(suppf_format = g("supplementation_format", "English"),
+                        suppf_correlation = g("supplementation_correlation", "0.75"),
+                        suppf_supp_folder = g("supplementation_folder", ""))
+      session$setInputs(suppf_button = 1)
+
+      # "Severity choice" tab: shown for each fitted LoB until the end of the
+      # run. report_downsizing.R ends with rm(list=ls(all=TRUE)), so the run is
+      # over when LoB_step1 no longer exists.
+      clicks <- 0
+      while (exists("LoB_step1") && exists("lob_names_fit") && LoB_step1 >= 1 && LoB_step1 <= length(lob_names_fit)) {
+        clicks <- clicks + 1
+        if (clicks > 1000) stop("Supplementation: too many choices requested")
+        run_id <- names(Zones_simu_results)[run_indice]
+        lob    <- lob_names_fit[LoB_step1]
+        ch     <- dist_choice(run_id, lob)
+        cat("[reference] Severity choice for", lob, "(", run_id, "):", ch, "\n")
+        session$setInputs(suppp_distribution = ch)
+        session$setInputs(suppp_button = clicks)
+      }
+    }
   }
 })
 # (t0 is gone after a YELT: report_downsizing.R ends with rm(list=ls(all=TRUE)))

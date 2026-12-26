@@ -41,6 +41,34 @@ setClass(
   Class = "Custom",
   slots = c(fit = "matrix"))
 
+# TC compatibility: the TC supplementation scripts call the constructors with
+# positional arguments, e.g. new("Poisson", mean) or new("NegBin", r, p), as the
+# internal DistributionS4 package allowed. Unnamed arguments are matched to the
+# slots in their declaration order (assumption: the real package is not
+# available to check it). Named arguments still work as in the multiline tool.
+.tc_positional_init <- function(.Object, ...) {
+  a <- list(...)
+  if (length(a) > 0) {
+    nm <- names(a); if (is.null(nm)) nm <- rep("", length(a))
+    sl <- names(getSlots(class(.Object)))
+    free <- setdiff(sl, nm[nm != ""])
+    idx <- which(nm == "")
+    if (length(idx) > length(free)) stop("Too many arguments for class ", class(.Object))
+    nm[idx] <- free[seq_along(idx)]
+    for (k in seq_along(a)) {
+      v <- a[[k]]
+      if (is.numeric(v) && !is.matrix(v)) v <- unname(v)
+      if (nm[k] == "fit" && !is.matrix(v)) v <- as.matrix(v)
+      methods::slot(.Object, nm[k]) <- v
+    }
+  }
+  .Object
+}
+for (.cl in c("Poisson", "NegBin", "lnorm", "RTPareto", "GPareto", "Weibull", "Custom")) {
+  setMethod("initialize", .cl, .tc_positional_init)
+}
+rm(.cl)
+
 qpareto <- function (p, scale, shape, lower.tail = TRUE, log.p = FALSE){
   if (!is.logical(lower.tail) || length(lower.tail) != 1) 
     stop("bad input for argument 'lower.tail'")
@@ -969,6 +997,11 @@ setGeneric("get.name", function(object, type){
   standardGeneric("get.name")
 })
 
+# TC compatibility: the TC scripts call get.name(x) without type and compare the
+# result with class names ("NegBin", "Poisson", "lnorm", ...): default type "class".
+setMethod("get.name", signature(object = "ANY", type = "missing"),
+          function(object, type) get.name(object, type = "class"))
+
 setGeneric("get.parameter", function(object, type){
   standardGeneric("get.parameter")
 })
@@ -1236,7 +1269,9 @@ setMethod(
   "get.parameter",
   signature(object = "Poisson", type = "character"),
   function(object, type){
-    parameter <- switch(type, class = c(mean = object@mean), 
+    # TC compatibility: the TC scripts read get.parameter(freq)["lambda"] (name used by
+    # the internal DistributionS4 package); the multiline recode named it "mean".
+    parameter <- switch(type, class = c(lambda = object@mean), 
                         liability = c(Mean = object@mean), GRM = c(Mean = object@mean))
     return(parameter)
   }

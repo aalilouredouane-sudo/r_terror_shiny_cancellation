@@ -6,14 +6,15 @@
 #
 # Without supplementation: one pass (simulation, downsizing, catfiles, report).
 #
-# With supplementation (run_supplementation = TRUE), a severity distribution
-# has to be chosen for each fitted LoB, as in the Shiny "Severity choice" tab:
-#   - pass 1 (supplementation_distributions empty): the YELT is simulated, the
-#     LoBs are fitted, the fit diagnostics of each LoB are written to
-#     <output>/Supplementation_choice/ with a template
-#     supplementation_distributions.csv, and the run stops.
-#   - pass 2 (supplementation_distributions = the filled template): the whole
-#     step is run again (same seeds, same results) with these choices.
+# With supplementation (run_supplementation = TRUE): one pass too. The severity
+# distribution of each fitted LoB (the LoBs of Multiline_loss_scenarios.csv) is
+# known in advance and given by the supplementation_distributions file, one row
+# per LoB, columns LoBName,Dist (format of the AoC Input_supplementation_dist.csv).
+# It replaces the choice made by the user in the Shiny "Severity choice" tab.
+# Dist: Lognormale | Weibull | Generalized Pareto | Pareto Right Truncated
+# (the Shiny labels, e.g. "2/ NB - Weibull", are accepted too).
+# The file is checked before the simulation. The fit diagnostics of each LoB
+# are kept in <output>/Supplementation_fit/<RunID>/<LoB>/.
 #-------------------------------------------------------------------------------
 
 hl_script_dir <- function() {
@@ -65,8 +66,9 @@ hl_dist_short  <- c("Lognormale", "Weibull", "Generalized Pareto", "Pareto Right
 
 hl_read_dist_choices <- function(path) {
   d <- read.csv(path, stringsAsFactors = FALSE, colClasses = "character", strip.white = TRUE)
-  if (!all(c("LoBName", "Dist") %in% colnames(d))) stop("supplementation_distributions must have the columns LoBName and Dist (and optionally RunID)")
-  if (!("RunID" %in% colnames(d))) d$RunID <- ""
+  if (!all(c("LoBName", "Dist") %in% colnames(d))) stop("supplementation_distributions must have the columns LoBName and Dist: ", path)
+  dup <- unique(d$LoBName[duplicated(d$LoBName)])
+  if (length(dup) > 0) stop("LoB(s) given more than once in ", path, ": ", paste(dup, collapse = ", "))
   lab <- ifelse(d$Dist %in% hl_dist_labels, d$Dist, hl_dist_labels[match(d$Dist, hl_dist_short)])
   bad <- d$Dist[is.na(lab)]
   if (length(bad) > 0) {
@@ -77,13 +79,41 @@ hl_read_dist_choices <- function(path) {
   d
 }
 
-# Distribution chosen for a LoB of a RunID (RunID column optional).
-hl_get_dist_choice <- function(run_id, lob) {
-  d <- hl_dist_choices
-  hit <- d[d$LoBName == lob & d$RunID == run_id, ]
-  if (nrow(hit) == 0) hit <- d[d$LoBName == lob & d$RunID == "", ]
-  if (nrow(hit) != 1) stop("No (or several) distribution given for LoB '", lob, "' of RunID '", run_id, "' in supplementation_distributions")
-  hit$Label
+# Fitted LoBs, read as supplementation/3 - datatreatment.R does: the LoBs of
+# Multiline_loss_scenarios.csv that are in the correlation matrix.
+hl_fitted_lobs <- function(folder, format) {
+  f <- file.path(folder, "Multiline_loss_scenarios.csv")
+  if (!file.exists(f)) return(character(0))
+  sep <- if (format == "English") "," else ";"
+  dec <- if (format == "French") "," else "."
+  scen <- read.table(f, header = TRUE, sep = sep, dec = dec, colClasses = "character")
+  corr <- read.table(file.path(folder, "Multiline_severity_correlation_matrix.csv"), header = TRUE, row.names = 1,
+                     sep = sep, dec = dec, colClasses = "character")
+  intersect(colnames(corr), scen[, 1])
+}
+
+# Distribution given for a fitted LoB.
+hl_get_dist_choice <- function(lob) {
+  hit <- hl_dist_choices$Label[hl_dist_choices$LoBName == lob]
+  if (length(hit) != 1) stop("No distribution given for the fitted LoB '", lob, "' in supplementation_distributions")
+  hit
+}
+
+# Checked before the simulation: every fitted LoB needs a distribution.
+hl_dist_choices <- NULL
+if (hl_run_supp) {
+  hl_fit_lobs <- hl_fitted_lobs(hl_supp_folder, hl_supp_format)
+  if (length(hl_fit_lobs) > 0) {
+    if (hl_supp_dist_file == "") {
+      stop("The supplementation fits these LoBs: ", paste(hl_fit_lobs, collapse = ", "),
+           ". Give their severity distribution in a file (columns LoBName,Dist) with the parameter supplementation_distributions.")
+    }
+    hl_dist_choices <- hl_read_dist_choices(hl_supp_dist_file)
+    miss <- setdiff(hl_fit_lobs, hl_dist_choices$LoBName)
+    if (length(miss) > 0) stop("No distribution given in ", hl_supp_dist_file, " for the fitted LoB(s): ", paste(miss, collapse = ", "))
+    extra <- setdiff(hl_dist_choices$LoBName, hl_fit_lobs)
+    if (length(extra) > 0) cat("Note: not fitted in this run, ignored:", paste(extra, collapse = ", "), "\n")
+  }
 }
 
 hl_t0 <- Sys.time()
@@ -198,26 +228,21 @@ local({
 #------------------------------------------------------- supplementation -------
 if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_persist)
 
-  hl_dist_choices <- if (hl_supp_dist_file != "") hl_read_dist_choices(hl_supp_dist_file) else NULL
-  hl_pass1        <- FALSE        # becomes TRUE when a choice is needed and no file was given
-  hl_choice_log   <- NULL         # (RunID, LoB) asked, for the pass-1 template
   hl_waiting      <- FALSE        # TRUE when Shiny would wait for the "Severity choice" button
   hl_done         <- FALSE
 
-  hl_choice_dir <- paste0(global_output, "/Supplementation_choice")
+  hl_fit_dir <- paste0(global_output, "/Supplementation_fit")
 
   # Replaces update_tab_suppp + showTab: Shiny displays the fit diagnostics of
   # the LoB and waits for the user's choice.
   hl_tab_suppp <- function(run_indice, LoB_step, lob_names_fit) {
     run_id <- names(Zones_simu_results)[run_indice]
     lob    <- lob_names_fit[LoB_step]
-    hl_choice_log <<- rbind(hl_choice_log, data.frame(RunID = run_id, LoBName = lob, stringsAsFactors = FALSE))
     # keep the diagnostics of this LoB (Shiny overwrites them for the next LoB)
     src <- paste0(global_output, "/Outputs/2.Severity/Supp_", id_run, "/")
-    dst <- paste0(hl_choice_dir, "/", run_id, "/", lob)
+    dst <- paste0(hl_fit_dir, "/", run_id, "/", lob)
     dir.create(dst, recursive = TRUE, showWarnings = FALSE)
     file.copy(paste0(src, c("fitting_errors.csv", "lob_freq_info.csv", "fitted_models.jpeg", "Scenarios.jpeg")), dst, overwrite = TRUE)
-    if (is.null(hl_dist_choices)) hl_pass1 <<- TRUE
     hl_waiting <<- TRUE
   }
 
@@ -257,10 +282,6 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
       # update_tab_suppp(): display only
       run_indice <<- run_indice - 1
 
-      if (hl_pass1) {
-        hl_done <<- TRUE
-        return(invisible(NULL))
-      }
       source(paste0(app_dir, "/supplementation/3 - save_inputs.R"))
       source(paste0(app_dir, "/supplementation/3 - random_loss_generator.R"))
       source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
@@ -304,14 +325,6 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
       source(paste0(app_dir, "/supplementation/3 - scenar_graphicalfunctions.R"))
       print("Supplementation done.")
     }
-  }
-
-  # pass 1: no choice is applied, the next LoB is fitted directly
-  hl_skip_choice <- function() {
-    hl_waiting <<- FALSE
-    destroy(c("fits", "tmp_error", "lob_freq_info"))
-    LoB_step1 <<- LoB_step1 + 1
-    supplementation_action()
   }
 
   hl_clicks <- 0
@@ -360,7 +373,7 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
 
     supplementation_action()
 
-    if (LoB_step2 > 0 && !hl_pass1) {
+    if (LoB_step2 > 0) {
       while (LoB_step2 <= length(lob_names_custom)) {
         source(paste0(app_dir, "/supplementation/3 - fit_custom.R"))
         LoB_step2 <<- LoB_step2 + 1
@@ -371,35 +384,22 @@ if (hl_run_supp) {   # (report_downsizing.R removes Run_supplementation: see hl_
       source(paste0(app_dir, "/yelt/3 - report_downsizing_functions.R"))
       source(paste0(app_dir, "/yelt/3 - report_downsizing.R"))
       print("YELT Done")
+      hl_done <<- TRUE
     }
   })
 
-  # The user clicks "Severity choice" while the tab waits for a choice.
+  # "Severity choice" tab: the distribution of the file is clicked for each fitted LoB.
   while (hl_waiting && !hl_done) {
     hl_clicks <<- hl_clicks + 1
     if (hl_clicks > 10000) stop("Supplementation: too many choices requested")
     run_id <- names(Zones_simu_results)[run_indice]
     lob    <- lob_names_fit[LoB_step1]
-    if (is.null(hl_dist_choices)) {
-      hl_skip_choice()
-    } else {
-      ch <- hl_get_dist_choice(run_id, lob)
-      cat("Severity choice for", lob, "(", run_id, "):", ch, "\n")
-      hl_suppp_button(ch)
-    }
+    ch     <- hl_get_dist_choice(lob)
+    cat("Severity choice for", lob, "(", run_id, "):", ch, "\n")
+    hl_suppp_button(ch)
   }
 
-  if (hl_pass1) {
-    tpl <- unique(hl_choice_log)
-    tpl$Dist <- ""
-    write.csv(tpl, paste0(hl_choice_dir, "/supplementation_distributions.csv"), row.names = FALSE)
-    writeLines(c("Allowed values for Dist:", hl_dist_short, "", "(or the full Shiny labels:)", hl_dist_labels),
-               paste0(hl_choice_dir, "/allowed_distributions.txt"))
-    cat("\nSupplementation, pass 1 done: no simulation of the supplemented losses.\n")
-    cat("1. Look at the fit diagnostics in", hl_choice_dir, "\n")
-    cat("2. Fill the Dist column of supplementation_distributions.csv (copy it outside the output folder)\n")
-    cat("3. Run this step again with supplementation_distributions = <the filled file>\n")
-  } else if (!hl_done) {
+  if (!hl_done) {
     cat("\nWARNING: the supplementation did not reach the simulation step.\n",
         "This is the Shiny behaviour with several RunIDs: after the last LoB of a RunID,\n",
         "the next RunID is never fitted. RunID reached:", run_indice, "of", length(Zones_simu_results), "\n")
