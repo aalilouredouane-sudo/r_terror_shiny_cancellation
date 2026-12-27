@@ -47,6 +47,7 @@ Sources: reading of the code, parity tests (tag `headless-v1.0-evidence`: `tests
 | ELT-02 | `elt/2 - advance_inputs.R` (gas leak): `Epicenter_impact<-5000` is a local assignment (`<-` instead of `<<-`). | The value is not used outside the script. | code | kept |
 | ELT-03 | Run time: several hours on a real entity (user guide). | Main pain point of the tool. | user | kept |
 | ELT-04 | The resolution choice "Unknown" (ui.R `elt_number_tonnage`) is not handled by `elt/2 - advance_inputs.R`: `as.integer("Unknown")` is NA. | Stops at once ("'length.out' must be a non-negative number"). | test ELT-09, both | kept |
+| ELT-05 | The temporary files are named `tmp_<area>_<TNT>_<job>.csv` and the area is read back as the 2nd part of the name split on `_` (`elt/2 - vulnerability_property.R`, after the parallel loop). An area whose name holds `_` (e.g. `Geneva_Centre.csv`) is read back as `Geneva`. | The ELT is saved under the wrong area name; for Terrorism the weights of the map are looked up under that name (`grid_sp[["Geneva"]]`). Not run; found while migrating the areas (2026-12-27). | code | kept |
 
 ## YELT (step 3)
 
@@ -77,6 +78,7 @@ Sources: reading of the code, parity tests (tag `headless-v1.0-evidence`: `tests
 | YELT-23 | Supplementation: a property / non-property correlation of 1 is not checked. | Stops ("the correlation matrix is not positive semi definite"). | test SUP-09, both | kept |
 | YELT-24 | Supplementation with custom LoBs: `LoB_step2` is incremented twice per LoB, at the end of `supplementation/3 - fit_custom.R` (`LoB_step2<<-LoB_step2+1`) and in the loop of `3 - aoc_supplementation.R`. Only custom LoBs 1, 3, 5... are loaded. | With 2 custom LoBs or more: stops in `random_loss_generator.R` ("length of 'dimnames' [2] not equal to array extent"). Only one custom LoB works. | test SUP-15, both (log: only Supp_Life loaded) | kept |
 | YELT-25 | A LoB of the ELT missing from the Clymene mapping: the check of `report_downsizing_functions.R` (line 192) is wrapped in `try()`, so it only prints "LoB mapping is not valid, please contact GRM" and the run goes on. | Catfiles written without the losses of that LoB, run ends normally (test: -31 102 on the Property catfile). In Shiny the message is only in the R console. | test YLT-26, both (tag `headless-v1.0-evidence`, `tests/evidence/proofs/YLT-26_unmapped_lob.txt`) | kept |
+| YELT-26 | `yelt/3 - retreatement_yelt_first.R` (lines 17-18) reads the entity, peril, currency and area from the ELT file name `MM_<entity>_<peril>_ELT_<currency>_<area>.csv` split on `_`, by position (parts 2, 3, 5, 6). An entity, a currency or an area whose name holds `_` shifts the parts: with the entity `AXA_GIE`, the area of `MM_AXA_GIE_TE_ELT_EUR_Geneva.csv` is read as `EUR` (checked with R 3.5.2 on these lines, 2026-12-27). | The ELTs no longer match the areas of the allocation: the YELT stops or uses the wrong ELT. Entities must not use `_` in the entity name, the currency or the area names. | code, R 3.5.2 on the lines | kept |
 
 ## Decisions for the Python migration
 
